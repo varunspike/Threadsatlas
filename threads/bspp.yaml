@@ -1,0 +1,52 @@
+core:
+  slug: bspp
+  name: BSPP (British Standard Pipe Parallel)
+  aliases: [G thread, Straight BSP, ISO 228-1]
+  summary: Parallel 55 deg pipe thread; the thread only holds the joint, the seal is made on a washer, O-ring or face.
+  family: pipe
+  geometry: parallel
+  angle_deg: 55
+  crest_root: Rounded (Whitworth form)
+  standards:
+    - { designation: ISO 228-1, body: ISO }
+  india_equivalent: "IS 2643 (verify part and edition)"
+  regions: [Europe, Asia-Pacific, Commonwealth countries, India]
+  industries: [Hydraulics, Pneumatics, Plumbing fittings, Instrumentation ports, Water and irrigation]
+  sizes:
+    - { designation: G1/8, major_dia_mm: 9.728,  tpi: 28 }
+    - { designation: G1/4, major_dia_mm: 13.157, tpi: 19 }
+    - { designation: G3/8, major_dia_mm: 16.662, tpi: 19 }
+    - { designation: G1/2, major_dia_mm: 20.955, tpi: 14 }
+    - { designation: G3/4, major_dia_mm: 26.441, tpi: 14 }
+    - { designation: G1,   major_dia_mm: 33.249, tpi: 11 }
+  mates_with:
+    - { thread: bspp, fit_note: "G male into G female, sealed by a bonded washer, O-ring or sealing face." }
+  do_not_mate:
+    - thread: npt
+      severity: critical
+      reason: "60 deg vs 55 deg and different pitch at several sizes. 1/2 in and 3/4 in share 14 TPI, so they start together and then leak."
+    - thread: bspt
+      severity: caution
+      reason: "Taper male into a parallel G female is not the designed sealing pair; seal depends on sealant and is unreliable under pressure."
+    - thread: metric-parallel
+      severity: caution
+      reason: "Different pitch and form."
+modules:
+  parallel_seal:
+    seal_type: [bonded_washer, o_ring, copper_washer]
+    seat_note: "Seal is made on the face or port seat, not on the thread flanks."
+    torque_note: "Depends on size, material and seal type; use the fitting maker's value."
+    port_note: "Check that the port has a machined seat suited to the seal type."
+extras:
+  notes:
+    - "G threads are also called BSPP; the G designation is in ISO 228-1."
+  identification:
+    - "Measure TPI with a pitch gauge. Parallel threads show no change in diameter along their length."
+meta:
+  status: draft
+  last_verified: "2026-11-25"
+  reviewer: ""
+  sources:
+    - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
+    - { title: "IS 2643 (verify)" }
+  unverified_fields: [core.india_equivalent, core.sizes, core.do_not_mate]

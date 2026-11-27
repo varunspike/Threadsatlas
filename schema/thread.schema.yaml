@@ -1,0 +1,202 @@
+# JSON Schema (written in YAML) for one thread-type entry.
+# One file per thread in /threads. "core" is required for every thread.
+# "modules" are optional blocks that only apply to some families.
+# On the site: hide fields that don't apply; show "Not yet verified" for any
+# path listed in meta.unverified_fields.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Thread type entry
+type: object
+required: [core, meta]
+additionalProperties: false
+properties:
+  core:    { $ref: "#/$defs/core" }
+  modules: { $ref: "#/$defs/modules" }
+  extras:  { $ref: "#/$defs/extras" }
+  meta:    { $ref: "#/$defs/meta" }
+
+# Family rules: pipe threads need a sealing module, fasteners need the fastener module.
+allOf:
+  - if:
+      properties: { core: { properties: { family: { const: fastener } } } }
+    then:
+      required: [modules]
+      properties: { modules: { required: [fastener] } }
+  - if:
+      properties: { core: { properties: { family: { const: pipe } } } }
+    then:
+      required: [modules]
+      properties:
+        modules:
+          anyOf:
+            - required: [pipe_sealing]
+            - required: [parallel_seal]
+
+$defs:
+  core:
+    type: object
+    additionalProperties: false
+    required: [slug, name, summary, family, geometry, angle_deg, standards, industries, mates_with, do_not_mate]
+    properties:
+      slug:    { type: string, pattern: "^[a-z0-9-]+$", description: "Must match the file name." }
+      name:    { type: string }
+      aliases: { type: array, items: { type: string } }
+      summary: { type: string, maxLength: 200, description: "One-line answer shown at the top of the page." }
+      family:
+        enum: [pipe, fastener, hydraulic_port, flare, power_screw, gas_cylinder, conduit, other]
+      geometry: { enum: [tapered, parallel] }
+      angle_deg: { type: number, description: "Included thread angle in degrees." }
+      crest_root: { type: string }
+      handedness: { enum: [right, left, both], default: right }
+      standards:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [designation]
+          properties:
+            designation: { type: string }
+            body: { type: string }
+            edition: { type: string }
+            note: { type: string }
+      india_equivalent: { type: string }
+      regions:    { type: array, items: { type: string } }
+      industries: { type: array, minItems: 1, items: { type: string } }
+      sizes:
+        type: array
+        description: "For tapered pipe threads, major_dia_* is the pipe OD / nominal reference diameter."
+        items:
+          type: object
+          additionalProperties: false
+          required: [designation]
+          properties:
+            designation:  { type: string }
+            major_dia_mm: { type: number }
+            major_dia_in: { type: number }
+            pitch_mm:     { type: number }
+            tpi:          { type: number }
+            note:         { type: string }
+      mates_with:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [thread]
+          properties:
+            thread:   { type: string, description: "Slug or plain name of the mating thread." }
+            fit_note: { type: string }
+      do_not_mate:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [thread, reason, severity]
+          properties:
+            thread:   { type: string }
+            reason:   { type: string }
+            severity: { enum: [critical, caution] }
+      images:
+        type: object
+        additionalProperties: false
+        properties:
+          side_view:     { type: string }
+          cross_section: { type: string }
+          gauge_profile: { type: string, description: "Life-size profile for the on-screen gauge." }
+
+  modules:
+    type: object
+    additionalProperties: false
+    properties:
+      pipe_sealing:
+        type: object
+        additionalProperties: false
+        required: [taper, sealant]
+        properties:
+          taper:
+            type: object
+            additionalProperties: false
+            required: [ratio]
+            properties:
+              ratio:          { type: string }
+              half_angle_deg: { type: number }
+          seals_on: { type: string }
+          sealant:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [type]
+              properties:
+                type: { type: string }
+                note: { type: string }
+          makeup:        { type: string }
+          media_cautions: { type: array, items: { type: string } }
+      parallel_seal:
+        type: object
+        additionalProperties: false
+        required: [seal_type]
+        properties:
+          seal_type:
+            type: array
+            minItems: 1
+            items: { enum: [o_ring, bonded_washer, copper_washer, gasket, cutting_edge, other] }
+          seat_note:   { type: string }
+          torque_note: { type: string }
+          port_note:   { type: string }
+      fastener:
+        type: object
+        additionalProperties: false
+        required: [property_classes]
+        properties:
+          property_classes:  { type: array, minItems: 1, items: { type: string } }
+          tolerance_classes: { type: array, items: { type: string } }
+          pitch_series:
+            type: array
+            items:
+              type: object
+              additionalProperties: false
+              required: [name, pitch_mm]
+              properties:
+                name:     { type: string }
+                pitch_mm: { type: number }
+          stress_area_mm2: { type: number }
+          tap_drill_mm:    { type: number }
+          torque_note:     { type: string }
+          locking_notes:   { type: string }
+
+  extras:
+    type: object
+    additionalProperties: false
+    properties:
+      handedness_note:   { type: string }
+      material_cautions: { type: array, items: { type: string } }
+      regional_variants: { type: array, items: { type: string } }
+      legacy_notes:      { type: array, items: { type: string } }
+      identification:    { type: array, items: { type: string } }
+      notes:             { type: array, items: { type: string } }
+
+  meta:
+    type: object
+    additionalProperties: false
+    required: [status, last_verified, sources]
+    properties:
+      status: { enum: [draft, reviewed, verified] }
+      last_verified: { type: string, format: date }
+      reviewer: { type: string }
+      contributors: { type: array, items: { type: string } }
+      sources:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          additionalProperties: false
+          required: [title]
+          properties:
+            title:   { type: string }
+            edition: { type: string }
+            url:     { type: string }
+      unverified_fields:
+        type: array
+        items: { type: string }
+        description: "Dotted paths of fields still to confirm, e.g. core.sizes."

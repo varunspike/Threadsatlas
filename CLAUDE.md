@@ -1,0 +1,52 @@
+# Thread Reference Site: project brief
+
+Read this first. It carries the context from the planning chat so work can resume without re-explaining.
+
+## Goal
+An open-contribution website that becomes the go-to source for thread types used across industries (pipe/fitting threads first, fastener threads second). Global scope with an India angle. Details must be crystal clear and serve all kinds of users (buyers, technicians, engineers). Owner: Varun (Bangalore; B2B industrial sales, UHP fluid components, so pipe/fitting expertise is the edge).
+
+Not a profit project: ads (plus voluntary contributions) only to cover running costs.
+
+## Research findings (Nov 2026)
+- Many scattered supplier PDFs/blogs comparing NPT, BSP, metric, UNC/UNF (e.g. Teesing, Sealcon, hydraulic thread-ID guides). None found that organises threads by industry with clear "do not mate" guidance.
+- No dedicated India site found. Indian standards exist: IS 554 (adopts ISO 7-1, tapered pipe threads), IS 2643 (pipe threads, parallel; verify part/edition), IS 4218 (ISO metric profile), IS 1367 series (fastener properties), SP 42 (cross-reference of Indian thread standards to BS/ANSI/DIN).
+
+## Decisions made
+- **Scope:** ~20-50 thread types, one page each. Launch with pipe/fitting threads, then fasteners.
+- **Page layout:** same core section order on every page. Warning box for "Do NOT mate with" is prominent. Sealant guidance with media/material cautions, linking to manufacturer data sheets. Own original illustrations only (no images lifted from catalogs/standards).
+- **Data model:** one YAML file per thread. `core` (required for all) + optional `modules` (pipe_sealing, parallel_seal, fastener so far) + `extras` + `meta`. Add new modules only when a real thread needs one. Hide non-applicable fields; show "Not yet verified" for paths listed in `meta.unverified_fields`.
+- **Open contribution:** PRs only, branch protection on `main`, 1-2 named reviewers. Every number needs a source; show standard edition and last-verified date. Code license MIT/Apache-2.0 (or AGPL if wanting fork-sharing); content CC BY or CC BY-SA, **no NonCommercial** (ads would conflict). Contributors must not paste text/tables from copyrighted standards or catalogs: cite the standard, give the values, explain in own words.
+- **Safety:** wrong thread data can cause leaks/failures on pressure systems. Every page carries a "confirm with a gauge or caliper before purchase or installation" note, stronger for pressure/gas/oxygen. Lawyer to review the disclaimer wording before launch of the identifier.
+- **Revenue (start simple):** ads, clearly labelled sponsorships, affiliate links (pitch gauges, PTFE tape, sealants); later a supplier directory and quote-request leads, printable charts, API for companies. Paid placements never change the data.
+- **Hosting:** static site (Astro or Hugo) on Cloudflare Pages or GitHub Pages.
+
+## Identifier feature (on-screen thread gauge)
+Concept: the user holds the physical thread up to the phone/PC screen and visually matches it to a life-size profile; if it matches they know it's right, otherwise try another type.
+Design safeguards agreed:
+1. **Calibration first:** user holds a credit card to the screen and adjusts a slider until the outline matches, so profiles display at true size.
+2. **Pitch ruler overlay** as the primary check (pitch is easier to read than angle).
+3. **Visual match is one input, not proof.** 55° vs 60° is hard to see by eye and taper isn't visible in a flat profile, so pair with questions (taper or parallel? measured OD?).
+4. **Candidates view:** show look-alikes side by side (NPT / BSPT / BSPP etc.).
+5. **Zoom mode** (real pitches are ~1-2 mm).
+6. **Hardware warning:** don't press sharp threads on the screen; hold slightly above it or use a transparent sheet.
+7. **Always show** the confirm-with-gauge/caliper message and a link to each candidate's "do not mate" section.
+Optional later: photo analysis with a coin/card for scale, strictly as suggestions.
+
+## Current state
+- `schema/thread.schema.yaml`: JSON Schema (in YAML) with family rules (pipe needs pipe_sealing or parallel_seal; fastener needs the fastener module).
+- `threads/npt.yaml`, `threads/bspp.yaml`, `threads/m12-coarse.yaml`: sample entries, all `status: draft`.
+- `validate.py`: validates every thread file against the schema and checks slug = file name. Run `python -I validate.py` (needs `pyyaml`, `jsonschema`). All three samples pass.
+
+## Data caveats (verify before publishing)
+All content is draft. Entries list `unverified_fields`. Specifically check: NPT size range and mating notes (NPTF/NPSC), BSPP size table, the Indian standard numbers/editions (IS 2643 in particular), M12 stress area and tap drill, and the pitch-matching claims in each "do not mate" reason. Cross-check against the actual standards.
+
+## Next steps
+1. Scaffold the static site (Astro or Hugo) that reads `threads/*.yaml` and renders one page per thread using the fixed section order, with the red do-not-mate box.
+2. Build the on-screen gauge (calibration, pitch ruler, zoom) on the NPT page; test with real fittings.
+3. Draw original SVG illustrations (side view, cross-section, life-size profile) for NPT first.
+4. Add BSPT next (the look-alike people confuse with NPT), then the remaining pipe/fitting threads.
+5. Repo hygiene: README, CONTRIBUTING (sourcing and copyright rules), LICENSE files (code and content), CI running `validate.py` on every PR.
+6. Later: fastener set, India standards mapping, cross-reference layer, ads/sponsor slots, supplier directory.
+
+## Working style
+Plain, clear writing; flag anything unverified rather than guessing; keep the schema growing from real pages, not guesses.
