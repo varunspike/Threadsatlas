@@ -1,55 +1,197 @@
 ---
 import Base from "../layouts/Base.astro";
-import { threads, threadRef, FAMILY_LABELS, sealsOn } from "../lib/threads.js";
+import HeroDrawing from "../components/HeroDrawing.astro";
+import PairItem from "../components/PairItem.astro";
+import { threads, threadRef, getThread, shortName, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs, searchIndex } from "../lib/threads.js";
 
-// Group by family, keeping the family order from FAMILY_LABELS.
 const groups = Object.keys(FAMILY_LABELS)
   .map((f) => ({ family: f, items: threads.filter((t) => t.core.family === f) }))
   .filter((g) => g.items.length > 0);
 
-// First critical look-alike, shown on each card so the risk is visible before clicking.
-const lookalike = (t) => {
-  const d = t.core.do_not_mate.find((x) => x.severity === "critical");
-  return d ? threadRef(d.thread, t.core.slug).label : null;
+const fmt = (n) => (Math.round(n * 100) / 100).toString();
+const metaLine = (t) => {
+  const pr = pitchRange(t);
+  const parts = [t.core.geometry === "tapered" ? "Tapered" : "Parallel", `${t.core.angle_deg}°`];
+  if (pr) parts.push(pr[0] === pr[1] ? `${fmt(pr[0])} mm pitch` : `${fmt(pr[0])} to ${fmt(pr[1])} mm pitch`);
+  return parts.join(", ");
 };
+
+const familyRank = (t) => ["pipe", "gauge_connection", "hydraulic_port", "flare", "face_seal", "fastener"].indexOf(t.core.family);
+const pairs = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a));
+const index = searchIndex();
+const suggestions = [
+  { q: "1/2", label: "1/2 in pipe" },
+  { q: "G1/4", label: "G1/4" },
+  { q: "9/16-18", label: "9/16-18" },
+  { q: "M12", label: "M12" },
+];
 ---
-<Base title="Thread types by industry">
-  <section class="hero">
-    <p class="eyebrow">Open source · Every value sourced · Community reviewed</p>
-    <h1>Identify the thread. Know what it must never mate with.</h1>
-    <p class="lead">
-      A free reference for pipe, fitting, port and fastener threads: what each one is, how it seals,
-      where it is used, and the look-alikes that cause leaks.
-    </p>
+<Base title="ThreadAtlas">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title" class="display">Know the thread before it meets the fitting.</h1>
+      <p class="lead">
+        A free, open reference for pipe, port, fitting and fastener threads. What each one is, how
+        it seals, and which look-alikes it must never be mated with.
+      </p>
+
+      <form class="search" role="search" action="/" onsubmit="return false">
+        <label for="q" class="search-label">Find a thread by name, size or standard</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
+          <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example NPT, G1/2 or 7/16-20" aria-describedby="q-status" />
+        </div>
+        <p class="search-try">
+          <span>Try</span>
+          {suggestions.map((s) => <button type="button" class="pill" data-q={s.q}>{s.label}</button>)}
+        </p>
+        <p id="q-status" class="search-status" aria-live="polite"></p>
+        <ul id="q-results" class="search-results" hidden></ul>
+      </form>
+    </div>
+
+    <div class="hero-figure">
+      <figure class="hero-sheet">
+        <HeroDrawing />
+        <figcaption class="hero-caption-block">
+          <span class="fig-no">Fig. 1</span>
+          <p class="hero-caption">
+            1/2 in NPT drawn over 1/2 in BSPT. Both have 14 threads per inch and the thread angles
+            differ by only 5°. They screw together, feel tight, and leak.
+            <a href="/threads/npt/#dnm">Why NPT and BSPT must not be mixed</a>
+          </p>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
-  {groups.map((g) => (
-    <section class="family" aria-labelledby={`fam-${g.family}`}>
-      <div class="family-head">
-        <h2 id={`fam-${g.family}`}>{FAMILY_LABELS[g.family]}</h2>
-        <span class="count">{g.items.length} {g.items.length === 1 ? "page" : "pages"}</span>
-      </div>
-      <ul class="thread-list">
-        {g.items.map((t) => {
-          const seal = sealsOn(t);
-          const la = lookalike(t);
-          return (
-            <li>
-              <a href={`/threads/${t.core.slug}/`}>
-                <span class="name">{t.core.name}</span>
-                <ul class="chips">
-                  <li class="chip">{t.core.geometry === "tapered" ? "Tapered" : "Parallel"}</li>
-                  <li class="chip">{t.core.angle_deg}° thread</li>
-                  {seal && <li class="chip">Seals: {seal}</li>}
-                  {t.meta.status === "draft" && <li class="chip chip-draft">Draft</li>}
-                </ul>
-                <span class="summary">{t.core.summary}</span>
-                {la && <span class="lookalike">Do not mate with {la}</span>}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ))}
+  <section id="families" class="band" aria-labelledby="families-title">
+    <div class="band-head">
+      <h2 id="families-title" class="section-title">Browse by family</h2>
+      <p class="band-note">{threads.length} thread pages. Every page is a draft until a named reviewer checks it against the standard.</p>
+    </div>
+    <div class="families">
+      {groups.map((g) => (
+        <section class="family" aria-labelledby={`fam-${g.family}`}>
+          <div class="family-intro">
+            <h3 id={`fam-${g.family}`} class="family-name">{FAMILY_LABELS[g.family]}</h3>
+            <p class="family-note">{FAMILY_NOTES[g.family]}</p>
+          </div>
+          <ul class="family-list">
+            {g.items.map((t) => (
+              <li>
+                <a href={`/threads/${t.core.slug}/`} class="thread-link">
+                  <span class="thread-link-name">{t.core.name}</span>
+                  <span class="thread-link-meta">{metaLine(t)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section id="lookalikes" class="band" aria-labelledby="la-title">
+    <div class="band-head">
+      <h2 id="la-title" class="section-title">Pairs that start together, then fail</h2>
+      <p class="band-note">
+        These pairs share a size or a pitch, so they can be threaded together by hand. Each one is
+        marked critical on its thread page.
+      </p>
+    </div>
+    <ul class="pairs">
+      {pairs.slice(0, 6).map((p) => <PairItem p={p} />)}
+    </ul>
+    {pairs.length > 6 && (
+      <details class="more">
+        <summary>Show all {pairs.length} pairs</summary>
+        <ul class="pairs">
+          {pairs.slice(6).map((p) => <PairItem p={p} />)}
+        </ul>
+      </details>
+    )}
+  </section>
+
+  <section class="band method" aria-labelledby="method-title">
+    <div class="band-head">
+      <h2 id="method-title" class="section-title">How to identify a thread</h2>
+      <p class="band-note">Five minutes with a caliper and a pitch gauge saves a leak on start-up.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Measure the pitch</h3>
+        <p>Use a pitch gauge. Try both the 55° and the 60° gauge; the right one sits fully in the flanks with no light showing.</p>
+      </li>
+      <li>
+        <h3>Measure the outside diameter</h3>
+        <p>On a male thread, measure across the crests. Check at both ends: if the reading changes, the thread is tapered.</p>
+      </li>
+      <li>
+        <h3>Find how it seals</h3>
+        <p>Look for an O-ring, a flat face, a cone seat or a washer. If there is none and the thread is tapered, it seals on the thread.</p>
+      </li>
+      <li>
+        <h3>Check the look-alikes</h3>
+        <p>Open the thread's page and read the red box. If your part matches a look-alike's numbers too, confirm with a gauge before ordering.</p>
+      </li>
+    </ol>
+  </section>
+
+  <script type="application/json" id="search-data" set:html={JSON.stringify(index)} />
 </Base>
+
+<script>
+  type Entry = { s: string; n: string; f: string; k: string };
+  const data: Entry[] = JSON.parse(document.getElementById("search-data")?.textContent ?? "[]");
+  const input = document.getElementById("q") as HTMLInputElement;
+  const list = document.getElementById("q-results") as HTMLUListElement;
+  const status = document.getElementById("q-status") as HTMLParagraphElement;
+
+  const norm = (s: string) => s.toLowerCase().replace(/[″"”]/g, "").replace(/\s+/g, " ").trim();
+
+  function render() {
+    const q = norm(input.value);
+    list.replaceChildren();
+    if (!q) {
+      list.hidden = true;
+      status.textContent = "";
+      return;
+    }
+    const terms = q.split(" ");
+    const hits = data.filter((e) => terms.every((t) => e.k.includes(t)));
+    status.textContent = hits.length
+      ? `${hits.length} ${hits.length === 1 ? "thread matches" : "threads match"}`
+      : "No thread matches. Try a size without units, like 1/2 or M12, or a standard number.";
+    for (const h of hits) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `/threads/${h.s}/`;
+      const name = document.createElement("span");
+      name.className = "result-name";
+      name.textContent = h.n;
+      const fam = document.createElement("span");
+      fam.className = "result-family";
+      fam.textContent = h.f;
+      a.append(name, fam);
+      li.append(a);
+      list.append(li);
+    }
+    list.hidden = hits.length === 0;
+  }
+
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = list.querySelector("a");
+      if (first) window.location.href = first.href;
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>(".pill").forEach((b) =>
+    b.addEventListener("click", () => {
+      input.value = b.dataset.q ?? "";
+      render();
+      input.focus();
+    }),
+  );
+</script>

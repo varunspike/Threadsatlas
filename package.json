@@ -9,6 +9,8 @@
     "validate": "python3 -I validate.py"
   },
   "dependencies": {
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@fontsource/ibm-plex-sans": "5.3.0",
     "astro": "5.18.2",
     "yaml": "2.9.1"
   }

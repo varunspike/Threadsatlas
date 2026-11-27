@@ -3,6 +3,14 @@
 // against schema/thread.schema.yaml. This loader only parses and indexes them.
 import { parse } from "yaml";
 
+// Data files write angles as "37 deg" (easy to type); show them as "37°".
+function degrees(v) {
+  if (typeof v === "string") return v.replace(/(\d)\s?deg\b/g, "$1°");
+  if (Array.isArray(v)) return v.map(degrees);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "slug" || k === "thread" ? x : degrees(x)]));
+  return v;
+}
+
 const files = import.meta.glob("../../threads/*.yaml", {
   query: "?raw",
   import: "default",
@@ -11,7 +19,7 @@ const files = import.meta.glob("../../threads/*.yaml", {
 
 export const threads = Object.entries(files)
   .map(([path, raw]) => {
-    const data = parse(raw);
+    const data = degrees(parse(raw));
     const fileSlug = path.split("/").pop().replace(/\.yaml$/, "");
     if (data?.core?.slug !== fileSlug) {
       throw new Error(`${path}: core.slug must match the file name (run validate.py)`);
@@ -85,3 +93,54 @@ export function sealsOn(t) {
   if (m.parallel_seal) return "Washer, O-ring or seat";
   return null;
 }
+
+/** One-line description of each family, shown on the home page. */
+export const FAMILY_NOTES = {
+  pipe: "Threads that join pipe and fittings. Tapered ones seal on the thread; parallel ones need a washer, O-ring or seat.",
+  fastener: "Bolts, studs, nuts and tapped holes. These hold parts together and do not seal.",
+  hydraulic_port: "Straight-thread ports where an O-ring, washer or sealing edge does the sealing.",
+  flare: "Tube and hose ends that seal metal-to-metal on an angled seat. The thread only clamps.",
+  face_seal: "Ends that seal on a flat face with an O-ring. The thread only clamps.",
+  gauge_connection: "Pressure-gauge stems and the ports they screw into.",
+  power_screw: "Lead screws and jacks that move a load.",
+  gas_cylinder: "Cylinder valves and outlets.",
+  conduit: "Electrical conduit and cable entries.",
+  other: "Threads that do not fit the groups above.",
+};
+
+/** Smallest and largest pitch on a page, in mm (derived from TPI where needed). */
+export function pitchRange(t) {
+  const p = (t.core.sizes ?? [])
+    .map((s) => s.pitch_mm ?? (s.tpi ? 25.4 / s.tpi : null))
+    .filter((v) => v != null);
+  if (!p.length) return null;
+  return [Math.min(...p), Math.max(...p)];
+}
+
+/** Critical look-alike pairs, de-duplicated (A/B and B/A count once). */
+export function criticalPairs() {
+  const seen = new Map();
+  for (const t of threads) {
+    for (const d of t.core.do_not_mate) {
+      if (d.severity !== "critical") continue;
+      const key = [t.core.slug, d.thread].sort().join("|");
+      if (!seen.has(key)) seen.set(key, { a: t, b: d.thread, reason: d.reason });
+    }
+  }
+  return [...seen.values()];
+}
+
+/** Small index for the client-side search box. */
+export function searchIndex() {
+  return threads.map((t) => ({
+    s: t.core.slug,
+    n: t.core.name,
+    f: FAMILY_LABELS[t.core.family],
+    k: [t.core.name, ...(t.core.aliases ?? []), ...(t.core.sizes ?? []).flatMap((x) => [x.designation, x.note ?? ""]), ...t.core.standards.map((x) => x.designation)]
+      .join(" ")
+      .toLowerCase(),
+  }));
+}
+
+/** Short name: the part before any bracketed expansion, e.g. "NPT". */
+export const shortName = (t) => t.core.name.split(" (")[0];

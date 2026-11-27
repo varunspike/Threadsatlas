@@ -1,0 +1,72 @@
+---
+// Annotated schematic of one thread's profile, drawn from its data:
+// included angle, crest/root form and taper. Not to scale.
+import { profileEdge, angleArc, flankLines, isRounded } from "../lib/drawing.js";
+
+const { core, id = "pd", pitchLabel } = Astro.props;
+const angle = core.angle_deg;
+const rounded = isRounded(core);
+const tapered = core.geometry === "tapered";
+
+const W = 720;
+const pitch = 104;
+const x0 = 46;
+const teeth = 6;
+const rootY = 196;
+const taper = tapered ? -0.06 : 0;
+const edge = profileEdge({ x0, teeth, pitch, angle, rootY, rounded, taper });
+const bottom = 276;
+const xEnd = x0 + teeth * pitch;
+const body = `${edge.d} L ${xEnd} ${bottom} L ${x0} ${bottom} Z`;
+
+// Pitch dimension between crests 1 and 2
+const [c1, c2] = [edge.apexes.crest[1], edge.apexes.crest[2]];
+const dimY = Math.min(c1[1], c2[1]) - 34;
+// Angle at root apex 4
+const ra = edge.apexes.root[4];
+const arc = angleArc(ra[0], ra[1], angle, 54);
+const guides = flankLines(ra[0], ra[1], angle, edge.H + 18);
+const labelY = ra[1] - 54 * Math.cos(((angle / 2) * Math.PI) / 180) - 12;
+const crestLbl = edge.apexes.crest[5];
+const rootLbl = edge.apexes.root[6];
+const cA = edge.apexes.crest[0];
+const yAt = (x) => cA[1] + taper * (x - cA[0]);
+const taperLine = `M ${x0 - 12} ${yAt(x0 - 12) - 10} L ${xEnd + 12} ${yAt(xEnd + 12) - 10}`;
+const desc = `${core.name}: ${angle} degree ${rounded ? "rounded" : "flat-crested"} ${tapered ? "tapered" : "parallel"} thread profile, schematic.`;
+---
+<figure class="drawing">
+  <svg viewBox={`0 0 ${W} 300`} role="img" aria-label={desc}>
+    <defs>
+      <pattern id={`${id}-hatch`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" class="dw-hatch" />
+      </pattern>
+      <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 1.5 L9 5 L0 8.5 Z" class="dw-arrowhead" />
+      </marker>
+    </defs>
+
+    <path d={body} fill={`url(#${id}-hatch)`} class="dw-body" />
+    <path d={edge.d} class="dw-line dw-draw" pathLength="1" />
+
+    {tapered && <path d={taperLine} class="dw-guide" />}
+    <line x1={x0 - 16} y1={bottom + 12} x2={xEnd + 16} y2={bottom + 12} class="dw-axis" />
+
+    <!-- pitch -->
+    <line x1={c1[0]} y1={c1[1] - 6} x2={c1[0]} y2={dimY - 8} class="dw-ext" />
+    <line x1={c2[0]} y1={c2[1] - 6} x2={c2[0]} y2={dimY - 8} class="dw-ext" />
+    <line x1={c1[0]} y1={dimY} x2={c2[0]} y2={dimY} class="dw-dim" marker-start={`url(#${id}-arrow)`} marker-end={`url(#${id}-arrow)`} />
+    <text x={(c1[0] + c2[0]) / 2} y={dimY - 10} class="dw-text" text-anchor="middle">{pitchLabel ?? "Pitch"}</text>
+
+    <!-- angle -->
+    <path d={guides} class="dw-guide" />
+    <path d={arc} class="dw-dim" marker-start={`url(#${id}-arrow)`} marker-end={`url(#${id}-arrow)`} />
+    <text x={ra[0]} y={labelY} class="dw-text dw-strong" text-anchor="middle">{angle}°</text>
+
+    <!-- crest and root labels -->
+    <text x={crestLbl[0]} y={crestLbl[1] - 14} class="dw-text" text-anchor="middle">{rounded ? "Rounded crest" : "Flat crest"}</text>
+    <text x={rootLbl[0] - 8} y={rootLbl[1] + 24} class="dw-text" text-anchor="end">Root</text>
+  </svg>
+  <figcaption>
+    Schematic profile, not to scale.{tapered && " Taper exaggerated for clarity."} Drawn from this page's data.
+  </figcaption>
+</figure>

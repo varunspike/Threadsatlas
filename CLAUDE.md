@@ -19,6 +19,15 @@ Not a profit project: ads (plus voluntary contributions) only to cover running c
 - **Safety:** wrong thread data can cause leaks/failures on pressure systems. Every page carries a "confirm with a gauge or caliper before purchase or installation" note, stronger for pressure/gas/oxygen. Lawyer to review the disclaimer wording before launch of the identifier.
 - **Revenue (start simple):** ads, clearly labelled sponsorships, affiliate links (pitch gauges, PTFE tape, sealants); later a supplier directory and quote-request leads, printable charts, API for companies. Paid placements never change the data.
 - **Hosting:** static site (Astro or Hugo) on Cloudflare Pages or GitHub Pages.
+- **Owner decisions (27 Nov 2026):** code licence MIT (LICENSE added; content licence for the data still to confirm, brief suggests CC BY / CC BY-SA). Do not cite supplier guides (e.g. Swagelok); suppliers are for verifying details, not sources. Focus on threads only: skip thread-less connection systems (UHP face seals such as VCR/VCO-type, PFA flare systems, sanitary clamp unions).
+- **Audience:** industrial engineers, managers, designers, R&D, production, manufacturing and procurement, age 18 to 65. Legibility first.
+
+## Design system (redesign, Nov 2026)
+- Look: drafting office. Cool paper `#F5F7F9`, navy ink `#0F1E38`, one drawing blue `#1D4ED8`, rules `#DCE3EC`. Red `#B42318` is reserved for do-not-mate. Dark mode is a blueprint sheet.
+- Type: Source Serif 4 (headlines, key figures) + IBM Plex Sans (everything else), self-hosted via @fontsource. No all-caps labels, no arrows on links.
+- Signature element: original SVG drawings generated from each thread's data (`src/lib/drawing.js`, `ProfileDrawing.astro`; home hero `HeroDrawing.astro` overlays NPT on BSPT). Only motion: profiles draw once; off under reduced motion.
+- Thread pages are ruled "drawing sheet" sections (title in the margin), ending in an engineering title block. Home: hero + search, families as ruled rows, look-alike pairs (6 shown, rest behind "Show all"), 4-step identification method.
+- **Text size control** (header, 100/115/130/150%, saved in localStorage, applied before paint). All sizes in rem; layout breakpoints are container queries in rem so larger text reflows to fewer columns. Test every change at 390 px and 1280 px, at text size 0 and 3, light and dark, with zero horizontal scroll.
 
 ## Identifier feature (on-screen thread gauge)
 Concept: the user holds the physical thread up to the phone/PC screen and visually matches it to a life-size profile; if it matches they know it's right, otherwise try another type.

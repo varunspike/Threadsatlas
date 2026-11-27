@@ -1,0 +1,37 @@
+---
+// Text size control. Four steps; the choice is remembered in this browser.
+// Every size on the site is in rem, so the whole layout scales and reflows.
+const steps = [
+  { v: "0", label: "Standard text size" },
+  { v: "1", label: "Large text size" },
+  { v: "2", label: "Larger text size" },
+  { v: "3", label: "Largest text size" },
+];
+---
+<div class="textsize" role="group" aria-label="Text size">
+  <span class="textsize-label" aria-hidden="true">Text size</span>
+  {steps.map((s, i) => (
+    <button type="button" data-textsize={s.v} aria-label={s.label} aria-pressed={i === 0 ? "true" : "false"} class={`ts ts-${i}`}>A</button>
+  ))}
+</div>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".textsize button");
+  const sync = () => {
+    const current = root.dataset.textsize ?? "0";
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.textsize === current)));
+  };
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const v = b.dataset.textsize ?? "0";
+      if (v === "0") delete root.dataset.textsize;
+      else root.dataset.textsize = v;
+      try {
+        localStorage.setItem("ta-textsize", v);
+      } catch {}
+      sync();
+    }),
+  );
+  sync();
+</script>

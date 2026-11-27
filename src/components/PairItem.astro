@@ -1,0 +1,14 @@
+---
+import { threadRef, getThread, shortName } from "../lib/threads.js";
+const { p } = Astro.props;
+const b = threadRef(p.b, p.a.core.slug);
+const bt = getThread(p.b);
+---
+<li class="pair">
+  <p class="pair-names">
+    <a href={`/threads/${p.a.core.slug}/#dnm`}>{shortName(p.a)}</a>
+    <span class="pair-x" aria-label="must not mate with">×</span>
+    {bt ? <a href={`${b.href}#dnm`}>{shortName(bt)}</a> : <span>{b.label}</span>}
+  </p>
+  <p class="pair-reason">{p.reason}</p>
+</li>
