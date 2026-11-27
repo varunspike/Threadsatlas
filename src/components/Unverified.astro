@@ -1,0 +1,6 @@
+---
+// Shows a "Not yet verified" tag when the given path is in meta.unverified_fields.
+import { isUnverified } from "../lib/threads.js";
+const { thread, path } = Astro.props;
+---
+{isUnverified(thread, path) && <span class="unverified" title={`${path} is listed in meta.unverified_fields`}>Not yet verified</span>}

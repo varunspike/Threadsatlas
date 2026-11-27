@@ -36,12 +36,13 @@ Optional later: photo analysis with a coin/card for scale, strictly as suggestio
 - `schema/thread.schema.yaml`: JSON Schema (in YAML) with family rules (pipe needs pipe_sealing or parallel_seal; fastener needs the fastener module).
 - `threads/npt.yaml`, `threads/bspp.yaml`, `threads/m12-coarse.yaml`: sample entries, all `status: draft`.
 - `validate.py`: validates every thread file against the schema and checks slug = file name. Run `python -I validate.py` (needs `pyyaml`, `jsonschema`). All three samples pass.
+- **Static site (Astro 5, step 1 done):** `npm install`, then `npm run dev` / `npm run build` (output in `dist/`). `src/lib/threads.js` loads `threads/*.yaml` at build time; `src/pages/threads/[slug].astro` renders one page per thread in a fixed section order (header, safety note, red Do NOT mate box, at a glance, sizes, mates with, sealing/fastener data, identify, standards + India, where used, cautions/notes, sources). Empty sections are hidden; `meta.unverified_fields` paths show a "Not yet verified" tag. Pipe/hydraulic/flare/gas families get the stronger pressure safety note. Refs to threads without a page show "(no page yet)". Pitch in mm is derived from TPI (25.4/TPI) and marked with *. Index page groups threads by family.
 
 ## Data caveats (verify before publishing)
 All content is draft. Entries list `unverified_fields`. Specifically check: NPT size range and mating notes (NPTF/NPSC), BSPP size table, the Indian standard numbers/editions (IS 2643 in particular), M12 stress area and tap drill, and the pitch-matching claims in each "do not mate" reason. Cross-check against the actual standards.
 
 ## Next steps
-1. Scaffold the static site (Astro or Hugo) that reads `threads/*.yaml` and renders one page per thread using the fixed section order, with the red do-not-mate box.
+1. ~~Scaffold the static site~~ (done; Astro). Still to add: illustration slots once SVGs exist, deploy config for Cloudflare Pages.
 2. Build the on-screen gauge (calibration, pitch ruler, zoom) on the NPT page; test with real fittings.
 3. Draw original SVG illustrations (side view, cross-section, life-size profile) for NPT first.
 4. Add BSPT next (the look-alike people confuse with NPT), then the remaining pipe/fitting threads.

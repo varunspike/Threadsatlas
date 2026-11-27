@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { threads, FAMILY_LABELS } from "../lib/threads.js";
+
+// Group by family, keeping the family order from FAMILY_LABELS.
+const groups = Object.keys(FAMILY_LABELS)
+  .map((f) => ({ family: f, items: threads.filter((t) => t.core.family === f) }))
+  .filter((g) => g.items.length > 0);
+---
+<Base title="Thread types by industry">
+  <section class="intro">
+    <h1>Thread types, clearly explained</h1>
+    <p>
+      An open reference for pipe, fitting and fastener threads: what each one is, where it is used,
+      and which look-alikes it must never be mated with.
+    </p>
+  </section>
+
+  {groups.map((g) => (
+    <section>
+      <h2>{FAMILY_LABELS[g.family]}</h2>
+      <ul class="thread-list">
+        {g.items.map((t) => (
+          <li>
+            <a href={`/threads/${t.core.slug}/`}>
+              <span class="name">{t.core.name}</span>
+              <span class="meta">
+                {t.core.geometry} · {t.core.angle_deg}° · {t.meta.status}
+              </span>
+              <span class="summary">{t.core.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

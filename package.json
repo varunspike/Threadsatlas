@@ -1,0 +1,15 @@
+{
+  "name": "threadatlas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "python3 -I validate.py"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "yaml": "2.9.1"
+  }
+}

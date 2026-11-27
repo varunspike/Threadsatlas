@@ -1,0 +1,28 @@
+---
+import "../styles/global.css";
+const { title, description = "Open reference for thread types used across industries." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | ThreadAtlas</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">ThreadAtlas</a>
+      <nav><a href="/">All threads</a></nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Draft reference. Always confirm a thread with a pitch gauge and caliper before purchase or
+        installation. Content is open for contribution; every value needs a cited source.
+      </p>
+    </footer>
+  </body>
+</html>

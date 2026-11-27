@@ -1,0 +1,317 @@
+---
+// One page per thread. The section order below is fixed for every thread;
+// a section is hidden only when the thread has no data for it.
+//  1. Header (name, summary, status)
+//  2. Safety note
+//  3. Do NOT mate with
+//  4. At a glance
+//  5. Sizes
+//  6. Mates with
+//  7. Sealing (pipe_sealing / parallel_seal) or Fastener data
+//  8. How to identify
+//  9. Standards and India equivalent
+// 10. Where it is used
+// 11. Cautions and notes
+// 12. Sources and verification
+import Base from "../../layouts/Base.astro";
+import Unverified from "../../components/Unverified.astro";
+import { threads, threadRef, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS } from "../../lib/threads.js";
+
+export function getStaticPaths() {
+  return threads.map((t) => ({ params: { slug: t.core.slug }, props: { thread: t } }));
+}
+
+const { thread } = Astro.props;
+const { core, modules = {}, extras = {}, meta } = thread;
+const pressure = PRESSURE_FAMILIES.has(core.family);
+
+const sizes = core.sizes ?? [];
+const has = (k) => sizes.some((s) => s[k] !== undefined);
+const sizeCols = {
+  major_mm: has("major_dia_mm"),
+  major_in: has("major_dia_in"),
+  tpi: has("tpi"),
+  pitch: has("pitch_mm") || has("tpi"),
+  note: has("note"),
+};
+// Pitch in mm from TPI is exact arithmetic (25.4 / TPI); marked as derived.
+const pitchOf = (s) =>
+  s.pitch_mm !== undefined
+    ? { value: s.pitch_mm, derived: false }
+    : s.tpi !== undefined
+      ? { value: +(25.4 / s.tpi).toFixed(3), derived: true }
+      : null;
+const majorLabel =
+  core.geometry === "tapered" && core.family === "pipe" ? "Reference OD" : "Major diameter";
+
+const ps = modules.pipe_sealing;
+const pl = modules.parallel_seal;
+const fa = modules.fastener;
+const cautions = [...(extras.material_cautions ?? [])];
+const notes = [...(extras.notes ?? []), ...(extras.legacy_notes ?? [])];
+const severityLabel = { critical: "Critical", caution: "Caution" };
+---
+<Base title={core.name} description={core.summary}>
+  <article class="thread">
+    <!-- 1. Header -->
+    <header class="thread-head">
+      <p class="eyebrow">{FAMILY_LABELS[core.family]}</p>
+      <h1>{core.name}</h1>
+      {core.aliases?.length > 0 && <p class="aliases">Also called: {core.aliases.join(", ")}</p>}
+      <p class="summary">{core.summary}</p>
+      <p class={`status status-${meta.status}`}>
+        Status: {meta.status} · last checked {meta.last_verified}
+      </p>
+    </header>
+
+    <!-- 2. Safety note -->
+    <aside class={`safety ${pressure ? "safety-strong" : ""}`} role="note">
+      <strong>Confirm before you buy or install.</strong>
+      Check the thread with a pitch gauge and caliper against the table on this page before purchase
+      or installation.
+      {pressure && (
+        <span>
+          {" "}A wrong thread on a pressure system can leak or blow out. For gas, oxygen, steam,
+          high-pressure or hazardous media, confirm the thread type and rating with the component
+          manufacturer.
+        </span>
+      )}
+    </aside>
+
+    <!-- 3. Do NOT mate with -->
+    {core.do_not_mate.length > 0 && (
+      <section class="do-not-mate" aria-labelledby="dnm">
+        <h2 id="dnm">Do NOT mate with <Unverified thread={thread} path="core.do_not_mate" /></h2>
+        <ul>
+          {core.do_not_mate.map((d) => {
+            const r = threadRef(d.thread, core.slug);
+            return (
+              <li class={`sev-${d.severity}`}>
+                <span class="sev">{severityLabel[d.severity]}</span>
+                <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}
+                <span class="reason">{d.reason}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <!-- 4. At a glance -->
+    <section aria-labelledby="glance">
+      <h2 id="glance">At a glance</h2>
+      <dl class="facts">
+        <dt>Geometry</dt>
+        <dd>{core.geometry === "tapered" ? "Tapered" : "Parallel (straight)"} <Unverified thread={thread} path="core.geometry" /></dd>
+        <dt>Thread angle</dt>
+        <dd>{core.angle_deg}° included <Unverified thread={thread} path="core.angle_deg" /></dd>
+        {core.crest_root && (<><dt>Crests and roots</dt><dd>{core.crest_root}</dd></>)}
+        <dt>Hand</dt>
+        <dd>{{ right: "Right-hand", left: "Left-hand", both: "Right- and left-hand versions" }[core.handedness ?? "right"]}</dd>
+        {ps?.taper && (
+          <>
+            <dt>Taper</dt>
+            <dd>
+              {ps.taper.ratio}
+              {ps.taper.half_angle_deg !== undefined && ` (half-angle ${ps.taper.half_angle_deg}°)`}
+              <Unverified thread={thread} path="modules.pipe_sealing.taper" />
+            </dd>
+          </>
+        )}
+        {(ps?.seals_on || pl) && (
+          <>
+            <dt>Seals on</dt>
+            <dd>{ps?.seals_on ?? pl.seat_note ?? "A separate seal (see Sealing)"}</dd>
+          </>
+        )}
+      </dl>
+      {extras.handedness_note && <p>{extras.handedness_note}</p>}
+    </section>
+
+    <!-- 5. Sizes -->
+    {sizes.length > 0 && (
+      <section aria-labelledby="sizes">
+        <h2 id="sizes">Sizes <Unverified thread={thread} path="core.sizes" /></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Size</th>
+                {sizeCols.major_mm && <th>{majorLabel} (mm)</th>}
+                {sizeCols.major_in && <th>{majorLabel} (in)</th>}
+                {sizeCols.tpi && <th>TPI</th>}
+                {sizeCols.pitch && <th>Pitch (mm)</th>}
+                {sizeCols.note && <th>Note</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {sizes.map((s) => {
+                const p = pitchOf(s);
+                return (
+                  <tr>
+                    <th scope="row">{s.designation}</th>
+                    {sizeCols.major_mm && <td>{s.major_dia_mm ?? "–"}</td>}
+                    {sizeCols.major_in && <td>{s.major_dia_in ?? "–"}</td>}
+                    {sizeCols.tpi && <td>{s.tpi ?? "–"}</td>}
+                    {sizeCols.pitch && <td>{p ? (p.derived ? <span title="Calculated as 25.4 / TPI">{p.value}*</span> : p.value) : "–"}</td>}
+                    {sizeCols.note && <td>{s.note ?? ""}</td>}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {sizes.some((s) => s.pitch_mm === undefined && s.tpi !== undefined) && (
+          <p class="fine">* Pitch calculated from TPI (25.4 ÷ TPI), rounded to 3 decimals.</p>
+        )}
+        {core.geometry === "tapered" && core.family === "pipe" && (
+          <p class="fine">For tapered pipe threads the reference diameter is the nominal pipe OD, not a measured thread diameter at any point.</p>
+        )}
+      </section>
+    )}
+
+    <!-- 6. Mates with -->
+    {core.mates_with.length > 0 && (
+      <section aria-labelledby="mates">
+        <h2 id="mates">Mates with <Unverified thread={thread} path="core.mates_with" /></h2>
+        <ul class="mates">
+          {core.mates_with.map((m) => {
+            const r = threadRef(m.thread, core.slug);
+            return (
+              <li>
+                <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}
+                {m.fit_note && <span> – {m.fit_note}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <!-- 7. Sealing or fastener data -->
+    {ps && (
+      <section aria-labelledby="sealing">
+        <h2 id="sealing">Sealing</h2>
+        <p>{ps.seals_on && <>Seals on: {ps.seals_on}.</>}</p>
+        <h3>Sealants <Unverified thread={thread} path="modules.pipe_sealing.sealant" /></h3>
+        <ul>
+          {ps.sealant.map((s) => <li><strong>{s.type}</strong>{s.note && <> – {s.note}</>}</li>)}
+        </ul>
+        {ps.makeup && (
+          <>
+            <h3>Make-up <Unverified thread={thread} path="modules.pipe_sealing.makeup" /></h3>
+            <p>{ps.makeup}</p>
+          </>
+        )}
+        {ps.media_cautions?.length > 0 && (
+          <div class="caution-box">
+            <h3>Media and material cautions</h3>
+            <ul>{ps.media_cautions.map((c) => <li>{c}</li>)}</ul>
+            <p class="fine">Check the sealant manufacturer's data sheet for the medium, pressure and temperature.</p>
+          </div>
+        )}
+      </section>
+    )}
+    {pl && (
+      <section aria-labelledby="sealing-par">
+        <h2 id="sealing-par">Sealing</h2>
+        <p>The thread holds the joint; it does not seal. Seal with: {pl.seal_type.map((s) => SEAL_LABELS[s]).join(", ")}.</p>
+        <dl class="facts">
+          {pl.seat_note && (<><dt>Seat</dt><dd>{pl.seat_note}</dd></>)}
+          {pl.port_note && (<><dt>Port</dt><dd>{pl.port_note}</dd></>)}
+          {pl.torque_note && (<><dt>Torque</dt><dd>{pl.torque_note}</dd></>)}
+        </dl>
+      </section>
+    )}
+    {fa && (
+      <section aria-labelledby="fastener">
+        <h2 id="fastener">Fastener data</h2>
+        <dl class="facts">
+          <dt>Property classes</dt><dd>{fa.property_classes.join(", ")}</dd>
+          {fa.tolerance_classes && (<><dt>Tolerance classes</dt><dd>{fa.tolerance_classes.join(", ")}</dd></>)}
+          {fa.pitch_series && (
+            <>
+              <dt>Pitch series</dt>
+              <dd>{fa.pitch_series.map((p) => `${p.name} ${p.pitch_mm} mm`).join(" · ")}</dd>
+            </>
+          )}
+          {fa.stress_area_mm2 !== undefined && (
+            <><dt>Tensile stress area</dt><dd>{fa.stress_area_mm2} mm² <Unverified thread={thread} path="modules.fastener.stress_area_mm2" /></dd></>
+          )}
+          {fa.tap_drill_mm !== undefined && (
+            <><dt>Tap drill</dt><dd>{fa.tap_drill_mm} mm <Unverified thread={thread} path="modules.fastener.tap_drill_mm" /></dd></>
+          )}
+          {fa.torque_note && (<><dt>Torque</dt><dd>{fa.torque_note}</dd></>)}
+          {fa.locking_notes && (<><dt>Locking</dt><dd>{fa.locking_notes}</dd></>)}
+        </dl>
+      </section>
+    )}
+
+    <!-- 8. How to identify -->
+    {extras.identification?.length > 0 && (
+      <section aria-labelledby="identify">
+        <h2 id="identify">How to identify it</h2>
+        <ol>{extras.identification.map((i) => <li>{i}</li>)}</ol>
+      </section>
+    )}
+
+    <!-- 9. Standards and India equivalent -->
+    <section aria-labelledby="standards">
+      <h2 id="standards">Standards</h2>
+      <ul>
+        {core.standards.map((s) => (
+          <li>
+            <strong>{s.designation}</strong>
+            {s.body && ` (${s.body})`}
+            {s.edition && `, edition ${s.edition}`}
+            {s.note && ` – ${s.note}`}
+          </li>
+        ))}
+      </ul>
+      {core.india_equivalent && (
+        <p><strong>India:</strong> {core.india_equivalent} <Unverified thread={thread} path="core.india_equivalent" /></p>
+      )}
+    </section>
+
+    <!-- 10. Where it is used -->
+    <section aria-labelledby="used">
+      <h2 id="used">Where it is used</h2>
+      <p><strong>Industries:</strong> {core.industries.join(", ")}</p>
+      {core.regions?.length > 0 && <p><strong>Regions:</strong> {core.regions.join(", ")}</p>}
+      {extras.regional_variants?.length > 0 && (
+        <><p><strong>Regional variants:</strong></p><ul>{extras.regional_variants.map((v) => <li>{v}</li>)}</ul></>
+      )}
+    </section>
+
+    <!-- 11. Cautions and notes -->
+    {(cautions.length > 0 || notes.length > 0) && (
+      <section aria-labelledby="notes">
+        <h2 id="notes">Cautions and notes</h2>
+        {cautions.length > 0 && <div class="caution-box"><ul>{cautions.map((c) => <li>{c}</li>)}</ul></div>}
+        {notes.length > 0 && <ul>{notes.map((n) => <li>{n}</li>)}</ul>}
+      </section>
+    )}
+
+    <!-- 12. Sources and verification -->
+    <section aria-labelledby="sources" class="sources">
+      <h2 id="sources">Sources and verification</h2>
+      <ul>
+        {meta.sources.map((s) => (
+          <li>
+            {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}
+            {s.edition && `, edition ${s.edition}`}
+          </li>
+        ))}
+      </ul>
+      <dl class="facts">
+        <dt>Status</dt><dd>{meta.status}</dd>
+        <dt>Last verified</dt><dd>{meta.last_verified}</dd>
+        <dt>Reviewer</dt><dd>{meta.reviewer || "Not yet reviewed"}</dd>
+        {meta.contributors?.length > 0 && (<><dt>Contributors</dt><dd>{meta.contributors.join(", ")}</dd></>)}
+      </dl>
+      {meta.unverified_fields?.length > 0 && (
+        <p class="fine">Fields still to confirm: {meta.unverified_fields.join(", ")}</p>
+      )}
+    </section>
+  </article>
+</Base>

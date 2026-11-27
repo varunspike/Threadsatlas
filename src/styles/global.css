@@ -1,0 +1,99 @@
+:root {
+  --bg: #fbfbf9;
+  --surface: #ffffff;
+  --text: #1c1f23;
+  --muted: #5b636d;
+  --line: #dde1e5;
+  --accent: #1f5fa8;
+  --danger: #b3261e;
+  --danger-bg: #fdecea;
+  --warn: #8a5a00;
+  --warn-bg: #fff6e0;
+  --info-bg: #eef4fb;
+  --radius: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181b;
+    --surface: #1d2125;
+    --text: #e6e8ea;
+    --muted: #a0a8b1;
+    --line: #333a41;
+    --accent: #7fb0ea;
+    --danger: #ff8a80;
+    --danger-bg: #3a1c1a;
+    --warn: #f0c060;
+    --warn-bg: #352a12;
+    --info-bg: #1b2a3a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+a { color: var(--accent); }
+main { max-width: 860px; margin: 0 auto; padding: 1rem 16px 3rem; }
+
+.site-header {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 860px; margin: 0 auto; padding: 1rem 16px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); }
+.site-footer { max-width: 860px; margin: 0 auto; padding: 1.5rem 16px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: .2rem 0 .5rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--muted); margin: 0; }
+.aliases { color: var(--muted); margin: 0 0 .5rem; }
+.summary { font-size: 1.1rem; }
+.fine { font-size: .88rem; color: var(--muted); }
+
+.status { display: inline-block; font-size: .85rem; padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--line); }
+.status-draft { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+
+.safety { background: var(--info-bg); padding: .8rem 1rem; border-radius: var(--radius); margin: 1rem 0; }
+.safety-strong { background: var(--warn-bg); border-left: 4px solid var(--warn); }
+
+.do-not-mate {
+  border: 2px solid var(--danger); background: var(--danger-bg);
+  border-radius: var(--radius); padding: .4rem 1rem 1rem; margin: 1.2rem 0;
+}
+.do-not-mate h2 { color: var(--danger); margin-top: .6rem; }
+.do-not-mate ul { list-style: none; padding: 0; margin: 0; }
+.do-not-mate li { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; padding: .6rem 0; border-top: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); }
+.do-not-mate li:first-child { border-top: 0; }
+.do-not-mate .reason { grid-column: 2; }
+.sev { font-size: .75rem; font-weight: 700; text-transform: uppercase; padding: .1rem .45rem; border-radius: 4px; align-self: start; }
+.sev-critical .sev { background: var(--danger); color: var(--surface); }
+.sev-caution .sev { background: var(--warn); color: var(--surface); }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+@media (max-width: 520px) {
+  .facts { grid-template-columns: 1fr; }
+  .facts dd { margin-bottom: .4rem; }
+}
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: .85rem; color: var(--muted); }
+
+.caution-box { background: var(--warn-bg); border-radius: var(--radius); padding: .3rem 1rem; }
+.unverified {
+  display: inline-block; font-size: .72rem; font-weight: 600; vertical-align: middle;
+  padding: .05rem .45rem; border-radius: 4px; border: 1px dashed var(--warn); color: var(--warn);
+}
+
+.thread-list { list-style: none; padding: 0; display: grid; gap: .7rem; }
+.thread-list a { display: block; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); }
+.thread-list a:hover { border-color: var(--accent); }
+.thread-list .name { display: block; font-weight: 600; color: var(--accent); }
+.thread-list .meta { display: block; font-size: .85rem; color: var(--muted); }
+.thread-list .summary { display: block; font-size: .95rem; }
+.no-page { font-size: .8rem; font-weight: 400; color: var(--muted); }
