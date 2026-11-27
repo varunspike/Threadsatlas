@@ -1,0 +1,62 @@
+core:
+  slug: jic-37-flare
+  name: JIC 37 deg flare (SAE J514)
+  aliases: [JIC, 37 deg flare, AN-style flare (related, not identical), ISO 8434-2]
+  summary: Tube and hose connection sealed metal-to-metal on a 37 deg flare seat; the UN/UNF thread only clamps the seat.
+  family: flare
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: SAE J514, body: SAE, note: "Hydraulic tube fittings" }
+    - { designation: ISO 8434-2, body: ISO, note: "37 deg flared connectors" }
+  regions: [North America, Global hydraulics]
+  industries: [Mobile hydraulics, Industrial hydraulics, Instrumentation tubing, Oil and gas]
+  sizes:
+    - { designation: "-4 (1/4 in tube)",    major_dia_in: 0.4375, tpi: 20, note: "7/16-20 UNF" }
+    - { designation: "-5 (5/16 in tube)",   major_dia_in: 0.5,    tpi: 20, note: "1/2-20 UNF" }
+    - { designation: "-6 (3/8 in tube)",    major_dia_in: 0.5625, tpi: 18, note: "9/16-18 UNF" }
+    - { designation: "-8 (1/2 in tube)",    major_dia_in: 0.75,   tpi: 16, note: "3/4-16 UNF" }
+    - { designation: "-10 (5/8 in tube)",   major_dia_in: 0.875,  tpi: 14, note: "7/8-14 UNF" }
+    - { designation: "-12 (3/4 in tube)",   major_dia_in: 1.0625, tpi: 12, note: "1-1/16-12 UN" }
+    - { designation: "-16 (1 in tube)",     major_dia_in: 1.3125, tpi: 12, note: "1-5/16-12 UN" }
+  mates_with:
+    - { thread: jic-37-flare, fit_note: "37 deg male flare with 37 deg female swivel or flared tube and sleeve." }
+  do_not_mate:
+    - thread: sae-45-flare
+      severity: critical
+      reason: "Several sizes share the same thread (for example 7/16-20 and 3/4-16), so the nut runs on, but 37 deg and 45 deg seats touch on a line and leak or crack."
+    - thread: jis-30-flare
+      severity: critical
+      reason: "Different seat angle; may also share a similar size. Seats do not seal against each other."
+    - thread: orfs
+      severity: critical
+      reason: "Face seal and flare seat are different sealing methods; threads differ at most sizes."
+    - thread: sae-orb
+      severity: critical
+      reason: "Same UN/UNF threads per dash size, so a JIC male end can screw into an ORB port, but there is no O-ring and no seat to seal on."
+modules:
+  connection:
+    seal_mechanism: "Metal-to-metal contact between the 37 deg male nose and the 37 deg female seat or flared tube."
+    seal_location: flare_seat
+    seat_angle_deg: 37
+    seat_angle_note: "37 deg measured from the centreline (74 deg included)."
+    retention_thread: "UN/UNF straight thread (ASME B1.1), 2A/2B class"
+    thread_seals: false
+    sealant_note: "Do not use tape or sealant on the threads or seat; it does not help the seal and can contaminate the system."
+    check_before_use:
+      - "Seat angle with a seat-angle gauge (37 vs 45 vs 30 deg)."
+      - "Thread size and TPI with a UN pitch gauge."
+      - "Flare quality on tube ends: no cracks, even and concentric."
+      - "Pressure rating of the actual fitting, tube and hose for the service."
+extras:
+  identification:
+    - "Measure thread OD and TPI; compare with the table above."
+    - "Check the seat with a flare-angle gauge. A 37 deg seat looks very like 45 deg by eye."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "SAE J514 Hydraulic Tube Fittings", edition: "add edition" }
+    - { title: "ISO 8434-2 Metallic tube connections for fluid power - 37 deg flared connectors", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.seat_angle_note]

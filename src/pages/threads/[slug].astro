@@ -7,7 +7,7 @@
 //  4. At a glance
 //  5. Sizes
 //  6. Mates with
-//  7. Sealing (pipe_sealing / parallel_seal) or Fastener data
+//  7. Sealing (pipe_sealing / parallel_seal / connection) or Fastener data
 //  8. How to identify
 //  9. Standards and India equivalent
 // 10. Where it is used
@@ -15,7 +15,7 @@
 // 12. Sources and verification
 import Base from "../../layouts/Base.astro";
 import Unverified from "../../components/Unverified.astro";
-import { threads, threadRef, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS } from "../../lib/threads.js";
+import { threads, threadRef, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS, SEAL_LOCATION_LABELS } from "../../lib/threads.js";
 
 export function getStaticPaths() {
   return threads.map((t) => ({ params: { slug: t.core.slug }, props: { thread: t } }));
@@ -47,6 +47,7 @@ const majorLabel =
 const ps = modules.pipe_sealing;
 const pl = modules.parallel_seal;
 const fa = modules.fastener;
+const cn = modules.connection;
 const cautions = [...(extras.material_cautions ?? [])];
 const notes = [...(extras.notes ?? []), ...(extras.legacy_notes ?? [])];
 const severityLabel = { critical: "Critical", caution: "Caution" };
@@ -55,13 +56,18 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
   <article class="thread">
     <!-- 1. Header -->
     <header class="thread-head">
-      <p class="eyebrow">{FAMILY_LABELS[core.family]}</p>
+      <p class="breadcrumb"><a href="/">All threads</a> / {FAMILY_LABELS[core.family]}</p>
       <h1>{core.name}</h1>
       {core.aliases?.length > 0 && <p class="aliases">Also called: {core.aliases.join(", ")}</p>}
-      <p class="summary">{core.summary}</p>
-      <p class={`status status-${meta.status}`}>
-        Status: {meta.status} · last checked {meta.last_verified}
-      </p>
+      <ul class="chips">
+        <li class="chip">{core.geometry === "tapered" ? "Tapered" : "Parallel"}</li>
+        <li class="chip">{core.angle_deg}° thread</li>
+        {cn && <li class="chip">Thread does not seal</li>}
+        <li class={`chip ${meta.status === "draft" ? "chip-draft" : ""}`}>
+          {meta.status === "draft" ? "Draft, not yet reviewed" : meta.status} · checked {meta.last_verified}
+        </li>
+      </ul>
+      <p class="lead">{core.summary}</p>
     </header>
 
     <!-- 2. Safety note -->
@@ -88,7 +94,7 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
             return (
               <li class={`sev-${d.severity}`}>
                 <span class="sev">{severityLabel[d.severity]}</span>
-                <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}
+                <span><strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}</span>
                 <span class="reason">{d.reason}</span>
               </li>
             );
@@ -122,6 +128,20 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
           <>
             <dt>Seals on</dt>
             <dd>{ps?.seals_on ?? pl.seat_note ?? "A separate seal (see Sealing)"}</dd>
+          </>
+        )}
+        {cn && (
+          <>
+            <dt>Seals on</dt>
+            <dd>{SEAL_LOCATION_LABELS[cn.seal_location] ?? cn.seal_mechanism} (not the thread)</dd>
+            <dt>Holding thread</dt>
+            <dd>{cn.retention_thread}</dd>
+            {cn.seat_angle_deg !== undefined && (
+              <>
+                <dt>Seat angle</dt>
+                <dd>{cn.seat_angle_deg}° <Unverified thread={thread} path="modules.connection.seat_angle_deg" /></dd>
+              </>
+            )}
           </>
         )}
       </dl>
@@ -179,7 +199,7 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
             const r = threadRef(m.thread, core.slug);
             return (
               <li>
-                <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}
+                <span><strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>{!r.exists && !r.self && <span class="no-page"> (no page yet)</span>}</span>
                 {m.fit_note && <span> – {m.fit_note}</span>}
               </li>
             );
@@ -221,6 +241,25 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
           {pl.port_note && (<><dt>Port</dt><dd>{pl.port_note}</dd></>)}
           {pl.torque_note && (<><dt>Torque</dt><dd>{pl.torque_note}</dd></>)}
         </dl>
+      </section>
+    )}
+    {cn && (
+      <section aria-labelledby="sealing-conn">
+        <h2 id="sealing-conn">How it seals <Unverified thread={thread} path="modules.connection" /></h2>
+        <p>
+          {cn.thread_seals ? "The thread is part of the seal." : "The thread only holds the joint together. The seal is made here:"}
+          {" "}{cn.seal_mechanism} <Unverified thread={thread} path="modules.connection.seal_mechanism" />
+        </p>
+        <dl class="facts">
+          {cn.seat_angle_note && (<><dt>Seat angle</dt><dd>{cn.seat_angle_note} <Unverified thread={thread} path="modules.connection.seat_angle_note" /></dd></>)}
+          {cn.sealant_note && (<><dt>Sealant</dt><dd>{cn.sealant_note}</dd></>)}
+        </dl>
+        {cn.check_before_use?.length > 0 && (
+          <div class="caution-box">
+            <h3>Check before fitting or ordering <Unverified thread={thread} path="modules.connection.check_before_use" /></h3>
+            <ul>{cn.check_before_use.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        )}
       </section>
     )}
     {fa && (
@@ -299,7 +338,8 @@ const severityLabel = { critical: "Critical", caution: "Caution" };
         {meta.sources.map((s) => (
           <li>
             {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}
-            {s.edition && `, edition ${s.edition}`}
+            {s.edition && !/^add\b/i.test(s.edition) && `, edition ${s.edition}`}
+            {(!s.edition || /^add\b/i.test(s.edition)) && <span class="unverified">Edition not yet recorded</span>}
           </li>
         ))}
       </ul>

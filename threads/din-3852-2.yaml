@@ -1,0 +1,62 @@
+core:
+  slug: din-3852-2
+  name: DIN 3852-2 / ISO 1179 G-thread port
+  aliases: [BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1]
+  summary: Parallel G (BSPP) thread port where a washer, sealing edge or elastomer ring on the stud seals against a flat face.
+  family: hydraulic_port
+  geometry: parallel
+  angle_deg: 55
+  crest_root: Rounded (Whitworth form)
+  standards:
+    - { designation: DIN 3852-2, body: DIN, note: "Stud ends and ports with G threads; check current status (withdrawn/replaced)" }
+    - { designation: ISO 1179-1 to -4, body: ISO, note: "Ports and stud ends with ISO 228-1 threads" }
+  regions: [Europe, Asia-Pacific, India]
+  industries: [Industrial hydraulics, Pneumatics, Instrumentation, Hydraulic manifolds and valves]
+  sizes:
+    - { designation: G1/8, major_dia_mm: 9.728,  tpi: 28 }
+    - { designation: G1/4, major_dia_mm: 13.157, tpi: 19 }
+    - { designation: G3/8, major_dia_mm: 16.662, tpi: 19 }
+    - { designation: G1/2, major_dia_mm: 20.955, tpi: 14 }
+    - { designation: G3/4, major_dia_mm: 26.441, tpi: 14 }
+    - { designation: G1,   major_dia_mm: 33.249, tpi: 11 }
+  mates_with:
+    - { thread: din-3852-2, fit_note: "Stud end of the same form (A: sealing ring, B: sealing edge, E: elastomer ring) into a port with a flat spot-face." }
+    - { thread: bspp, fit_note: "Same G thread (ISO 228-1). The port must have the flat face the seal needs." }
+  do_not_mate:
+    - thread: bspt
+      severity: critical
+      reason: "A tapered R male will start in the G port and may feel tight, but it wedges on the thread and can crack the port; it does not use the face seal."
+    - thread: npt
+      severity: critical
+      reason: "60 deg tapered thread; at 1/2 and 3/4 in the 14 TPI pitch matches and it starts, then leaks or damages the port."
+    - thread: iso-6149
+      severity: caution
+      reason: "Metric O-ring port: different thread and different seal."
+    - thread: jis-30-flare
+      severity: caution
+      reason: "Same G thread on some JIS fittings, but a 30 deg seat, not a flat face."
+modules:
+  connection:
+    seal_mechanism: "Form A: bonded or flat sealing ring under the stud shoulder. Form B: a sealing edge on the stud bites the face. Form E: elastomer ring in the stud shoulder."
+    seal_location: shoulder_gasket
+    retention_thread: "G parallel pipe thread (ISO 228-1)"
+    thread_seals: false
+    sealant_note: "No tape or paste on the threads; the face seal does the work."
+    check_before_use:
+      - "Which form the stud is (A, B or E) and that the port face suits it."
+      - "Port spot-face is flat, square and undamaged."
+      - "Seal material suits the fluid and temperature."
+extras:
+  identification:
+    - "Count TPI with a 55 deg pitch gauge; no taper along the thread."
+    - "Check the stud shoulder: washer, sharp edge or rubber ring tells you the form."
+  notes:
+    - "DIN 3852 has largely been replaced by ISO 1179 for G threads and ISO 9974 for metric; check which one a drawing calls for."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "DIN 3852-2 Stud ends with pipe threads (ISO 228-1)", edition: "add edition and status" }
+    - { title: "ISO 1179-1 to -4 Connections for general use and fluid power - Ports and stud ends with ISO 228-1 threads", edition: "add edition" }
+  unverified_fields: [core.standards, core.mates_with, core.do_not_mate, modules.connection.seal_mechanism, extras.notes]

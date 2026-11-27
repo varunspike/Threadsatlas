@@ -1,0 +1,53 @@
+core:
+  slug: en-837-gauge
+  name: EN 837 pressure gauge connection
+  aliases: [Gauge process connection, G1/2 B gauge, G1/4 B gauge]
+  summary: Pressure-gauge stem connection, usually G1/2 B or G1/4 B (or metric), sealed on a gasket at the stem end, not on the thread.
+  family: gauge_connection
+  geometry: parallel
+  angle_deg: 55
+  standards:
+    - { designation: EN 837-1, body: CEN, note: "Bourdon tube pressure gauges, including connection dimensions" }
+    - { designation: EN 837-3, body: CEN, note: "Diaphragm and capsule gauges" }
+  regions: [Europe, India, Global instrumentation]
+  industries: [Process and instrumentation, Hydraulics, Water and utilities, Oil and gas, Pharma and food]
+  sizes:
+    - { designation: G1/4 B, major_dia_mm: 13.157, tpi: 19 }
+    - { designation: G1/2 B, major_dia_mm: 20.955, tpi: 14 }
+    - { designation: M12x1.5, major_dia_mm: 12, pitch_mm: 1.5 }
+    - { designation: M20x1.5, major_dia_mm: 20, pitch_mm: 1.5 }
+  mates_with:
+    - { thread: en-837-gauge, fit_note: "Gauge stem into a gauge port, gauge adapter or valve with the matching thread and a flat seal face." }
+  do_not_mate:
+    - thread: npt
+      severity: critical
+      reason: "US gauges often use 1/4 or 1/2 NPT stems. 1/2 NPT and G1/2 share 14 TPI and start together, then leak."
+    - thread: bspt
+      severity: critical
+      reason: "Tapered R stem in a parallel gauge port wedges on the thread and bypasses the gasket seal."
+    - thread: din-3852-2
+      severity: caution
+      reason: "Same G thread on some sizes, but stud and seal geometry differ; check that the port face suits the gauge gasket."
+modules:
+  connection:
+    seal_mechanism: "A flat gasket is compressed between the end of the gauge stem and the bottom or face of the port."
+    seal_location: shoulder_gasket
+    retention_thread: "G parallel (ISO 228-1) or metric fine"
+    thread_seals: false
+    sealant_note: "Use the gasket; tape on a parallel thread does not make it a tapered seal."
+    check_before_use:
+      - "Stem thread: G, NPT or metric. Read the gauge dial or datasheet."
+      - "Gasket material suits the medium (oxygen gauges need oil-free, oxygen-rated parts)."
+      - "Gauge range and port rating suit the system pressure."
+extras:
+  identification:
+    - "Check the gauge dial or datasheet first: many state the connection (e.g. G1/2 B or 1/2 NPT)."
+    - "Measure OD and pitch; look for taper on the stem."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "EN 837-1 Pressure gauges - Bourdon tube pressure gauges", edition: "add edition" }
+    - { title: "EN 837-3 Pressure gauges - Diaphragm and capsule pressure gauges", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.seal_mechanism]

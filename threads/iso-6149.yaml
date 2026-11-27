@@ -1,0 +1,57 @@
+core:
+  slug: iso-6149
+  name: ISO 6149 metric O-ring port
+  aliases: [Metric ORB, ISO 6149-1 port, ISO 6149-2/-3 stud ends]
+  summary: Metric straight-thread port sealed by an O-ring on the stud in a port chamfer; the metric thread only holds the joint.
+  family: hydraulic_port
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: ISO 6149-1, body: ISO, note: "Ports with O-ring seal in truncated housing" }
+    - { designation: ISO 6149-2 / ISO 6149-3, body: ISO, note: "Heavy-duty and light-duty stud ends" }
+  regions: [Europe, Global hydraulics]
+  industries: [Industrial hydraulics, Mobile hydraulics, Hydraulic manifolds and valves]
+  sizes:
+    - { designation: M8x1,   major_dia_mm: 8,  pitch_mm: 1 }
+    - { designation: M10x1,  major_dia_mm: 10, pitch_mm: 1 }
+    - { designation: M12x1.5, major_dia_mm: 12, pitch_mm: 1.5 }
+    - { designation: M14x1.5, major_dia_mm: 14, pitch_mm: 1.5 }
+    - { designation: M16x1.5, major_dia_mm: 16, pitch_mm: 1.5 }
+    - { designation: M18x1.5, major_dia_mm: 18, pitch_mm: 1.5 }
+    - { designation: M22x1.5, major_dia_mm: 22, pitch_mm: 1.5 }
+    - { designation: M27x2,  major_dia_mm: 27, pitch_mm: 2 }
+    - { designation: M33x2,  major_dia_mm: 33, pitch_mm: 2 }
+  mates_with:
+    - { thread: iso-6149, fit_note: "ISO 6149-2 or -3 stud end with its O-ring into an ISO 6149-1 port." }
+  do_not_mate:
+    - thread: din-3852-2
+      severity: critical
+      reason: "Metric DIN/ISO 9974 ports use the same metric thread but seal on a flat face with a washer or edge; the O-ring stud does not seal there and vice versa."
+    - thread: sae-orb
+      severity: caution
+      reason: "Same sealing idea but inch threads."
+    - thread: metric-parallel
+      severity: caution
+      reason: "A plain metric bolt or plug fits the thread but has no O-ring; it will not seal."
+modules:
+  connection:
+    seal_mechanism: "O-ring on the stud end is squeezed into a truncated cone housing at the port mouth."
+    seal_location: port_chamfer
+    retention_thread: "ISO metric fine thread (ISO 261)"
+    thread_seals: false
+    sealant_note: "No sealant on the threads."
+    check_before_use:
+      - "Port has the ISO 6149 O-ring housing (the standard calls for an identification mark on the port face; check)."
+      - "O-ring compound suits the fluid and temperature."
+      - "Pressure rating of the actual stud end (heavy or light duty)."
+extras:
+  identification:
+    - "Measure OD and pitch with a metric pitch gauge."
+    - "Look at the port face: an ISO 6149 port has an O-ring cone at the mouth, not a flat spot-face only."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "ISO 6149-1/-2/-3 Connections for hydraulic fluid power and general use - Ports and stud ends with ISO 261 metric threads and O-ring sealing", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.check_before_use]

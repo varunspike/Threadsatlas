@@ -1,36 +1,54 @@
 ---
 import Base from "../layouts/Base.astro";
-import { threads, FAMILY_LABELS } from "../lib/threads.js";
+import { threads, threadRef, FAMILY_LABELS, sealsOn } from "../lib/threads.js";
 
 // Group by family, keeping the family order from FAMILY_LABELS.
 const groups = Object.keys(FAMILY_LABELS)
   .map((f) => ({ family: f, items: threads.filter((t) => t.core.family === f) }))
   .filter((g) => g.items.length > 0);
+
+// First critical look-alike, shown on each card so the risk is visible before clicking.
+const lookalike = (t) => {
+  const d = t.core.do_not_mate.find((x) => x.severity === "critical");
+  return d ? threadRef(d.thread, t.core.slug).label : null;
+};
 ---
 <Base title="Thread types by industry">
-  <section class="intro">
-    <h1>Thread types, clearly explained</h1>
-    <p>
-      An open reference for pipe, fitting and fastener threads: what each one is, where it is used,
-      and which look-alikes it must never be mated with.
+  <section class="hero">
+    <p class="eyebrow">Open source · Every value sourced · Community reviewed</p>
+    <h1>Identify the thread. Know what it must never mate with.</h1>
+    <p class="lead">
+      A free reference for pipe, fitting, port and fastener threads: what each one is, how it seals,
+      where it is used, and the look-alikes that cause leaks.
     </p>
   </section>
 
   {groups.map((g) => (
-    <section>
-      <h2>{FAMILY_LABELS[g.family]}</h2>
+    <section class="family" aria-labelledby={`fam-${g.family}`}>
+      <div class="family-head">
+        <h2 id={`fam-${g.family}`}>{FAMILY_LABELS[g.family]}</h2>
+        <span class="count">{g.items.length} {g.items.length === 1 ? "page" : "pages"}</span>
+      </div>
       <ul class="thread-list">
-        {g.items.map((t) => (
-          <li>
-            <a href={`/threads/${t.core.slug}/`}>
-              <span class="name">{t.core.name}</span>
-              <span class="meta">
-                {t.core.geometry} · {t.core.angle_deg}° · {t.meta.status}
-              </span>
-              <span class="summary">{t.core.summary}</span>
-            </a>
-          </li>
-        ))}
+        {g.items.map((t) => {
+          const seal = sealsOn(t);
+          const la = lookalike(t);
+          return (
+            <li>
+              <a href={`/threads/${t.core.slug}/`}>
+                <span class="name">{t.core.name}</span>
+                <ul class="chips">
+                  <li class="chip">{t.core.geometry === "tapered" ? "Tapered" : "Parallel"}</li>
+                  <li class="chip">{t.core.angle_deg}° thread</li>
+                  {seal && <li class="chip">Seals: {seal}</li>}
+                  {t.meta.status === "draft" && <li class="chip chip-draft">Draft</li>}
+                </ul>
+                <span class="summary">{t.core.summary}</span>
+                {la && <span class="lookalike">Do not mate with {la}</span>}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </section>
   ))}

@@ -1,0 +1,56 @@
+core:
+  slug: jis-30-flare
+  name: JIS 30 deg flare (Japanese hydraulic)
+  aliases: [JIS B 8363, Komatsu-style 30 deg, PF thread 30 deg seat]
+  summary: Japanese hydraulic connection with a 30 deg seat; uses G (PF) parallel threads or metric threads. Sealed on the seat, not the thread.
+  family: flare
+  geometry: parallel
+  angle_deg: 55
+  standards:
+    - { designation: JIS B 8363, body: JISC, note: "Hydraulic hose fittings; verify the exact standard covering the seat" }
+  regions: [Japan, Japanese-origin machinery worldwide, India]
+  industries: [Construction machinery, Mobile hydraulics, Industrial hydraulics]
+  sizes:
+    - { designation: G1/4 (PF1/4), major_dia_mm: 13.157, tpi: 19 }
+    - { designation: G3/8 (PF3/8), major_dia_mm: 16.662, tpi: 19 }
+    - { designation: G1/2 (PF1/2), major_dia_mm: 20.955, tpi: 14 }
+    - { designation: G3/4 (PF3/4), major_dia_mm: 26.441, tpi: 14 }
+    - { designation: G1 (PF1),     major_dia_mm: 33.249, tpi: 11 }
+  mates_with:
+    - { thread: jis-30-flare, fit_note: "JIS 30 deg male seat with a JIS 30 deg female swivel of the same thread." }
+  do_not_mate:
+    - thread: jic-37-flare
+      severity: critical
+      reason: "37 deg vs 30 deg seat; different thread series. Seats do not seal."
+    - thread: din-3852-2
+      severity: caution
+      reason: "Same G thread, but a flat-face port; a 30 deg male seat does not seal on it."
+    - thread: bspt
+      severity: caution
+      reason: "Tapered thread; does not use the seat."
+modules:
+  connection:
+    seal_mechanism: "Metal-to-metal contact on a 30 deg seat between the male nose and the female swivel."
+    seal_location: cone_seat
+    seat_angle_deg: 30
+    seat_angle_note: "Called a 30 deg seat; confirm on the drawing whether 30 deg is the half-angle or included angle before comparing with gauges."
+    retention_thread: "G (PF) parallel thread (ISO 228-1 form), or metric on some variants"
+    thread_seals: false
+    sealant_note: "No sealant; the seat seals."
+    check_before_use:
+      - "Seat angle with a seat-angle gauge."
+      - "Thread: G (PF) vs metric (JIS M) vs JIS tapered (PT)."
+      - "Pressure rating of the actual fitting and hose."
+extras:
+  identification:
+    - "55 deg pitch gauge fits G (PF) threads; metric variants need a 60 deg metric gauge."
+    - "Check the seat angle; JIC 37 deg and JIS 30 deg look similar by eye."
+  notes:
+    - "Japanese drawings use PF for parallel G threads and PT for tapered (R) threads."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "JIS B 8363 Hydraulic hose fittings (verify)", edition: "add edition" }
+  unverified_fields: [core.standards, core.sizes, core.do_not_mate, modules.connection.seat_angle_deg, modules.connection.seat_angle_note]

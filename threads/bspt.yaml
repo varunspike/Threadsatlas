@@ -1,0 +1,61 @@
+core:
+  slug: bspt
+  name: BSPT (British Standard Pipe Taper)
+  aliases: [R thread (male taper), Rc (female taper), Rp (female parallel for R male), ISO 7-1, EN 10226-1]
+  summary: Tapered 55 deg pipe thread; seals on the thread flanks with sealant. The common look-alike of NPT.
+  family: pipe
+  geometry: tapered
+  angle_deg: 55
+  crest_root: Rounded (Whitworth form)
+  standards:
+    - { designation: ISO 7-1, body: ISO, note: "Pipe threads where pressure-tight joints are made on the threads" }
+    - { designation: EN 10226-1, body: CEN, note: "European equivalent; verify current part numbering" }
+  india_equivalent: "IS 554 (adopts ISO 7-1; verify current edition)"
+  regions: [Europe, Asia-Pacific, Middle East, Commonwealth countries, India]
+  industries: [Water and plumbing, General industrial piping, Process and instrumentation, Compressed air, Oil and gas]
+  sizes:
+    - { designation: R1/8, major_dia_mm: 9.728,  tpi: 28 }
+    - { designation: R1/4, major_dia_mm: 13.157, tpi: 19 }
+    - { designation: R3/8, major_dia_mm: 16.662, tpi: 19 }
+    - { designation: R1/2, major_dia_mm: 20.955, tpi: 14 }
+    - { designation: R3/4, major_dia_mm: 26.441, tpi: 14 }
+    - { designation: R1,   major_dia_mm: 33.249, tpi: 11 }
+  mates_with:
+    - { thread: bspt, fit_note: "R male into Rc (tapered) female: taper-to-taper joint." }
+    - { thread: "Rp (parallel female)", fit_note: "R male into Rp female is a designed pairing in ISO 7-1; seals on the thread with sealant." }
+  do_not_mate:
+    - thread: npt
+      severity: critical
+      reason: "55 deg vs 60 deg form. At 1/2 in and 3/4 in both are 14 TPI, so they start together and feel right, then leak. Other sizes differ in pitch."
+    - thread: bspp
+      severity: caution
+      reason: "A tapered R male into a parallel G port is not the designed pair for a G port with a sealing seat. Use the matching G male with its washer or O-ring."
+    - thread: npsm
+      severity: critical
+      reason: "60 deg parallel mechanical thread; different form and, at most sizes, different pitch."
+modules:
+  pipe_sealing:
+    taper: { ratio: "1:16 on diameter", half_angle_deg: 1.79 }
+    seals_on: "Thread flanks wedging together, with sealant filling the gaps"
+    sealant:
+      - { type: PTFE tape, note: "Male thread only, leave the first thread bare, wrap in the tightening direction." }
+      - { type: Anaerobic pipe sealant, note: "Check the rating for the medium, pressure and temperature." }
+    makeup: "Hand-tight, then tighten with a spanner as the fitting maker specifies. Do not back off to align."
+    media_cautions:
+      - "Oxygen, gas, high-purity and aggressive media: use only sealants rated for that service."
+      - "Potable water: use sealants approved for drinking water in your region."
+extras:
+  identification:
+    - "Count TPI with a Whitworth (55 deg) pitch gauge. A 60 deg gauge will not sit cleanly in the flanks."
+    - "Measure the OD at the first and last full threads; a taper shows a change of about 1/16 of the length."
+    - "At 1/2 in and 3/4 in, a pitch gauge alone cannot separate BSPT from NPT; check the flank angle and the marking."
+  notes:
+    - "Marking on fittings: R = male taper, Rc = female taper, Rp = female parallel used with R male."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "ISO 7-1 Pipe threads where pressure-tight joints are made on the threads" }
+    - { title: "IS 554 Pipe threads where pressure-tight joints are made on the threads (verify edition)" }
+  unverified_fields: [core.sizes, core.india_equivalent, core.mates_with, core.do_not_mate, core.standards]

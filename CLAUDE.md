@@ -34,7 +34,10 @@ Optional later: photo analysis with a coin/card for scale, strictly as suggestio
 
 ## Current state
 - `schema/thread.schema.yaml`: JSON Schema (in YAML) with family rules (pipe needs pipe_sealing or parallel_seal; fastener needs the fastener module).
-- `threads/npt.yaml`, `threads/bspp.yaml`, `threads/m12-coarse.yaml`: sample entries, all `status: draft`.
+- `threads/*.yaml`: 12 entries, all `status: draft`. Pipe: NPT, BSPT, BSPP, NPSM. Fastener: M12 coarse. End connections: JIC 37 deg flare, SAE ORB, ORFS, ISO 6149, DIN 3852-2 / ISO 1179, EN 837 gauge, JIS 30 deg flare.
+- Schema has a `connection` module (seal mechanism, seal location, seat angle, holding thread, checks) required for families `hydraulic_port`, `flare`, `face_seal`, `gauge_connection`. Use it whenever the thread only holds the joint and something else seals.
+- **v0.1 prototype** (Next.js, repo `varunspike/AuditedoldTA`) was reviewed and is NOT the codebase; this repo is the live one. Ported so far: visual style (navy/pale-blue cards), end-connection content (rewritten as YAML with sizes and unverified flags). Not yet ported: UNC/UNF and other metric fastener sizes, Acme/Tr/buttress, UHP face seal (VCR/VCO-type), PFA, DIN 11851/11853/11864 sanitary, PV cable glands, analytical fluidics ports, thread finder, compare page, overlay, data policy text. Skipped on purpose: "NPT with shoulder O-seal" (vendor-specific), AI-generated market images, Swagelok guide measured male/female diameters (unverified; owner to decide on citing a single supplier's guide).
+- CI: `.github/workflows/check.yml` runs `validate.py` and `npm run build` on every PR and on `main`.
 - `validate.py`: validates every thread file against the schema and checks slug = file name. Run `python -I validate.py` (needs `pyyaml`, `jsonschema`). All three samples pass.
 - **Static site (Astro 5, step 1 done):** `npm install`, then `npm run dev` / `npm run build` (output in `dist/`). `src/lib/threads.js` loads `threads/*.yaml` at build time; `src/pages/threads/[slug].astro` renders one page per thread in a fixed section order (header, safety note, red Do NOT mate box, at a glance, sizes, mates with, sealing/fastener data, identify, standards + India, where used, cautions/notes, sources). Empty sections are hidden; `meta.unverified_fields` paths show a "Not yet verified" tag. Pipe/hydraulic/flare/gas families get the stronger pressure safety note. Refs to threads without a page show "(no page yet)". Pitch in mm is derived from TPI (25.4/TPI) and marked with *. Index page groups threads by family.
 
@@ -42,11 +45,11 @@ Optional later: photo analysis with a coin/card for scale, strictly as suggestio
 All content is draft. Entries list `unverified_fields`. Specifically check: NPT size range and mating notes (NPTF/NPSC), BSPP size table, the Indian standard numbers/editions (IS 2643 in particular), M12 stress area and tap drill, and the pitch-matching claims in each "do not mate" reason. Cross-check against the actual standards.
 
 ## Next steps
-1. ~~Scaffold the static site~~ (done; Astro). Still to add: illustration slots once SVGs exist, deploy config for Cloudflare Pages.
+1. ~~Scaffold the static site~~ (done; Astro). Still to add: illustration slots once SVGs exist. Cloudflare Pages settings: build `npm run build`, output `dist`, Node from `.node-version`.
 2. Build the on-screen gauge (calibration, pitch ruler, zoom) on the NPT page; test with real fittings.
 3. Draw original SVG illustrations (side view, cross-section, life-size profile) for NPT first.
-4. Add BSPT next (the look-alike people confuse with NPT), then the remaining pipe/fitting threads.
-5. Repo hygiene: README, CONTRIBUTING (sourcing and copyright rules), LICENSE files (code and content), CI running `validate.py` on every PR.
+4. ~~Add BSPT~~ (done, draft). Next: SAE 45 deg flare, NPTF, metric parallel, UHP face seal; then continue porting v0.1 (see Current state).
+5. Repo hygiene: README, CONTRIBUTING (sourcing and copyright rules; reuse v0.1 DATA_POLICY wording), LICENSE files (owner to choose code + content licences). ~~CI~~ done.
 6. Later: fastener set, India standards mapping, cross-reference layer, ads/sponsor slots, supplier directory.
 
 ## Working style

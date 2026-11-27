@@ -1,0 +1,61 @@
+core:
+  slug: sae-orb
+  name: SAE O-ring boss (ORB, SAE J1926)
+  aliases: [ORB, SAE straight thread O-ring port, ISO 11926]
+  summary: Straight UN/UNF port; an O-ring on the male stud seals in a chamfer at the port mouth. The thread does not seal.
+  family: hydraulic_port
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: SAE J1926, body: SAE, note: "Straight thread O-ring port" }
+    - { designation: ISO 11926, body: ISO, note: "Ports and stud ends with UN threads and O-ring sealing" }
+  regions: [North America, Global hydraulics]
+  industries: [Mobile hydraulics, Industrial hydraulics, Hydraulic manifolds and valves, Power units]
+  sizes:
+    - { designation: "-2", major_dia_in: 0.3125, tpi: 24, note: "5/16-24 UNF" }
+    - { designation: "-3", major_dia_in: 0.375,  tpi: 24, note: "3/8-24 UNF" }
+    - { designation: "-4", major_dia_in: 0.4375, tpi: 20, note: "7/16-20 UNF" }
+    - { designation: "-5", major_dia_in: 0.5,    tpi: 20, note: "1/2-20 UNF" }
+    - { designation: "-6", major_dia_in: 0.5625, tpi: 18, note: "9/16-18 UNF" }
+    - { designation: "-8", major_dia_in: 0.75,   tpi: 16, note: "3/4-16 UNF" }
+    - { designation: "-10", major_dia_in: 0.875, tpi: 14, note: "7/8-14 UNF" }
+    - { designation: "-12", major_dia_in: 1.0625, tpi: 12, note: "1-1/16-12 UN" }
+    - { designation: "-16", major_dia_in: 1.3125, tpi: 12, note: "1-5/16-12 UN" }
+  mates_with:
+    - { thread: sae-orb, fit_note: "ORB male stud with the correct O-ring (and backup washer on adjustable ends) into an SAE J1926 port." }
+  do_not_mate:
+    - thread: jic-37-flare
+      severity: critical
+      reason: "A JIC male end has the same thread and screws in, but has no O-ring; nothing seals."
+    - thread: npt
+      severity: critical
+      reason: "Tapered pipe thread; will not seal in a straight O-ring port and can crack the port."
+    - thread: iso-6149
+      severity: caution
+      reason: "Same sealing idea but metric threads; not interchangeable."
+    - thread: orfs
+      severity: caution
+      reason: "Both use O-rings, but ORFS seals on a flat face at the tube end, not in a port."
+modules:
+  connection:
+    seal_mechanism: "O-ring on the male stud is squeezed into a chamfer (spot-face) at the port mouth."
+    seal_location: port_chamfer
+    retention_thread: "UN/UNF straight thread (ASME B1.1)"
+    thread_seals: false
+    sealant_note: "No tape or sealant on the threads. Lubricate the O-ring with system fluid."
+    check_before_use:
+      - "Port has the machined spot-face and chamfer for the O-ring."
+      - "O-ring size and compound suit the fluid and temperature."
+      - "Adjustable (elbow/tee) ends: lock-nut and backup washer set correctly."
+extras:
+  identification:
+    - "Male end: look for the O-ring under the thread; straight thread, no taper."
+    - "Port: flat spot-face with a small chamfer at the thread start."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "SAE J1926 Connections for General Use and Fluid Power - Ports and Stud Ends with ASME B1.1 Threads and O-Ring Sealing", edition: "add edition" }
+    - { title: "ISO 11926", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate]

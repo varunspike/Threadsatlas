@@ -30,6 +30,13 @@ allOf:
           anyOf:
             - required: [pipe_sealing]
             - required: [parallel_seal]
+  # End connections: the thread only holds the joint; the seal is a separate
+  # feature (flare seat, O-ring, face, gasket). These need the connection module.
+  - if:
+      properties: { core: { properties: { family: { enum: [hydraulic_port, flare, face_seal, gauge_connection] } } } }
+    then:
+      required: [modules]
+      properties: { modules: { required: [connection] } }
 
 $defs:
   core:
@@ -42,7 +49,7 @@ $defs:
       aliases: { type: array, items: { type: string } }
       summary: { type: string, maxLength: 200, description: "One-line answer shown at the top of the page." }
       family:
-        enum: [pipe, fastener, hydraulic_port, flare, power_screw, gas_cylinder, conduit, other]
+        enum: [pipe, fastener, hydraulic_port, flare, face_seal, gauge_connection, power_screw, gas_cylinder, conduit, other]
       geometry: { enum: [tapered, parallel] }
       angle_deg: { type: number, description: "Included thread angle in degrees." }
       crest_root: { type: string }
@@ -144,6 +151,20 @@ $defs:
           seat_note:   { type: string }
           torque_note: { type: string }
           port_note:   { type: string }
+      connection:
+        description: "End connections where the thread retains the joint and a separate feature seals it."
+        type: object
+        additionalProperties: false
+        required: [seal_mechanism, retention_thread]
+        properties:
+          seal_mechanism:   { type: string, description: "What actually seals, in plain words." }
+          seal_location:    { enum: [flare_seat, cone_seat, port_chamfer, face, shoulder_gasket, other] }
+          seat_angle_deg:   { type: number, description: "Seat or flare angle as the standard names it (say in seat_angle_note how it is measured)." }
+          seat_angle_note:  { type: string }
+          retention_thread: { type: string, description: "The thread series used to hold the joint, e.g. UN/UNF straight." }
+          thread_seals:     { type: boolean, default: false, description: "True only if the thread itself is part of the seal." }
+          sealant_note:     { type: string }
+          check_before_use: { type: array, items: { type: string }, description: "What must be confirmed before fitting or specifying." }
       fastener:
         type: object
         additionalProperties: false

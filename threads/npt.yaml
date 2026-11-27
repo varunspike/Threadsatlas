@@ -30,6 +30,9 @@ core:
     - thread: bspp
       severity: critical
       reason: "Parallel 55 deg thread that seals on a washer or O-ring, not on the thread."
+    - thread: npsm
+      severity: critical
+      reason: "Same 60 deg form and same TPI, so it threads in, but NPSM is parallel and does not seal on the thread; the joint leaks."
     - thread: metric-parallel
       severity: caution
       reason: "Different pitch and form; will cross-thread."

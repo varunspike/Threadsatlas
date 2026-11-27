@@ -1,0 +1,52 @@
+core:
+  slug: orfs
+  name: O-ring face seal (ORFS, SAE J1453)
+  aliases: [ORFS, Flat face O-ring, ISO 8434-3]
+  summary: Tube and hose connection sealed by an O-ring in a groove on the male face pressed flat against the female; the thread only clamps.
+  family: face_seal
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: SAE J1453, body: SAE, note: "O-ring face seal fittings" }
+    - { designation: ISO 8434-3, body: ISO, note: "O-ring face seal connectors" }
+  regions: [Global hydraulics]
+  industries: [Mobile hydraulics, Construction and agricultural machinery, Industrial hydraulics]
+  sizes:
+    - { designation: "-4 (1/4 in tube)",  major_dia_in: 0.5625, tpi: 18, note: "9/16-18 UNF" }
+    - { designation: "-6 (3/8 in tube)",  major_dia_in: 0.6875, tpi: 16, note: "11/16-16 UN" }
+    - { designation: "-8 (1/2 in tube)",  major_dia_in: 0.8125, tpi: 16, note: "13/16-16 UN" }
+    - { designation: "-10 (5/8 in tube)", major_dia_in: 1.0,    tpi: 14, note: "1-14 UNS" }
+    - { designation: "-12 (3/4 in tube)", major_dia_in: 1.1875, tpi: 12, note: "1-3/16-12 UN" }
+    - { designation: "-16 (1 in tube)",   major_dia_in: 1.4375, tpi: 12, note: "1-7/16-12 UN" }
+  mates_with:
+    - { thread: orfs, fit_note: "ORFS male (with O-ring in face groove) to ORFS female swivel with flat face." }
+  do_not_mate:
+    - thread: jic-37-flare
+      severity: critical
+      reason: "-4 ORFS and -6 JIC both use 9/16-18, so a JIC nut runs onto an ORFS male; flat face against a 37 deg seat does not seal."
+    - thread: sae-orb
+      severity: caution
+      reason: "ORB seals in a port chamfer; ORFS seals on a flat tube-end face. Different parts even where both carry O-rings."
+modules:
+  connection:
+    seal_mechanism: "O-ring held in a groove on the male face is compressed against the flat face of the female."
+    seal_location: face
+    retention_thread: "UN/UNF straight thread (ASME B1.1)"
+    thread_seals: false
+    sealant_note: "No sealant. Check the O-ring is seated in the groove before making up."
+    check_before_use:
+      - "O-ring present, undamaged and the right compound for the fluid."
+      - "Female face flat and undamaged."
+      - "Pressure rating of the actual fitting, tube and hose."
+extras:
+  identification:
+    - "Male end has a flat face with an O-ring groove, not a cone."
+    - "Measure thread OD and TPI; ORFS threads are larger than JIC for the same tube size."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "SAE J1453 Fitting - O-Ring Face Seal", edition: "add edition" }
+    - { title: "ISO 8434-3", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate]

@@ -1,0 +1,48 @@
+core:
+  slug: npsm
+  name: NPSM (National Pipe Straight Mechanical)
+  aliases: [American straight mechanical pipe thread]
+  summary: Parallel 60 deg pipe thread for mechanical joints; the thread holds the joint and a seat or gasket seals it. Not NPT.
+  family: pipe
+  geometry: parallel
+  angle_deg: 60
+  crest_root: Flat (truncated) crests and roots
+  standards:
+    - { designation: ASME B1.20.1, body: ASME, note: "Covers NPT and the straight pipe threads including NPSM" }
+  regions: [North America, imported US-origin equipment]
+  industries: [Hydraulic swivel fittings, Hose ends, Instrumentation, General industrial]
+  sizes:
+    - { designation: 1/8-27 NPSM, tpi: 27 }
+    - { designation: 1/4-18 NPSM, tpi: 18 }
+    - { designation: 3/8-18 NPSM, tpi: 18 }
+    - { designation: 1/2-14 NPSM, tpi: 14 }
+    - { designation: 3/4-14 NPSM, tpi: 14 }
+    - { designation: 1-11.5 NPSM, tpi: 11.5 }
+  mates_with:
+    - { thread: npsm, fit_note: "NPSM swivel nut on an NPSM male with the matching seat (commonly a 30 deg cone) or gasket." }
+  do_not_mate:
+    - thread: npt
+      severity: critical
+      reason: "Same TPI as NPT at each size, so an NPT male will start in an NPSM nut. NPSM is parallel and does not seal on the thread; the joint leaks or relies on a seat that is not there."
+    - thread: bspp
+      severity: caution
+      reason: "55 deg vs 60 deg form; pitch differs at most sizes."
+    - thread: jic-37-flare
+      severity: critical
+      reason: "Different thread series and a 37 deg seat; do not mix seats."
+modules:
+  parallel_seal:
+    seal_type: [other, gasket]
+    seat_note: "Sealed by a seat (commonly a 30 deg cone on swivel adapters) or a gasket, not by the thread."
+    torque_note: "Use the fitting maker's value."
+extras:
+  identification:
+    - "Pitch gauge reads the same as NPT. Check for taper: NPSM shows no change in diameter along the thread."
+    - "Look for a cone seat or gasket face on the male end."
+meta:
+  status: draft
+  last_verified: "2026-11-27"
+  reviewer: ""
+  sources:
+    - { title: "ASME B1.20.1 Pipe Threads, General Purpose (Inch)", edition: "add edition" }
+  unverified_fields: [core.sizes, core.mates_with, core.do_not_mate, modules.parallel_seal]

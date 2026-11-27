@@ -45,8 +45,10 @@ export function isUnverified(thread, path) {
 export const FAMILY_LABELS = {
   pipe: "Pipe and fitting threads",
   fastener: "Fastener threads",
-  hydraulic_port: "Hydraulic port threads",
-  flare: "Flare threads",
+  hydraulic_port: "Hydraulic and instrument ports",
+  flare: "Flare connections",
+  face_seal: "Face-seal connections",
+  gauge_connection: "Gauge connections",
   power_screw: "Power screw threads",
   gas_cylinder: "Gas cylinder threads",
   conduit: "Conduit threads",
@@ -55,7 +57,7 @@ export const FAMILY_LABELS = {
 
 // Families where a wrong thread can mean a pressure leak; these get the
 // stronger safety note.
-export const PRESSURE_FAMILIES = new Set(["pipe", "hydraulic_port", "flare", "gas_cylinder"]);
+export const PRESSURE_FAMILIES = new Set(["pipe", "hydraulic_port", "flare", "face_seal", "gauge_connection", "gas_cylinder"]);
 
 export const SEAL_LABELS = {
   o_ring: "O-ring",
@@ -65,3 +67,21 @@ export const SEAL_LABELS = {
   cutting_edge: "Cutting edge",
   other: "Other",
 };
+
+export const SEAL_LOCATION_LABELS = {
+  flare_seat: "Flare seat",
+  cone_seat: "Cone seat",
+  port_chamfer: "O-ring in the port chamfer",
+  face: "Flat face",
+  shoulder_gasket: "Gasket or ring under the shoulder",
+  other: "Other",
+};
+
+/** Short description used on cards: what seals the joint. */
+export function sealsOn(t) {
+  const m = t.modules ?? {};
+  if (m.connection) return SEAL_LOCATION_LABELS[m.connection.seal_location] ?? "Separate seal";
+  if (m.pipe_sealing) return "Thread + sealant";
+  if (m.parallel_seal) return "Washer, O-ring or seat";
+  return null;
+}
