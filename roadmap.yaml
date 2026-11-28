@@ -6,22 +6,23 @@ planned:
   - { name: NPSC, family: pipe, note: "Straight pipe thread for couplings" }
   - { name: NPSH, family: pipe, note: "Straight hose coupling thread" }
   - { name: GHT garden hose, family: pipe, note: "3/4-11.5, US garden hose" }
+  - { name: API 5B line pipe and casing, family: pipe, note: "Oilfield tubulars, tapered" }
+  - { name: Metric taper (DIN 158), family: pipe, note: "Grease nipples and small plugs" }
   - { name: NH / NST fire hose, family: pipe, note: "US fire hose couplings" }
   # Fasteners
-  - { name: BSF, family: fastener, note: "British Standard Fine (Whitworth form)" }
   - { name: UNEF, family: fastener, note: "Unified extra fine" }
   - { name: UNJ, family: fastener, note: "Aerospace, rounded root" }
   - { name: BA, family: fastener, note: "British Association small screws, legacy instruments" }
+  - { name: 8-UN constant pitch, family: fastener, note: "Large bolts and studs, flanges and pressure vessels" }
   # Connections
-  - { name: 24° cone (DIN 2353 / ISO 8434-1), family: flare, note: "Metric bite-type compression fitting, common in Indian hydraulics" }
   - { name: SAE 45° inverted flare, family: flare, note: "Brake and fuel lines" }
   # Power screws
   - { name: Stub Acme, family: power_screw, note: "Shallow Acme" }
   - { name: Buttress, family: power_screw, note: "One steep flank, one load flank" }
   # Gas cylinders
-  - { name: W21.8 x 1/14 (DIN 477), family: gas_cylinder, note: "European cylinder valve outlet" }
-  - { name: 5/8 BSP LH (BS 341), family: gas_cylinder, note: "Fuel gas outlet, left-hand" }
-  - { name: IS 3224 valve fittings, family: gas_cylinder, note: "Indian cylinder valve outlets" }
+  - { name: IS 3224 valve fittings, family: gas_cylinder, note: "Indian cylinder valve outlets and inlets" }
+  - { name: 25E valve inlet taper (ISO 11363), family: gas_cylinder, note: "Cylinder neck to valve, tapered" }
+  - { name: CGA valve outlets, family: gas_cylinder, note: "US cylinder outlets, e.g. CGA 540 oxygen, CGA 580 inert" }
   # Other
   - { name: Round thread Rd (DIN 405), family: other, note: "Fire couplings, food and dairy unions" }
   - { name: "Edison lamp screw (E14, E27)", family: other, note: "Lamp holders" }

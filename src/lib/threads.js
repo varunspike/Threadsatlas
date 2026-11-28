@@ -55,6 +55,7 @@ export const FAMILY_LABELS = {
   fastener: "Fastener threads",
   hydraulic_port: "Hydraulic and instrument ports",
   flare: "Flare connections",
+  compression: "Cone and compression fittings",
   face_seal: "Face-seal connections",
   gauge_connection: "Gauge connections",
   power_screw: "Power screw threads",
@@ -65,7 +66,7 @@ export const FAMILY_LABELS = {
 
 // Families where a wrong thread can mean a pressure leak; these get the
 // stronger safety note.
-export const PRESSURE_FAMILIES = new Set(["pipe", "hydraulic_port", "flare", "face_seal", "gauge_connection", "gas_cylinder"]);
+export const PRESSURE_FAMILIES = new Set(["pipe", "hydraulic_port", "flare", "compression", "face_seal", "gauge_connection", "gas_cylinder"]);
 
 export const SEAL_LABELS = {
   o_ring: "O-ring",
@@ -82,7 +83,7 @@ export const SEAL_LOCATION_LABELS = {
   port_chamfer: "O-ring in the port chamfer",
   face: "Flat face",
   shoulder_gasket: "Gasket or ring under the shoulder",
-  other: "Other",
+  other: "A separate seat or gasket",
 };
 
 /** Short description used on cards: what seals the joint. */
@@ -100,10 +101,11 @@ export const FAMILY_NOTES = {
   fastener: "Bolts, studs, nuts and tapped holes. These hold parts together and do not seal.",
   hydraulic_port: "Straight-thread ports where an O-ring, washer or sealing edge does the sealing.",
   flare: "Tube and hose ends that seal metal-to-metal on an angled seat. The thread only clamps.",
+  compression: "Tube fittings where a ring bites or seals on the tube inside a cone. The nut thread only clamps.",
   face_seal: "Ends that seal on a flat face with an O-ring. The thread only clamps.",
   gauge_connection: "Pressure-gauge stems and the ports they screw into.",
   power_screw: "Lead screws and jacks that move a load.",
-  gas_cylinder: "Cylinder valves and outlets.",
+  gas_cylinder: "Cylinder valve outlets, where the thread hand and size keep different gases apart.",
   conduit: "Electrical conduit and cable entries.",
   other: "Threads that do not fit the groups above.",
 };

@@ -1,0 +1,74 @@
+core:
+  slug: din-2353-24-cone
+  name: 24° cone fitting (DIN 2353 / ISO 8434-1)
+  aliases: [Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, EO-type, 24° cone, DKO (with O-ring cone)]
+  summary: Metric tube fitting where a cutting ring bites into the tube inside a 24° cone. The metric fine nut thread only clamps. Very common in Indian and European hydraulics.
+  family: compression
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: ISO 8434-1, body: ISO, note: "24° cone connectors (cutting ring and O-ring cone variants)" }
+    - { designation: DIN 2353, body: DIN, note: "Older German standard, still the common name; check current status" }
+  india_equivalent: "No separate Indian standard found yet; fittings are sold to DIN 2353 / ISO 8434-1 (verify)"
+  regions: [Europe, India, Asia-Pacific, Global hydraulics]
+  industries: [Industrial hydraulics, Mobile hydraulics, Machine tools, Construction machinery, Tractors]
+  sizes:
+    - { designation: "6L (6 mm tube)",  major_dia_mm: 12, pitch_mm: 1.5, note: "M12x1.5, light series" }
+    - { designation: "8L (8 mm tube)",  major_dia_mm: 14, pitch_mm: 1.5, note: "M14x1.5" }
+    - { designation: "10L (10 mm tube)", major_dia_mm: 16, pitch_mm: 1.5, note: "M16x1.5" }
+    - { designation: "12L (12 mm tube)", major_dia_mm: 18, pitch_mm: 1.5, note: "M18x1.5" }
+    - { designation: "15L (15 mm tube)", major_dia_mm: 22, pitch_mm: 1.5, note: "M22x1.5" }
+    - { designation: "18L (18 mm tube)", major_dia_mm: 26, pitch_mm: 1.5, note: "M26x1.5" }
+    - { designation: "22L (22 mm tube)", major_dia_mm: 30, pitch_mm: 2,   note: "M30x2" }
+    - { designation: "28L (28 mm tube)", major_dia_mm: 36, pitch_mm: 2,   note: "M36x2" }
+    - { designation: "6S (6 mm tube)",  major_dia_mm: 14, pitch_mm: 1.5, note: "M14x1.5, heavy series" }
+    - { designation: "8S (8 mm tube)",  major_dia_mm: 16, pitch_mm: 1.5, note: "M16x1.5" }
+    - { designation: "10S (10 mm tube)", major_dia_mm: 18, pitch_mm: 1.5, note: "M18x1.5" }
+    - { designation: "12S (12 mm tube)", major_dia_mm: 20, pitch_mm: 1.5, note: "M20x1.5" }
+    - { designation: "14S (14 mm tube)", major_dia_mm: 22, pitch_mm: 1.5, note: "M22x1.5" }
+    - { designation: "16S (16 mm tube)", major_dia_mm: 24, pitch_mm: 1.5, note: "M24x1.5" }
+    - { designation: "20S (20 mm tube)", major_dia_mm: 30, pitch_mm: 2,   note: "M30x2" }
+    - { designation: "25S (25 mm tube)", major_dia_mm: 36, pitch_mm: 2,   note: "M36x2" }
+  mates_with:
+    - { thread: din-2353-24-cone, fit_note: "Same series (L or S) and the same tube OD: body, nut and cutting ring (or O-ring cone) as one system." }
+  do_not_mate:
+    - thread: "Another series with the same nut thread"
+      severity: critical
+      reason: "The light and heavy series reuse nut threads for different tubes: M22x1.5 is 15L (15 mm tube) and 14S (14 mm tube); M14x1.5 is 8L and 6S. The nut fits, but the cone and tube do not, and the pressure rating differs."
+    - thread: jic-37-flare
+      severity: critical
+      reason: "Different seat (37° flare vs 24° cone) and inch threads. Adapters exist; direct mating does not seal."
+    - thread: iso-6149
+      severity: caution
+      reason: "The stud end into a port may be ISO 6149, ISO 1179 or ISO 9974; the 24° cone is only the tube side. Check both ends."
+    - thread: metric-fine
+      severity: caution
+      reason: "A plain metric fine nut or plug has the thread but not the cone; it will not seal."
+modules:
+  connection:
+    seal_mechanism: "A cutting ring is pushed into the 24° cone of the body and bites into the tube wall. The O-ring cone version (DKO) seals on an O-ring in the cone instead."
+    seal_location: cone_seat
+    seat_angle_deg: 24
+    seat_angle_note: "24° is the included angle of the cone (12° each side). Confirm on the drawing."
+    retention_thread: "ISO metric fine (M x 1.5, M x 2)"
+    thread_seals: false
+    sealant_note: "No sealant on the nut thread. Oil the thread and the ring before make-up."
+    check_before_use:
+      - "Series (L or S) and tube OD, not just the nut thread."
+      - "Tube cut square and deburred; the ring is pre-set to the maker's procedure."
+      - "Correct turns after the ring grips; under- or over-tightening both leak."
+      - "Pressure rating of the actual series and size."
+extras:
+  identification:
+    - "Measure the tube OD first; then the nut thread. Together they give the series (for example 12 mm tube with M18x1.5 = 12L)."
+    - "Look inside the body: a 24° cone with a ring seated in it."
+  notes:
+    - "LL (extra light) sizes also exist for small tubes."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "ISO 8434-1 Metallic tube connections for fluid power and general use - 24° cone connectors", edition: "add edition" }
+    - { title: "DIN 2353 Compression fittings with cutting ring (verify status)" }
+  unverified_fields: [core.sizes, core.standards, core.india_equivalent, core.do_not_mate, modules.connection.seat_angle_note]

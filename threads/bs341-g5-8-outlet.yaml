@@ -1,0 +1,55 @@
+core:
+  slug: bs341-g5-8-outlet
+  name: 5/8 BSP cylinder valve outlet (BS 341)
+  aliases: [5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet]
+  summary: The common UK and Commonwealth cylinder valve outlet. Right-hand for non-flammable gases, left-hand for flammable gases, so a regulator for one cannot fit the other.
+  family: gas_cylinder
+  geometry: parallel
+  angle_deg: 55
+  crest_root: Rounded (Whitworth form)
+  handedness: both
+  standards:
+    - { designation: BS 341-3, body: BSI, note: "Valve outlet connections for transportable gas containers (verify part and edition)" }
+    - { designation: ISO 228-1, body: ISO, note: "G5/8 thread form" }
+  india_equivalent: "IS 3224 valve fittings may call up similar outlets; verify per gas"
+  regions: [UK, India, Commonwealth countries]
+  industries: [Industrial gases, Welding and cutting, Medical gas (some), Laboratories]
+  sizes:
+    - { designation: "G5/8 right-hand", major_dia_mm: 22.911, tpi: 14, note: "Non-flammable gases, e.g. oxygen, nitrogen, argon, CO2 (verify per gas)" }
+    - { designation: "G5/8 left-hand",  major_dia_mm: 22.911, tpi: 14, note: "Flammable gases, e.g. acetylene, hydrogen (verify per gas)" }
+  mates_with:
+    - { thread: bs341-g5-8-outlet, fit_note: "Regulator or connector made for that gas and that hand. Left-hand nuts are often marked with a groove or notch on the corners." }
+  do_not_mate:
+    - thread: "The other hand"
+      severity: critical
+      reason: "Never adapt or force a right-hand regulator onto a left-hand outlet or the reverse. The hand is there to stop flammable and oxidising gases being mixed. An adapter defeats the safety design."
+    - thread: din-477-w21-8
+      severity: critical
+      reason: "W21.8x1/14 also has 14 threads per inch and is only about 1 mm smaller. It can start crookedly and then jam or leak."
+    - thread: bspp
+      severity: caution
+      reason: "The thread form is G5/8, but a cylinder outlet also has a defined seat and nipple. A general G5/8 fitting is not a cylinder connection."
+modules:
+  connection:
+    seal_mechanism: "A nipple (often bull-nose) on the regulator side seats in the valve outlet; the nut on the G5/8 thread holds it."
+    seal_location: other
+    retention_thread: "G5/8 (ISO 228-1 form), right- or left-hand"
+    thread_seals: false
+    sealant_note: "Never use oil, grease or tape on oxygen and oxidising gas connections; it can ignite. Keep seats clean."
+    check_before_use:
+      - "The gas in the cylinder and the regulator rating for it."
+      - "Right- or left-hand, by the marking and by trying the nut by hand only."
+      - "Seat and nipple undamaged and clean; replace any washer or O-ring the maker specifies."
+      - "Local rules for gas cylinders and regulators."
+extras:
+  identification:
+    - "Read the cylinder label and colour code first; the thread follows the gas."
+    - "Left-hand nuts usually have a notch or groove cut across the hex corners."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "BS 341-3 Transportable gas container valves - Valve outlet connections", edition: "add edition" }
+    - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
+  unverified_fields: [core.sizes, core.standards, core.india_equivalent, modules.connection.seal_mechanism, core.do_not_mate]

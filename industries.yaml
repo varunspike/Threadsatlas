@@ -21,15 +21,15 @@ industries:
   - id: construction
     name: Construction and earthmoving
     note: Mobile hydraulics on excavators, loaders and cranes.
-    threads: [jic-37-flare, orfs, sae-orb, iso-6149, din-3852-2, jis-30-flare, bspp, metric-fine, "24° cone (DIN 2353 / ISO 8434-1)"]
+    threads: [jic-37-flare, orfs, sae-orb, iso-6149, din-3852-2, jis-30-flare, bspp, metric-fine, din-2353-24-cone]
   - id: agriculture
     name: Tractors and farm machinery
     note: Hydraulic hoses, couplers and implement fittings.
-    threads: [orfs, jic-37-flare, sae-orb, bspp, metric-fine, metric-coarse, "24° cone (DIN 2353 / ISO 8434-1)"]
+    threads: [orfs, jic-37-flare, sae-orb, bspp, metric-fine, metric-coarse, din-2353-24-cone]
   - id: automotive
     name: Automotive
     note: Engine, chassis, fuel and brake lines.
-    threads: [metric-coarse, metric-fine, unc, unf, nptf, sae-45-flare, "SAE 45° inverted flare"]
+    threads: [metric-coarse, metric-fine, unc, unf, nptf, sae-45-flare, "SAE 45° inverted flare", bsf]
   - id: power
     name: Power plants and boilers
     note: Steam and water lines, gauges and valve spindles.
@@ -57,11 +57,11 @@ industries:
   - id: machine-tools
     name: Machine tools and manufacturing
     note: Lead screws, fixtures, coolant and hydraulic power packs.
-    threads: [metric-coarse, trapezoidal, acme, iso-6149, bspp, unc, bsw]
+    threads: [metric-coarse, trapezoidal, acme, iso-6149, din-2353-24-cone, bspp, unc, bsw, bsf]
   - id: gases
     name: Gas cylinders and medical gas
     note: Cylinder valves, regulators and gauges.
-    threads: [en-837-gauge, bspp, "W21.8 x 1/14 (DIN 477)", "5/8 BSP LH (BS 341)", "IS 3224 valve fittings"]
+    threads: [en-837-gauge, bspp, din-477-w21-8, bs341-g5-8-outlet, "IS 3224 valve fittings"]
   - id: aerospace
     name: Aerospace and defence
     note: Airframe fasteners and fluid lines.

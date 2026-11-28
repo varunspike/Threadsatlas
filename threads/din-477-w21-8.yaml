@@ -1,0 +1,51 @@
+core:
+  slug: din-477-w21-8
+  name: W21.8 x 1/14 cylinder valve outlet (DIN 477)
+  aliases: [W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH]
+  summary: The common European (German) cylinder valve outlet thread, 21.8 mm and 14 threads per inch. DIN 477 assigns a connection to each gas group, using right- and left-hand versions and other sizes.
+  family: gas_cylinder
+  geometry: parallel
+  angle_deg: 55
+  crest_root: Whitworth form (verify)
+  handedness: both
+  standards:
+    - { designation: DIN 477-1, body: DIN, note: "Gas cylinder valves: inlet and outlet connections (verify edition)" }
+  regions: [Germany, Europe, imported equipment]
+  industries: [Industrial gases, Welding and cutting, Laboratories, Beverage CO2 (some)]
+  sizes:
+    - { designation: "W21.8x1/14 right-hand", major_dia_mm: 21.8, tpi: 14, note: "Used for several non-flammable gas groups (verify per gas and DIN 477 number)" }
+    - { designation: "W21.8x1/14 left-hand",  major_dia_mm: 21.8, tpi: 14, note: "Used for flammable gas groups (verify per gas and DIN 477 number)" }
+  mates_with:
+    - { thread: din-477-w21-8, fit_note: "Regulator or connector made for that gas group, size and hand." }
+  do_not_mate:
+    - thread: "The other hand, or another DIN 477 number"
+      severity: critical
+      reason: "DIN 477 keeps gas groups apart by size, hand and seat. Never adapt or force a connector made for another gas."
+    - thread: bs341-g5-8-outlet
+      severity: critical
+      reason: "G5/8 also has 14 threads per inch and is about 1 mm larger. It can start crookedly and then jam or leak."
+    - thread: bspp
+      severity: caution
+      reason: "G1/2 is 14 TPI and about 0.85 mm smaller than W21.8. Do not use pipe fittings on a cylinder valve."
+modules:
+  connection:
+    seal_mechanism: "A seat or gasket in the outlet, defined per gas group in DIN 477, seals against the connector; the W21.8 nut holds it."
+    seal_location: other
+    retention_thread: "W21.8x1/14, right- or left-hand"
+    thread_seals: false
+    sealant_note: "Never use oil, grease or tape on oxygen and oxidising gas connections. Use the gasket the maker specifies."
+    check_before_use:
+      - "The gas, the DIN 477 connection number on the valve and the regulator's rating."
+      - "Right- or left-hand."
+      - "Gasket present and suitable for the gas."
+extras:
+  identification:
+    - "Read the valve marking and the cylinder label; the connection follows the gas group."
+    - "Measure the outlet OD: about 21.8 mm with 14 TPI. A G5/8 outlet measures about 22.9 mm."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "DIN 477-1 Gas cylinder valves - Inlet and outlet connections", edition: "add edition" }
+  unverified_fields: [core.crest_root, core.sizes, core.standards, modules.connection.seal_mechanism, core.do_not_mate]

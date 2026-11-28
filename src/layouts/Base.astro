@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-sans/600.css";
 import "@fontsource/ibm-plex-sans/700.css";
 import "../styles/global.css";
 import TextSize from "../components/TextSize.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 const {
   title,
@@ -27,10 +28,12 @@ const path = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
-      // Apply the saved text size before first paint.
+      // Apply the saved text size and theme before first paint.
       try {
         const v = localStorage.getItem("ta-textsize");
         if (v && v !== "0") document.documentElement.dataset.textsize = v;
+        const t = localStorage.getItem("ta-theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
   </head>
@@ -52,6 +55,7 @@ const path = Astro.url.pathname;
           <a href="/coverage/" aria-current={path.startsWith("/coverage") ? "page" : undefined}>Coverage</a>
         </nav>
         <TextSize />
+        <ThemeToggle />
       </div>
     </header>
 

@@ -28,6 +28,9 @@ core:
     - thread: unc
       severity: critical
       reason: "From 1/4 to 7/16 in and from 5/8 to 1 in, BSW and UNC have the same TPI and screw together. The 55° and 60° flanks touch only partly, so the joint can strip under load. At 1/2 in they differ (12 vs 13 TPI)."
+    - thread: bsf
+      severity: critical
+      reason: "Same diameters and 55° form, but BSF has more threads per inch (1/2 BSW is 12, 1/2 BSF is 16). Cross-threads."
     - thread: metric-coarse
       severity: caution
       reason: "Different angle and pitch series."

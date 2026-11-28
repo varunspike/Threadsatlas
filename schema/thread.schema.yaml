@@ -33,7 +33,7 @@ allOf:
   # End connections: the thread only holds the joint; the seal is a separate
   # feature (flare seat, O-ring, face, gasket). These need the connection module.
   - if:
-      properties: { core: { properties: { family: { enum: [hydraulic_port, flare, face_seal, gauge_connection] } } } }
+      properties: { core: { properties: { family: { enum: [hydraulic_port, flare, compression, face_seal, gauge_connection, gas_cylinder] } } } }
     then:
       required: [modules]
       properties: { modules: { required: [connection] } }
@@ -49,7 +49,7 @@ $defs:
       aliases: { type: array, items: { type: string } }
       summary: { type: string, maxLength: 200, description: "One-line answer shown at the top of the page." }
       family:
-        enum: [pipe, fastener, hydraulic_port, flare, face_seal, gauge_connection, power_screw, gas_cylinder, conduit, other]
+        enum: [pipe, fastener, hydraulic_port, flare, compression, face_seal, gauge_connection, power_screw, gas_cylinder, conduit, other]
       geometry: { enum: [tapered, parallel] }
       angle_deg: { type: number, description: "Included thread angle in degrees." }
       crest_root: { type: string }
