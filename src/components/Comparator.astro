@@ -2,6 +2,11 @@
 // Home page entrance: famous look-alike pairs drawn over each other, to one
 // scale. Pick a pair; the two profiles redraw. Built at compile time from the
 // thread data (angle, crest form) and the pitches in src/lib/pairs.js.
+//
+// First visit only (and never with reduced motion): an intro plays inside the
+// same drawing. A bolt is shown side-on, a tool cuts its thread, then the view
+// zooms into the top edge. That edge is the first pair's profile at 1/K scale,
+// so at the end of the zoom it lands exactly on the comparator's line.
 import { profileEdge, isRounded } from "../lib/drawing.js";
 import { getThread } from "../lib/threads.js";
 import { PAIRS } from "../lib/pairs.js";
@@ -12,6 +17,7 @@ const mid = 128; // shared pitch line
 const PX_PER_MM = 74;
 const x0 = 24;
 const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
+const r2 = (n) => Math.round(n * 100) / 100;
 
 function edge(side, taper) {
   const t = getThread(side.slug).core;
@@ -27,9 +33,59 @@ function edge(side, taper) {
 }
 
 const pairs = PAIRS.map((p) => ({ ...p, ea: edge(p.a, p.a.taper), eb: edge(p.b, p.b.taper) }));
-const first = pairs[0];
+
+// ---- Intro geometry (first pair, side A) ----
+const K = 6; // zoom factor
+const A = pairs[0].a;
+const At = getThread(A.slug).core;
+const pC = A.pitch * PX_PER_MM;
+const halfA = ((At.angle_deg / 2) * Math.PI) / 180;
+const sharpC = pC / (2 * Math.tan(halfA));
+const rootC = mid + sharpC / 2; // comparator sharp root y
+const crestC = rootC - sharpC; // comparator sharp crest y
+const boltCrest = 52; // sharp crest y of the bolt's top edge before zoom
+const axis = 128; // bolt centre line
+const focusB = { x: 700, y: boltCrest }; // point on the bolt that the camera zooms to
+const focusC = { x: 500, y: crestC }; // where that point lands in the comparator
+const tx = focusC.x - K * focusB.x;
+const ty = focusC.y - K * focusB.y;
+const pb = pC / K;
+const xs = 330; // start of the thread on the bolt
+const xe = 950; // free end of the bolt
+const x0Map = (x0 - tx) / K; // the comparator's start, seen on the bolt
+const m = Math.ceil((x0Map - xs) / pb) + 1;
+const startB = x0Map - m * pb;
+const teethB = Math.ceil((xe - startB) / pb) + 1;
+const top = profileEdge({ x0: startB, teeth: teethB, pitch: pb, angle: At.angle_deg, rootY: (rootC - ty) / K, rounded: isRounded(At) });
+const tTrunc = top.t;
+const majorTop = boltCrest + tTrunc; // flat crest line = blank diameter
+const majorBot = 2 * axis - majorTop;
+const helix = top.apexes.crest
+  .filter(([x]) => x > xs && x < xe - pb)
+  .map(([x, y]) => `M ${r2(x)} ${r2(y)} L ${r2(x + pb / 2)} ${r2(2 * axis - y)}`)
+  .join(" ");
+const helixRoots = top.apexes.root
+  .filter(([x]) => x > xs && x < xe - pb)
+  .map(([x, y]) => `M ${r2(x)} ${r2(y)} L ${r2(x + pb / 2)} ${r2(2 * axis - y)}`)
+  .join(" ");
+// Hex head seen across the flats' corners: three faces, chamfer arcs on the
+// outer end, a thin washer face against the shank.
+const head = [
+  "M 136 22 H 250 V 234 H 136",
+  "Q 124 207 136 181 Q 120 128 136 75 Q 124 48 136 22",
+  "M 136 75 H 250 M 136 181 H 250",
+  `M 250 ${majorTop - 10} H 262 V ${majorBot + 10} H 250`,
+].join(" ");
+const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
 ---
-<figure class="cmp" data-cmp>
+<figure class="cmp" data-cmp data-intro={JSON.stringify(intro)}>
+  <script is:inline>
+    // Decide before first paint whether the intro plays, so nothing flashes.
+    try {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduce && !localStorage.getItem("ta-intro-seen")) document.currentScript.parentElement.classList.add("intro-on");
+    } catch (e) {}
+  </script>
   <div class="cmp-head">
     <p class="cmp-title">Look-alikes, drawn to the same scale</p>
     <div class="cmp-tabs" role="group" aria-label="Choose a look-alike pair">
@@ -42,13 +98,42 @@ const first = pairs[0];
   <div class="cmp-drawing">
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cmp-desc" preserveAspectRatio="xMidYMid slice">
       <title id="cmp-desc">Two thread profiles drawn over each other to show how similar they look.</title>
-      <line x1="0" y1={mid} x2={W} y2={mid} class="dw-axis" />
+      <defs>
+        <clipPath id="cut-done"><rect data-clip-done x={xe} y="0" width="0" height={H} /></clipPath>
+        <clipPath id="cut-blank"><rect data-clip-blank x={xs} y="0" width={xe - xs} height={H} /></clipPath>
+      </defs>
+
+      <line x1="0" y1={mid} x2={W} y2={mid} class="dw-axis cmp-axis" />
       {pairs.map((p, i) => (
         <g data-group={p.id} hidden={i !== 0}>
           <path d={p.eb.d} class="dw-line dw-alt dw-draw" pathLength="1" />
           <path d={p.ea.d} class="dw-line dw-draw dw-draw-2" pathLength="1" />
         </g>
       ))}
+
+      <!-- Intro: the bolt, its thread being cut, then the zoom -->
+      <g class="cmp-intro" data-intro-group aria-hidden="true">
+        <g data-intro-zoom>
+          <!-- head (side view of a hex) and plain shank -->
+          <path d={head} class="in-line" />
+          <path d={`M 262 ${majorTop} H ${xs} M 262 ${majorBot} H ${xs}`} class="in-line" />
+          <line x1="90" y1={axis} x2={xe + 30} y2={axis} class="in-axis" />
+          <!-- blank, still to be cut -->
+          <g clip-path="url(#cut-blank)">
+            <path d={`M ${xs} ${majorTop} H ${xe} M ${xs} ${majorBot} H ${xe}`} class="in-line" />
+          </g>
+          <!-- the cut thread: top edge, bottom edge (half a pitch along), helix lines -->
+          <g clip-path="url(#cut-done)">
+            <path d={top.d} class="in-line in-edge" />
+            <path d={top.d} class="in-line" transform={`matrix(1 0 0 -1 ${r2(pb / 2)} ${2 * axis})`} />
+            <path d={helix} class="in-line in-thin" />
+          </g>
+          <line x1={xe} y1={majorTop} x2={xe} y2={majorBot} class="in-line" />
+        </g>
+        <!-- the cutting tool rides along the top edge, outside the zoom -->
+        <path data-tool d="M 0 0 L -9 -16 L 9 -16 Z" class="in-tool" />
+        <text x="640" y="230" class="dw-text in-label" text-anchor="middle" data-intro-label>Cutting a 1/2 in NPT thread</text>
+      </g>
     </svg>
   </div>
 
@@ -64,6 +149,7 @@ const first = pairs[0];
         </p>
       </div>
     ))}
+    <button type="button" class="cmp-replay" data-replay>Replay the cut</button>
   </figcaption>
 </figure>
 
@@ -73,23 +159,116 @@ const first = pairs[0];
     const tabs = [...root.querySelectorAll<HTMLButtonElement>(".cmp-tab")];
     const groups = [...root.querySelectorAll<SVGGElement>("[data-group]")];
     const infos = [...root.querySelectorAll<HTMLElement>("[data-info]")];
-    const show = (id: string) => {
+    const restartDraw = (paths: Iterable<SVGPathElement>) => {
+      for (const p of paths) {
+        p.style.strokeDashoffset = "";
+        p.style.animation = "none";
+        void p.getBoundingClientRect();
+        p.style.animation = "";
+      }
+    };
+    const show = (id: string, redraw = true) => {
       tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.pair === id)));
       groups.forEach((g) => {
         const on = g.dataset.group === id;
         if (on) g.removeAttribute("hidden");
         else g.setAttribute("hidden", "");
-        if (on) {
-          // restart the draw-in so the change is visible
-          g.querySelectorAll<SVGPathElement>(".dw-draw").forEach((p) => {
-            p.style.animation = "none";
-            void p.getBoundingClientRect();
-            p.style.animation = "";
-          });
-        }
+        if (on && redraw) restartDraw(g.querySelectorAll<SVGPathElement>(".dw-draw"));
       });
       infos.forEach((n) => (n.hidden = n.dataset.info !== id));
     };
-    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.pair!)));
+    tabs.forEach((t) =>
+      t.addEventListener("click", () => {
+        stopIntro();
+        show(t.dataset.pair!);
+      }),
+    );
+
+    // ---- Intro ----
+    const cfg = JSON.parse(root.dataset.intro ?? "{}");
+    const zoom = root.querySelector<SVGGElement>("[data-intro-zoom]")!;
+    const tool = root.querySelector<SVGPathElement>("[data-tool]")!;
+    const label = root.querySelector<SVGTextElement>("[data-intro-label]")!;
+    const clipDone = root.querySelector<SVGRectElement>("[data-clip-done]")!;
+    const clipBlank = root.querySelector<SVGRectElement>("[data-clip-blank]")!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let raf = 0;
+
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const clamp = (t: number) => Math.min(1, Math.max(0, t));
+
+    function frame(ms: number) {
+      // timeline in ms: cut 0-1300, hold 1300-1600, zoom 1600-2700
+      const cut = clamp(ms / 1300);
+      const cutX = cfg.xe - (cfg.xe - cfg.xs) * cut;
+      clipDone.setAttribute("x", String(cutX));
+      clipDone.setAttribute("width", String(cfg.xe - cutX));
+      clipBlank.setAttribute("width", String(Math.max(0, cutX - cfg.xs)));
+      tool.setAttribute("transform", `translate(${cutX} ${cfg.rootB})`);
+      tool.style.opacity = cut < 1 ? "1" : String(1 - clamp((ms - 1300) / 250));
+
+      const z = ease(clamp((ms - 1600) / 1100));
+      const s = Math.pow(cfg.K, z);
+      const f = (s - 1) / (cfg.K - 1);
+      const ex = cfg.focusB.x + (cfg.focusC.x - cfg.focusB.x) * f - s * cfg.focusB.x;
+      const ey = cfg.focusB.y + (cfg.focusC.y - cfg.focusB.y) * f - s * cfg.focusB.y;
+      zoom.setAttribute("transform", `matrix(${s} 0 0 ${s} ${ex} ${ey})`);
+      label.style.opacity = String(1 - clamp((ms - 1500) / 300));
+    }
+
+    function finish() {
+      cancelAnimationFrame(raf);
+      root!.classList.remove("intro-on", "intro-running");
+      show("pipe", false);
+      // side A is already in place from the zoom; draw side B over it
+      const g = groups.find((x) => x.dataset.group === "pipe")!;
+      const [b, a] = g.querySelectorAll<SVGPathElement>(".dw-draw");
+      a.style.animation = "none";
+      a.style.strokeDashoffset = "0"; // already drawn by the zoom
+      restartDraw([b]);
+    }
+
+    function stopIntro() {
+      if (root!.classList.contains("intro-on")) {
+        cancelAnimationFrame(raf);
+        root!.classList.remove("intro-on", "intro-running");
+      }
+    }
+
+    function play() {
+      root!.classList.add("intro-on", "intro-running");
+      show("pipe", false);
+      const start = performance.now();
+      const step = (now: number) => {
+        const ms = now - start;
+        frame(ms);
+        if (ms < 2700) raf = requestAnimationFrame(step);
+        else finish();
+      };
+      raf = requestAnimationFrame(step);
+      try {
+        localStorage.setItem("ta-intro-seen", "1");
+      } catch {}
+    }
+
+    if (root.classList.contains("intro-on")) {
+      frame(0);
+      // start once the drawing is on screen, so nobody misses it
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          play();
+        }
+      }, { threshold: 0.4 });
+      io.observe(root.querySelector(".cmp-drawing")!);
+    }
+
+    const replay = root.querySelector<HTMLButtonElement>("[data-replay]")!;
+    if (reduce.matches) replay.hidden = true;
+    replay.addEventListener("click", () => {
+      cancelAnimationFrame(raf);
+      frame(0);
+      play();
+    });
   }
 </script>

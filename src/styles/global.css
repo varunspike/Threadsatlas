@@ -721,3 +721,21 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
   :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 }
 @container (max-width: 44rem) { .theme-toggle-label { display: none; } .theme-toggle { padding: 0 0.7rem; } }
+
+/* Comparator intro: bolt, cut, zoom (first visit only; never under reduced motion) */
+.cmp-intro { display: none; }
+.cmp.intro-on .cmp-intro { display: inline; }
+.cmp.intro-on [data-group], .cmp.intro-on .cmp-axis { visibility: hidden; }
+.in-line { fill: none; stroke: var(--line); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.in-edge { stroke-width: 3; }
+.in-thin { stroke-width: 1; opacity: 0.42; }
+.in-faint { stroke-width: 1; opacity: 0.3; }
+.in-axis { stroke: var(--muted); stroke-width: 0.9; stroke-dasharray: 16 4 3 4; vector-effect: non-scaling-stroke; }
+.in-tool { fill: var(--ink-2); }
+.in-label { fill: var(--muted); }
+.cmp-replay {
+  margin-top: 0.6rem; padding: 0.4rem 0; min-height: 2.5rem; font: inherit; font-size: 0.9rem;
+  color: var(--line); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em;
+}
+.cmp.intro-running .cmp-replay { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .cmp-intro { display: none !important; } }
