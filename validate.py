@@ -23,4 +23,15 @@ for path in sorted(glob.glob("threads/*.yaml")):
             print("   ", "/".join(map(str, e.path)) or "(root)", "-", e.message)
     else:
         print(f"ok   {path}")
+# roadmap.yaml: planned threads must use a known family and not already have a page.
+families = set(schema["$defs"]["core"]["properties"]["family"]["enum"])
+names = {yaml.safe_load(open(p))["core"]["name"].split(" (")[0].lower() for p in glob.glob("threads/*.yaml")}
+for item in (yaml.safe_load(open("roadmap.yaml")) or {}).get("planned", []):
+    if item.get("family") not in families:
+        failed += 1
+        print(f"FAIL roadmap.yaml: {item.get('name')} has unknown family {item.get('family')}")
+    elif item.get("name", "").lower() in names:
+        failed += 1
+        print(f"FAIL roadmap.yaml: {item['name']} already has a page; remove it from the roadmap")
+print("ok   roadmap.yaml" if not failed else "")
 sys.exit(1 if failed else 0)

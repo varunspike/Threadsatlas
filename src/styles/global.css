@@ -516,3 +516,48 @@ tbody tr:hover { background: var(--line-wash); }
   .fig-no { padding-right: 1rem; border-right: 1px solid var(--rule-strong); }
 }
 .hero-caption-block .hero-caption { margin: 0; }
+
+/* ---------- Coverage map ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cov-summary { display: grid; gap: 1rem 3rem; padding-block: 1.4rem 2rem; border-top: 1.5px solid var(--ink); }
+@container (min-width: 56rem) { .cov-summary { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: end; } }
+.cov-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.cov-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; color: var(--ink-2); font-size: 0.95rem; }
+.cov-legend li { display: flex; align-items: center; gap: 0.5rem; }
+.chip-key { width: 2rem; height: 1.1rem; border-radius: 0.3rem; display: inline-block; }
+.chip-done { background: var(--line-wash); border: 1.5px solid var(--line); }
+.chip-todo { border: 1.5px dashed var(--muted); }
+
+.cov { --spine: 1.75rem; padding-bottom: 1rem; }
+.cov-root { margin: 0; }
+.cov-root span {
+  display: inline-block; font-family: var(--serif); font-weight: 600; font-size: 1.3rem;
+  background: var(--ink); color: var(--paper); padding: 0.45rem 1rem; border-radius: 0.4rem;
+}
+.cov-branches { list-style: none; margin: 0 0 0 1.1rem; padding: 0.6rem 0 0 var(--spine); border-left: 2px solid var(--line); }
+.cov-branch { position: relative; display: grid; gap: 0.7rem 2rem; padding-block: 0.9rem; }
+.cov-branch::before {
+  /* connector from the spine to the family node */
+  content: ""; position: absolute; left: calc(-1 * var(--spine)); top: 2rem; width: calc(var(--spine) - 0.3rem); border-top: 2px solid var(--line);
+}
+.cov-branch:last-child::after {
+  /* stop the spine at the last branch */
+  content: ""; position: absolute; left: calc(-1 * var(--spine) - 2px); top: 2.1rem; bottom: -0.6rem; width: 2px; background: var(--paper);
+}
+@container (min-width: 52rem) { .cov-branch { grid-template-columns: 17rem minmax(0, 1fr); align-items: start; } }
+.cov-family {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 0.8rem; align-items: baseline;
+  background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 0.4rem; padding: 0.7rem 0.9rem;
+}
+.cov-family-name { font-family: var(--serif); font-weight: 600; font-size: 1.12rem; color: var(--ink); text-decoration: none; }
+a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
+.cov-count { font-size: 0.88rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cov-bar { grid-column: 1 / -1; height: 0.35rem; background: var(--rule); border-radius: 1rem; overflow: hidden; }
+.cov-bar span { display: block; height: 100%; background: var(--line); }
+.cov-leaves { list-style: none; margin: 0; padding: 0.2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.leaf { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35rem 0.8rem; border-radius: 0.35rem; font-size: 0.97rem; line-height: 1.25; }
+.leaf-done { background: var(--line-wash); border: 1.5px solid var(--line); color: var(--line-deep); font-weight: 600; text-decoration: none; }
+.leaf-done:hover { background: var(--line); color: var(--sheet); }
+.leaf-todo { border: 1.5px dashed var(--rule-strong); color: var(--muted); }
+.cov-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 2.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.cov-notes li { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
