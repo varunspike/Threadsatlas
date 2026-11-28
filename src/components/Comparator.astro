@@ -76,7 +76,9 @@ const head = [
   "M 136 75 H 250 M 136 181 H 250",
   `M 250 ${majorTop - 10} H 262 V ${majorBot + 10} H 250`,
 ].join(" ");
-const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
+// Whole bolt, with a margin: the framing the intro starts from on any screen.
+const boltView = { x: 108, y: 12, w: xe + 40 - 108, h: 236 };
+const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, boltView, W, H };
 ---
 <figure class="cmp" data-cmp data-intro={JSON.stringify(intro)}>
   <script is:inline>
@@ -192,6 +194,24 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
     const clipDone = root.querySelector<SVGRectElement>("[data-clip-done]")!;
     const clipBlank = root.querySelector<SVGRectElement>("[data-clip-blank]")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const svg = root.querySelector<SVGSVGElement>(".cmp-drawing svg")!;
+    type VB = { x: number; y: number; w: number; h: number };
+    // The comparator's own framing: centre crop to the box's shape (what
+    // "slice" did), computed here so the intro can move the camera from the
+    // whole bolt to this view without a jump.
+    const finalView = (): VB => {
+      const r = svg.getBoundingClientRect();
+      const a = r.width / Math.max(1, r.height);
+      const w = Math.min(cfg.W, cfg.H * a);
+      const h = Math.min(cfg.H, cfg.W / a);
+      return { x: (cfg.W - w) / 2, y: (cfg.H - h) / 2, w, h };
+    };
+    const setView = (v: VB) => svg.setAttribute("viewBox", `${v.x} ${v.y} ${v.w} ${v.h}`);
+    const lerpView = (a: VB, b: VB, t: number): VB => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t, h: a.h + (b.h - a.h) * t });
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    let animating = false;
+    setView(finalView());
+    new ResizeObserver(() => { if (!animating) setView(finalView()); }).observe(svg);
     let raf = 0;
 
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -214,10 +234,14 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
       const ey = cfg.focusB.y + (cfg.focusC.y - cfg.focusB.y) * f - s * cfg.focusB.y;
       zoom.setAttribute("transform", `matrix(${s} 0 0 ${s} ${ex} ${ey})`);
       label.style.opacity = String(1 - clamp((ms - 1500) / 300));
+      // camera: whole bolt during the cut, easing to the comparator's framing during the zoom
+      setView(lerpView(cfg.boltView, finalView(), z));
     }
 
     function finish() {
       cancelAnimationFrame(raf);
+      animating = false;
+      setView(finalView());
       root!.classList.remove("intro-on", "intro-running");
       show("pipe", false);
       // side A is already in place from the zoom; draw side B over it
@@ -232,11 +256,14 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
       if (root!.classList.contains("intro-on")) {
         cancelAnimationFrame(raf);
         root!.classList.remove("intro-on", "intro-running");
+        animating = false;
+        setView(finalView());
       }
     }
 
     function play() {
       root!.classList.add("intro-on", "intro-running");
+      animating = true;
       show("pipe", false);
       const start = performance.now();
       const step = (now: number) => {
@@ -252,6 +279,7 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K };
     }
 
     if (root.classList.contains("intro-on")) {
+      animating = true;
       frame(0);
       // start once the drawing is on screen, so nobody misses it
       const io = new IntersectionObserver((entries) => {

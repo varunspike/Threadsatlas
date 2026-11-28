@@ -663,7 +663,7 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 .cmp-tab:hover { border-color: var(--line); color: var(--line); }
 .cmp-tab[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
 .cmp-drawing { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.5rem 1.5rem; }
-.cmp-drawing svg { width: 100%; height: clamp(11rem, 26cqi, 17rem); }
+.cmp-drawing svg { width: 100%; height: clamp(13rem, 26cqi, 17rem); }
 .cmp .dw-line { stroke-width: 3; }
 .cmp .dw-alt { stroke-width: 2.6; }
 .cmp-foot { display: block; padding: 0.9rem 1.1rem 1rem; border-top: 1px solid var(--rule-strong); }
