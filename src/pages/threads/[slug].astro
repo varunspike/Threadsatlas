@@ -104,7 +104,10 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
           </div>
         ))}
       </dl>
-      <ProfileDrawing core={core} id={`pd-${core.slug}`} pitchLabel={drawingPitch} />
+      <div class="drawing-col">
+        <ProfileDrawing core={core} id={`pd-${core.slug}`} pitchLabel={drawingPitch} />
+        {sizes.length > 0 && <a class="gauge-link" href={`/gauge/?t=${core.slug}`}>Hold your part to this thread at life size</a>}
+      </div>
     </div>
 
     <!-- 2. Do NOT mate with -->

@@ -1,0 +1,460 @@
+---
+// On-screen thread gauge. Calibrate with a bank card, then compare a part
+// against a life-size profile and pitch ruler. A guide only, never proof.
+import Base from "../layouts/Base.astro";
+import { threads, FAMILY_LABELS, shortName } from "../lib/threads.js";
+import { isRounded } from "../lib/drawing.js";
+
+// Everything the gauge needs, computed at build time from the thread pages.
+const data = threads
+  .filter((t) => (t.core.sizes ?? []).length)
+  .map((t) => ({
+    slug: t.core.slug,
+    name: shortName(t),
+    family: FAMILY_LABELS[t.core.family],
+    angle: t.core.angle_deg,
+    rounded: isRounded(t.core),
+    tapered: t.core.geometry === "tapered",
+    power: t.core.family === "power_screw",
+    dnm: t.core.do_not_mate.filter((d) => !/\s/.test(d.thread)).map((d) => d.thread),
+    sizes: t.core.sizes
+      .map((s) => ({
+        d: s.designation,
+        od: s.major_dia_mm ?? (s.major_dia_in != null ? +(s.major_dia_in * 25.4).toFixed(3) : null),
+        p: s.pitch_mm ?? (s.tpi ? +(25.4 / s.tpi).toFixed(4) : null),
+        tpi: s.tpi ?? null,
+      }))
+      .filter((s) => s.p),
+  }))
+  .filter((t) => t.sizes.length)
+  .sort((a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name));
+const families = [...new Set(data.map((t) => t.family))];
+---
+<Base title="On-screen thread gauge" description="Calibrate your screen with a bank card, then compare a thread against a life-size profile and pitch ruler.">
+  <header class="sheet-head">
+    <h1 class="display thread-title">On-screen thread gauge</h1>
+    <p class="lead">Hold your part up to a life-size profile and pitch ruler. Calibrate once with a bank card so the sizes on screen are true.</p>
+  </header>
+
+  <aside class="safety safety-strong gauge-warning" aria-label="Before you start">
+    <p>
+      <strong>Do not press threads against the screen.</strong> Hold the part just above it, or lay a clear plastic sheet over the screen first.
+      This is a guide, not a measurement: confirm with a pitch gauge and caliper before you buy or fit anything, especially for pressure, gas or oxygen.
+    </p>
+  </aside>
+
+  <div class="gauge" data-gauge>
+    <!-- Step 1: calibrate -->
+    <section class="sheet gauge-step" aria-labelledby="g-cal">
+      <h2 id="g-cal" class="sheet-title">1. Calibrate</h2>
+      <div class="sheet-body">
+        <p class="gauge-status" data-cal-status>Not calibrated yet. Sizes are approximate until you calibrate.</p>
+        <div data-cal-panel>
+          <p>Hold any bank card or ID card flat against the screen, inside the outline. Move the slider until the card's edges line up with the outline exactly.</p>
+          <div class="card-stage" data-card-stage>
+            <div class="card-outline" data-card><span>Card goes here</span></div>
+          </div>
+          <div class="cal-controls">
+            <label for="cal" class="cal-label">Outline size</label>
+            <button type="button" class="step-btn" data-nudge="-0.02" aria-label="Make the outline slightly smaller">−</button>
+            <input id="cal" type="range" min="2" max="14" step="0.005" data-cal />
+            <button type="button" class="step-btn" data-nudge="0.02" aria-label="Make the outline slightly larger">+</button>
+            <button type="button" class="btn-primary" data-cal-save>It matches, save</button>
+          </div>
+          <p class="fine">A bank card is 85.60 × 53.98 mm on every card worldwide (ISO/IEC 7810 ID-1). Calibration is saved on this device only. Recalibrate if you change the browser zoom.</p>
+        </div>
+        <button type="button" class="link-btn" data-cal-redo hidden>Recalibrate</button>
+      </div>
+    </section>
+
+    <!-- Step 2: the gauge -->
+    <section class="sheet gauge-step" aria-labelledby="g-gauge">
+      <h2 id="g-gauge" class="sheet-title">2. Compare your part</h2>
+      <div class="sheet-body gauge-body">
+        <div class="gauge-pick">
+          <div class="field">
+            <label for="g-thread">Thread</label>
+            <select id="g-thread" data-thread>
+              {families.map((f) => (
+                <optgroup label={f}>
+                  {data.filter((t) => t.family === f).map((t) => <option value={t.slug}>{t.name}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for="g-size">Size</label>
+            <select id="g-size" data-size></select>
+          </div>
+          <div class="field">
+            <span class="field-label" id="g-zoom-l">Zoom</span>
+            <div class="seg" role="group" aria-labelledby="g-zoom-l">
+              <button type="button" data-zoom="1" aria-pressed="true">Life size</button>
+              <button type="button" data-zoom="2" aria-pressed="false">2×</button>
+              <button type="button" data-zoom="4" aria-pressed="false">4×</button>
+            </div>
+          </div>
+        </div>
+
+        <figure class="gauge-sheet">
+          <div class="gauge-head">
+            <p class="gauge-name" data-g-name></p>
+            <p class="gauge-scale" data-g-scale></p>
+          </div>
+          <div class="gauge-canvas" data-canvas>
+            <svg data-svg role="img" aria-label="Life-size thread profile with a pitch ruler"></svg>
+          </div>
+          <figcaption class="gauge-foot" data-g-foot></figcaption>
+        </figure>
+
+        <div class="gauge-tips">
+          <p><strong>Pitch first.</strong> Lay the part along the ruler. Every crest should sit on a tick, all the way along. If it drifts after a few threads, it is the wrong pitch.</p>
+          <p><strong>Then the angle and shape.</strong> 55° and 60° are hard to tell apart by eye, and a taper does not show in a flat outline. Answer the questions below to narrow it down.</p>
+        </div>
+
+        <div class="lookalikes" data-look hidden>
+          <h3>Look-alikes at the same scale</h3>
+          <p class="fine">These have nearly the same pitch and size. If your part fits more than one, use a real pitch gauge and the thread angle to decide.</p>
+          <div data-look-list></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: narrow it down -->
+    <section class="sheet gauge-step" aria-labelledby="g-find">
+      <h2 id="g-find" class="sheet-title">3. Narrow it down</h2>
+      <div class="sheet-body">
+        <p>Measure the outside diameter with a caliper and read the pitch with a gauge or a ruler. Enter what you have.</p>
+        <form class="finder" data-finder>
+          <div class="field">
+            <label for="f-od">Outside diameter</label>
+            <div class="with-unit">
+              <input id="f-od" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 20.9" />
+              <select id="f-od-unit" aria-label="Diameter unit"><option value="mm">mm</option><option value="in">inch</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-p">Pitch</label>
+            <div class="with-unit">
+              <input id="f-p" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 1.81 or 14" />
+              <select id="f-p-unit" aria-label="Pitch unit"><option value="mm">mm</option><option value="tpi">threads per inch</option></select>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Does the diameter change along the thread?</legend>
+            <div class="seg">
+              <label><input type="radio" name="f-taper" value="any" checked /> Not sure</label>
+              <label><input type="radio" name="f-taper" value="tapered" /> Yes, tapered</label>
+              <label><input type="radio" name="f-taper" value="parallel" /> No, parallel</label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="gauge-status" data-f-status aria-live="polite">Enter a diameter or a pitch to see matches.</p>
+        <ol class="matches" data-f-list></ol>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="gauge-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import { profileEdge } from "../lib/drawing.js";
+
+  type Size = { d: string; od: number | null; p: number; tpi: number | null };
+  type T = { slug: string; name: string; family: string; angle: number; rounded: boolean; tapered: boolean; power: boolean; dnm: string[]; sizes: Size[] };
+  const DATA: T[] = JSON.parse(document.getElementById("gauge-data")?.textContent ?? "[]");
+  const bySlug = new Map(DATA.map((t) => [t.slug, t]));
+  const $ = <E extends Element>(sel: string) => document.querySelector<E>(sel)!;
+  const CARD = { w: 85.6, h: 53.98, r: 3.18 };
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = (n: number, d = 3) => String(Math.round(n * 10 ** d) / 10 ** d);
+  const store = {
+    get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k: string, v: string) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  // ---------- calibration ----------
+  const DEFAULT_PXMM = 96 / 25.4; // the CSS reference; real screens differ
+  let pxmm = Number(store.get("ta-pxmm")) || 0;
+  const calInput = $<HTMLInputElement>("[data-cal]");
+  const card = $<HTMLElement>("[data-card]");
+  const stage = $<HTMLElement>("[data-card-stage]");
+  const calStatus = $<HTMLElement>("[data-cal-status]");
+  const calPanel = $<HTMLElement>("[data-cal-panel]");
+  const calRedo = $<HTMLButtonElement>("[data-cal-redo]");
+  calInput.value = String(pxmm || DEFAULT_PXMM);
+
+  function drawCard() {
+    const v = Number(calInput.value);
+    // A phone screen is narrower than a card is long: turn the outline sideways.
+    const portrait = CARD.w * v > stage.clientWidth;
+    const w = (portrait ? CARD.h : CARD.w) * v;
+    const h = (portrait ? CARD.w : CARD.h) * v;
+    card.style.width = `${w}px`;
+    card.style.height = `${h}px`;
+    card.style.borderRadius = `${CARD.r * v}px`;
+    stage.style.minHeight = `${h + 24}px`;
+  }
+  function showCal() {
+    if (pxmm) {
+      calStatus.textContent = `Calibrated for this screen: ${fmt(pxmm, 2)} pixels per mm. Life-size view is true size.`;
+      calPanel.hidden = true;
+      calRedo.hidden = false;
+    } else {
+      calStatus.textContent = "Not calibrated yet. Sizes are approximate until you calibrate.";
+      calPanel.hidden = false;
+      calRedo.hidden = true;
+    }
+  }
+  calInput.addEventListener("input", drawCard);
+  document.querySelectorAll<HTMLButtonElement>("[data-nudge]").forEach((b) =>
+    b.addEventListener("click", () => {
+      calInput.value = String(Number(calInput.value) + Number(b.dataset.nudge));
+      drawCard();
+    }),
+  );
+  $<HTMLButtonElement>("[data-cal-save]").addEventListener("click", () => {
+    pxmm = Number(calInput.value);
+    store.set("ta-pxmm", String(pxmm));
+    showCal();
+    draw();
+  });
+  calRedo.addEventListener("click", () => {
+    calPanel.hidden = false;
+    calRedo.hidden = true;
+    drawCard();
+  });
+  new ResizeObserver(drawCard).observe(stage);
+
+  // ---------- gauge ----------
+  const selT = $<HTMLSelectElement>("[data-thread]");
+  const selS = $<HTMLSelectElement>("[data-size]");
+  const svg = $<SVGSVGElement>("[data-svg]");
+  const canvas = $<HTMLElement>("[data-canvas]");
+  let zoom = 1;
+
+  const scale = () => (pxmm || DEFAULT_PXMM) * zoom; // px per mm on screen
+  const cur = () => {
+    const t = bySlug.get(selT.value)!;
+    return { t, s: t.sizes[Number(selS.value) || 0] };
+  };
+
+  function fillSizes(keep?: string) {
+    const t = bySlug.get(selT.value)!;
+    selS.replaceChildren(...t.sizes.map((s, i) => new Option(s.d + (s.tpi ? ` (${s.tpi} per inch)` : ` (${fmt(s.p)} mm)`), String(i))));
+    if (keep) {
+      const i = t.sizes.findIndex((s) => s.d === keep);
+      if (i >= 0) selS.value = String(i);
+    }
+  }
+
+  function el(name: string, attrs: Record<string, string | number>, parent: Element) {
+    const e = document.createElementNS(NS, name);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    parent.appendChild(e);
+    return e;
+  }
+
+  /** Draw one strip: profile on top, pitch ruler below, at the given px/mm. */
+  function strip(target: SVGSVGElement, t: T, s: Size, k: number, opts: { ruler: boolean; tenMm?: boolean; color?: string }) {
+    target.replaceChildren();
+    const width = target.parentElement!.clientWidth;
+    const P = s.p * k; // px per pitch
+    const half = ((t.angle / 2) * Math.PI) / 180;
+    const sharpH = P / (2 * Math.tan(half));
+    const top = 10;
+    const rootY = top + sharpH * (t.power ? 0.75 : 1);
+    const flat = t.power ? 0.37 : 1 / 8;
+    const edge = profileEdge({ x0: 0, teeth: Math.ceil(width / P) + 1, pitch: P, angle: t.angle, rootY, rounded: t.rounded, flat });
+    const bodyH = opts.ruler ? Math.max(18, Math.min(60, 6 * k)) : 8;
+    const baseY = rootY + bodyH;
+    let h = baseY;
+    el("path", { d: `${edge.d} L ${width + P} ${baseY} L 0 ${baseY} Z`, class: "g-body" }, target);
+    el("path", { d: edge.d, class: "g-edge", style: opts.color ? `stroke:${opts.color}` : "" }, target);
+    if (opts.ruler) {
+      const y = baseY + 10;
+      el("line", { x1: 0, y1: y, x2: width, y2: y, class: "g-rule" }, target);
+      const crests = edge.apexes.crest;
+      crests.forEach(([x], i) => {
+        if (x > width) return;
+        const major = i % 5 === 0;
+        el("line", { x1: x, y1: y, x2: x, y2: y + (major ? 16 : 9), class: major ? "g-tick g-tick-major" : "g-tick" }, target);
+        // guide from the tick up to the crest, so the eye can follow
+        el("line", { x1: x, y1: edge.apexes.crest[i][1] + 2, x2: x, y2: y, class: "g-guide" }, target);
+        if (major && i > 0) {
+          const tt = el("text", { x, y: y + 30, class: "g-label", "text-anchor": "middle" }, target);
+          tt.textContent = String(i);
+        }
+      });
+      h = y + 36;
+    }
+    if (opts.tenMm) {
+      const y = h + 10;
+      const L = 10 * k;
+      el("line", { x1: 0, y1: y, x2: L, y2: y, class: "g-ten" }, target);
+      el("line", { x1: 0, y1: y - 6, x2: 0, y2: y + 6, class: "g-ten" }, target);
+      el("line", { x1: L, y1: y - 6, x2: L, y2: y + 6, class: "g-ten" }, target);
+      const tt = el("text", { x: L + 8, y: y + 5, class: "g-label" }, target);
+      tt.textContent = "10 mm: check with a ruler";
+      h = y + 16;
+    }
+    target.setAttribute("viewBox", `0 0 ${width} ${h}`);
+    target.setAttribute("width", String(width));
+    target.setAttribute("height", String(h));
+  }
+
+  function lookalikes(t: T, s: Size) {
+    const out: { t: T; s: Size; why: string }[] = [];
+    for (const o of DATA) {
+      if (o.slug === t.slug) continue;
+      for (const os of o.sizes) {
+        const dp = Math.abs(os.p - s.p) / s.p;
+        const dd = s.od && os.od ? Math.abs(os.od - s.od) / s.od : 1;
+        if (dp < 0.04 && dd < 0.1) out.push({ t: o, s: os, why: dp < 0.001 ? "Same pitch" : "Pitch within 4%" });
+      }
+    }
+    // keep one size per thread, the closest in diameter
+    const best = new Map<string, { t: T; s: Size; why: string }>();
+    for (const c of out) {
+      const prev = best.get(c.t.slug);
+      if (!prev || Math.abs((c.s.od ?? 0) - (s.od ?? 0)) < Math.abs((prev.s.od ?? 0) - (s.od ?? 0))) best.set(c.t.slug, c);
+    }
+    // listed as do-not-mate first, then the closest in pitch and diameter
+    const score = (c: { t: T; s: Size }) =>
+      (t.dnm.includes(c.t.slug) || c.t.dnm.includes(t.slug) ? -1 : 0) +
+      Math.abs(c.s.p - s.p) / s.p * 2 +
+      (s.od && c.s.od ? Math.abs(c.s.od - s.od) / s.od : 0.5);
+    return [...best.values()].sort((a, b) => score(a) - score(b)).slice(0, 5);
+  }
+
+  function draw() {
+    const { t, s } = cur();
+    const k = scale();
+    $<HTMLElement>("[data-g-name]").textContent = `${t.name} ${s.d}`;
+    $<HTMLElement>("[data-g-scale]").textContent =
+      zoom === 1 ? (pxmm ? "Life size" : "Approximate size: calibrate for life size") : `Zoomed ${zoom}×, not life size`;
+    $<HTMLElement>("[data-g-scale]").classList.toggle("is-zoomed", zoom !== 1 || !pxmm);
+    strip(svg, t, s, k, { ruler: true, tenMm: zoom === 1 });
+    const foot = $<HTMLElement>("[data-g-foot]");
+    foot.replaceChildren();
+    const facts = document.createElement("p");
+    facts.textContent = `${t.angle}° thread, ${t.tapered ? "tapered" : "parallel"}, pitch ${fmt(s.p)} mm${s.tpi ? ` (${s.tpi} per inch)` : ""}${s.od ? `, outside diameter about ${fmt(s.od, 2)} mm` : ""}. Ticks mark every crest; numbers count crests.`;
+    const links = document.createElement("p");
+    const a1 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/`, textContent: `Open the ${t.name} page` });
+    const a2 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/#dnm`, textContent: "what it must not be mated with" });
+    links.append(a1, " and check ", a2, ".");
+    foot.append(facts, links);
+
+    // look-alikes, each drawn at the same scale
+    const wrap = $<HTMLElement>("[data-look]");
+    const list = $<HTMLElement>("[data-look-list]");
+    list.replaceChildren();
+    const cands = lookalikes(t, s);
+    wrap.hidden = cands.length === 0;
+    for (const c of cands) {
+      const row = document.createElement("div");
+      row.className = "look-row";
+      const head = document.createElement("p");
+      head.className = "look-head";
+      const a = Object.assign(document.createElement("a"), { href: `/threads/${c.t.slug}/#dnm`, textContent: `${c.t.name} ${c.s.d}` });
+      const meta = document.createElement("span");
+      meta.className = "look-meta";
+      const dnm = t.dnm.includes(c.t.slug) || c.t.dnm.includes(t.slug) ? " Listed as do not mate." : "";
+      meta.textContent = ` ${c.t.angle}°, ${c.t.tapered ? "tapered" : "parallel"}, ${fmt(c.s.p)} mm pitch. ${c.why}.${dnm}`;
+      head.append(a, meta);
+      if (dnm) row.classList.add("look-dnm");
+      const box = document.createElement("div");
+      box.className = "look-canvas";
+      const sv = document.createElementNS(NS, "svg") as SVGSVGElement;
+      sv.setAttribute("aria-hidden", "true");
+      box.append(sv);
+      row.append(head, box);
+      list.append(row);
+      strip(sv, c.t, c.s, k, { ruler: false, color: "var(--danger)" });
+    }
+    const url = new URL(location.href);
+    url.searchParams.set("t", t.slug);
+    url.searchParams.set("s", s.d);
+    history.replaceState(null, "", url);
+  }
+
+  selT.addEventListener("change", () => { fillSizes(); draw(); });
+  selS.addEventListener("change", draw);
+  document.querySelectorAll<HTMLButtonElement>("[data-zoom]").forEach((b) =>
+    b.addEventListener("click", () => {
+      zoom = Number(b.dataset.zoom);
+      document.querySelectorAll("[data-zoom]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    }),
+  );
+  new ResizeObserver(() => draw()).observe(canvas);
+
+  // ---------- finder ----------
+  const fOd = $<HTMLInputElement>("#f-od");
+  const fOdU = $<HTMLSelectElement>("#f-od-unit");
+  const fP = $<HTMLInputElement>("#f-p");
+  const fPU = $<HTMLSelectElement>("#f-p-unit");
+  const fStatus = $<HTMLElement>("[data-f-status]");
+  const fList = $<HTMLOListElement>("[data-f-list]");
+  function find() {
+    const odRaw = Number(fOd.value);
+    const pRaw = Number(fP.value);
+    const od = odRaw > 0 ? (fOdU.value === "in" ? odRaw * 25.4 : odRaw) : null;
+    const p = pRaw > 0 ? (fPU.value === "tpi" ? 25.4 / pRaw : pRaw) : null;
+    const taper = (document.querySelector<HTMLInputElement>('input[name="f-taper"]:checked')?.value) ?? "any";
+    fList.replaceChildren();
+    if (!od && !p) {
+      fStatus.textContent = "Enter a diameter or a pitch to see matches.";
+      return;
+    }
+    const res: { t: T; s: Size; score: number }[] = [];
+    for (const t of DATA) {
+      if (taper === "tapered" && !t.tapered) continue;
+      if (taper === "parallel" && t.tapered) continue;
+      for (const s of t.sizes) {
+        const ep = p ? Math.abs(s.p - p) / p : 0;
+        const ed = od && s.od ? Math.abs(s.od - od) / od : od ? 1 : 0;
+        if ((p && ep > 0.05) || (od && ed > 0.08)) continue;
+        res.push({ t, s, score: ep * 2 + ed });
+      }
+    }
+    res.sort((a, b) => a.score - b.score);
+    const top = res.slice(0, 8);
+    fStatus.textContent = top.length
+      ? `${res.length} ${res.length === 1 ? "size matches" : "sizes match"}. Closest first. Pick one to see it on the gauge.`
+      : "No match within 5% on pitch and 8% on diameter. Check the reading, try the other unit, or the thread may not be on the site yet.";
+    for (const r of top) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "match";
+      const n = document.createElement("span");
+      n.className = "match-name";
+      n.textContent = `${r.t.name} ${r.s.d}`;
+      const m = document.createElement("span");
+      m.className = "match-meta";
+      m.textContent = `${r.t.family}. ${r.t.angle}°, ${r.t.tapered ? "tapered" : "parallel"}, ${fmt(r.s.p)} mm pitch${r.s.od ? `, OD ${fmt(r.s.od, 2)} mm` : ""}`;
+      b.append(n, m);
+      b.addEventListener("click", () => {
+        selT.value = r.t.slug;
+        fillSizes(r.s.d);
+        draw();
+        document.getElementById("g-gauge")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      li.append(b);
+      fList.append(li);
+    }
+  }
+  [fOd, fOdU, fP, fPU].forEach((x) => x.addEventListener("input", find));
+  document.querySelectorAll('input[name="f-taper"]').forEach((x) => x.addEventListener("change", find));
+
+  // ---------- start ----------
+  const q = new URLSearchParams(location.search);
+  if (q.get("t") && bySlug.has(q.get("t")!)) selT.value = q.get("t")!;
+  else selT.value = bySlug.has("npt") ? "npt" : DATA[0].slug;
+  fillSizes(q.get("s") ?? (selT.value === "npt" ? '1/2"' : undefined));
+  showCal();
+  drawCard();
+  draw();
+</script>

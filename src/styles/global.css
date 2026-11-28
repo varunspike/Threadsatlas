@@ -739,3 +739,90 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 }
 .cmp.intro-running .cmp-replay { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .cmp-intro { display: none !important; } }
+
+/* ---------- On-screen gauge ---------- */
+.gauge-warning { margin-top: 0.5rem; }
+.gauge-step .sheet-body { max-width: none; }
+.gauge-status { font-weight: 500; color: var(--ink-2); margin: 0 0 0.8rem; }
+.card-stage { display: grid; place-items: center; padding: 12px 0; margin: 0.5rem 0 1rem; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.5rem 1.5rem; border: 1px solid var(--rule); border-radius: 0.4rem; overflow: hidden; }
+.card-outline { box-sizing: border-box; border: 2px dashed var(--line); display: grid; place-items: center; background: var(--line-wash); }
+.card-outline span { color: var(--line-deep); font-size: 0.9rem; }
+.cal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.cal-label { font-weight: 600; width: 100%; }
+.cal-controls input[type="range"] { flex: 1 1 14rem; min-width: 0; accent-color: var(--line); min-height: 2.75rem; }
+.step-btn, .btn-primary, .link-btn, .seg button, .match {
+  font: inherit; cursor: pointer; min-height: 2.75rem; border-radius: 0.4rem;
+}
+.step-btn { width: 2.75rem; font-size: 1.3rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-strong); }
+.step-btn:hover { border-color: var(--line); color: var(--line); }
+.btn-primary { padding: 0 1.1rem; font-weight: 600; background: var(--solid); color: var(--on-solid); border: 1px solid var(--solid); }
+.btn-primary:hover { filter: brightness(1.12); }
+.link-btn { padding: 0; background: none; border: 0; color: var(--line); text-decoration: underline; text-underline-offset: 0.18em; }
+
+.gauge-body { display: grid; gap: 1.25rem; }
+.gauge-pick { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: end; }
+.field { display: grid; gap: 0.35rem; min-width: 0; border: 0; margin: 0; padding: 0; }
+.field > label, .field-label, .field legend { font-weight: 600; font-size: 0.95rem; padding: 0; }
+.field select, .field input[type="number"] {
+  font: inherit; color: var(--ink); background: var(--sheet); border: 1.5px solid var(--rule-strong); border-radius: 0.4rem;
+  min-height: 2.75rem; padding: 0 0.7rem; max-width: 100%;
+}
+.field select:focus-visible, .field input:focus-visible { border-color: var(--line); }
+#g-thread { min-width: min(100%, 16rem); }
+#g-size { min-width: min(100%, 13rem); }
+.seg { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.seg button, .seg label {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0 0.85rem; min-height: 2.75rem; font-size: 0.95rem;
+  background: var(--sheet); color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: 0.4rem; cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.seg label:has(input:checked) { border-color: var(--line); color: var(--line-deep); background: var(--line-wash); }
+.seg input { accent-color: var(--line); }
+
+.gauge-sheet { margin: 0; background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 0.35rem; }
+.gauge-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--rule-strong); }
+.gauge-name { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.25rem; }
+.gauge-scale { margin: 0; font-weight: 600; color: var(--line-deep); }
+.gauge-scale.is-zoomed { color: var(--warn); }
+.gauge-canvas { padding: 1rem 0 0.5rem; overflow: hidden; }
+.gauge-canvas svg, .look-canvas svg { display: block; }
+.gauge-foot { padding: 0.75rem 1rem; border-top: 1px solid var(--rule-strong); }
+.gauge-foot p { margin: 0 0 0.3rem; max-width: 60em; }
+.gauge-foot p:last-child { margin: 0; }
+.gauge-tips { display: grid; gap: 0.4rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.gauge-tips p { margin: 0; color: var(--ink-2); }
+
+.g-body { fill: var(--line-wash); stroke: none; }
+.g-edge { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.g-rule { stroke: var(--ink); stroke-width: 1.5; }
+.g-tick { stroke: var(--ink); stroke-width: 1.2; }
+.g-tick-major { stroke-width: 2; }
+.g-guide { stroke: var(--muted); stroke-width: 0.6; stroke-dasharray: 2 3; opacity: 0.6; }
+.g-label { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); }
+.g-ten { stroke: var(--ink); stroke-width: 2; }
+
+.lookalikes h3 { margin: 0 0 0.3rem; }
+.look-row { border-top: 1px solid var(--rule); padding-top: 0.6rem; margin-top: 0.6rem; }
+.look-head { margin: 0 0 0.3rem; }
+.look-head a { font-weight: 600; }
+.look-meta { color: var(--ink-2); }
+.look-dnm .look-meta { color: var(--danger); }
+.look-canvas { overflow: hidden; }
+
+.finder { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin-bottom: 1rem; }
+.with-unit { display: flex; gap: 0.35rem; }
+.with-unit input { width: 8rem; }
+.matches { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.match {
+  width: 100%; text-align: left; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem;
+  padding: 0.6rem 0.9rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-strong);
+}
+.match:hover { border-color: var(--line); }
+.match-name { font-weight: 600; color: var(--line-deep); }
+.match-meta { color: var(--muted); font-size: 0.92rem; }
+
+.gauge-cta { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; font-weight: 600; text-decoration: none; background: var(--solid); color: var(--on-solid); border-radius: 0.4rem; }
+.gauge-cta:hover { color: var(--on-solid); filter: brightness(1.12); }
+.identify-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.4rem; }
+.drawing-col { min-width: 0; display: grid; gap: 0.6rem; }
+.gauge-link { justify-self: start; font-weight: 600; }
