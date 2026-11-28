@@ -1,0 +1,60 @@
+core:
+  slug: unc
+  name: UNC (Unified National Coarse)
+  aliases: [Unified coarse, Inch coarse, "1/4-20", SAE coarse]
+  summary: The standard inch thread for bolts, screws and nuts in the US and on US-origin equipment. Written as diameter and threads per inch, e.g. 1/2-13 UNC.
+  family: fastener
+  geometry: parallel
+  angle_deg: 60
+  crest_root: Flat crest, rounded or flat root
+  standards:
+    - { designation: ASME B1.1, body: ASME, note: "Unified inch screw threads (UN and UNR form)" }
+  regions: [North America, US-origin machinery worldwide]
+  industries: [Machinery, Automotive (US), Structural steel (US), Oil and gas equipment, Pumps and valves]
+  sizes:
+    - { designation: "#4-40", major_dia_in: 0.112, tpi: 40, stress_area_mm2: 3.89 }
+    - { designation: "#6-32", major_dia_in: 0.138, tpi: 32, stress_area_mm2: 5.86 }
+    - { designation: "#8-32", major_dia_in: 0.164, tpi: 32, stress_area_mm2: 9.04 }
+    - { designation: "#10-24", major_dia_in: 0.19, tpi: 24, stress_area_mm2: 11.3 }
+    - { designation: "1/4-20", major_dia_in: 0.25, tpi: 20, stress_area_mm2: 20.5 }
+    - { designation: "5/16-18", major_dia_in: 0.3125, tpi: 18, stress_area_mm2: 33.8 }
+    - { designation: "3/8-16", major_dia_in: 0.375, tpi: 16, stress_area_mm2: 50.0 }
+    - { designation: "7/16-14", major_dia_in: 0.4375, tpi: 14, stress_area_mm2: 68.6 }
+    - { designation: "1/2-13", major_dia_in: 0.5, tpi: 13, stress_area_mm2: 91.5 }
+    - { designation: "5/8-11", major_dia_in: 0.625, tpi: 11, stress_area_mm2: 146.0 }
+    - { designation: "3/4-10", major_dia_in: 0.75, tpi: 10, stress_area_mm2: 216.0 }
+    - { designation: "7/8-9", major_dia_in: 0.875, tpi: 9, stress_area_mm2: 298.0 }
+    - { designation: "1-8", major_dia_in: 1, tpi: 8, stress_area_mm2: 391.0 }
+  mates_with:
+    - { thread: unc, fit_note: "Same size and TPI. Normal fit is class 2A on the bolt with 2B in the nut." }
+  do_not_mate:
+    - thread: metric-coarse
+      severity: critical
+      reason: "Near sizes look the same: 1/4-20 vs M6, 5/16-18 vs M8, 1/2-13 vs M12. They may start, then jam or strip."
+    - thread: bsw
+      severity: critical
+      reason: "1/4-20, 3/8-16 and 5/8-11 have the same TPI in BSW, so they screw together. BSW is 55° with rounded crests; the joint is weak and can strip under load."
+    - thread: unf
+      severity: critical
+      reason: "Same diameter, more threads per inch (for example 1/2-13 UNC vs 1/2-20 UNF). Cross-threads."
+modules:
+  fastener:
+    property_classes: [SAE J429 Grade 2, SAE J429 Grade 5, SAE J429 Grade 8, ASTM A307, ASTM A193 B7 (studs)]
+    tolerance_classes: [2A (bolt), 2B (nut), 3A/3B (close fit)]
+    torque_note: "Depends on grade, lubrication and the joint. Use the design value or the supplier's table."
+extras:
+  identification:
+    - "Measure the outside diameter in inches (1/4 in = 6.35 mm, 1/2 in = 12.7 mm)."
+    - "Count threads per inch with an inch pitch gauge. A metric gauge will not seat cleanly."
+    - "Grade 5 and Grade 8 bolts carry 3 and 6 radial lines on the head."
+  notes:
+    - "Stress area is calculated with As = 0.7854 × (d − 0.9743/n)², converted to mm²."
+    - "Numbered sizes (#4, #6, #8, #10) are small screw sizes; #10 is 0.190 in (4.83 mm)."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form)", edition: "add edition" }
+    - { title: "SAE J429 Mechanical and Material Requirements for Externally Threaded Fasteners", edition: "add edition" }
+  unverified_fields: [core.do_not_mate, modules.fastener.property_classes]

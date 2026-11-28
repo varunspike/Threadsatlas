@@ -28,7 +28,7 @@ core:
     - thread: bspt
       severity: caution
       reason: "Taper male into a parallel G female is not the designed sealing pair; seal depends on sealant and is unreliable under pressure."
-    - thread: metric-parallel
+    - thread: metric-fine
       severity: caution
       reason: "Different pitch and form."
 modules:

@@ -30,7 +30,7 @@ core:
     - thread: sae-orb
       severity: caution
       reason: "Same sealing idea but inch threads."
-    - thread: metric-parallel
+    - thread: metric-fine
       severity: caution
       reason: "A plain metric bolt or plug fits the thread but has no O-ring; it will not seal."
 modules:

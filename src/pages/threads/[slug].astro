@@ -35,6 +35,8 @@ const sizeCols = {
   major_in: has("major_dia_in"),
   tpi: has("tpi"),
   pitch: has("pitch_mm") || has("tpi"),
+  stress: has("stress_area_mm2"),
+  tap: has("tap_drill_mm"),
   note: has("note"),
 };
 // Pitch in mm from TPI is exact arithmetic (25.4 / TPI); marked as derived.
@@ -121,7 +123,7 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
                 <p class="dnm-name">
                   <span class="sev">{severityLabel[d.severity]}</span>
                   {r.exists ? <a href={r.href}>{r.label}</a> : <span>{r.label}</span>}
-                  {!r.exists && !r.self && <span class="no-page">no page yet</span>}
+                  {!r.exists && !r.self && !r.plain && <span class="no-page">no page yet</span>}
                 </p>
                 <p class="dnm-reason">{d.reason}</p>
               </li>
@@ -194,6 +196,8 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
                   {sizeCols.major_in && <th scope="col" class="num">{majorLabel}, in</th>}
                   {sizeCols.tpi && <th scope="col" class="num">Threads per inch</th>}
                   {sizeCols.pitch && <th scope="col" class="num">Pitch, mm</th>}
+                  {sizeCols.tap && <th scope="col" class="num">Tap drill, mm</th>}
+                  {sizeCols.stress && <th scope="col" class="num">Stress area, mm²</th>}
                   {sizeCols.note && <th scope="col">Note</th>}
                 </tr>
               </thead>
@@ -207,6 +211,8 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
                       {sizeCols.major_in && <td class="num">{s.major_dia_in ?? "–"}</td>}
                       {sizeCols.tpi && <td class="num">{s.tpi ?? "–"}</td>}
                       {sizeCols.pitch && <td class="num">{p ? (p.derived ? <span title="Calculated as 25.4 ÷ threads per inch">{p.value}<span class="derived">*</span></span> : p.value) : "–"}</td>}
+                      {sizeCols.tap && <td class="num">{s.tap_drill_mm ?? "–"}</td>}
+                      {sizeCols.stress && <td class="num">{s.stress_area_mm2 ?? "–"}</td>}
                       {sizeCols.note && <td>{s.note ?? ""}</td>}
                     </tr>
                   );
@@ -235,7 +241,7 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
               return (
                 <li>
                   <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>
-                  {!r.exists && !r.self && <span class="no-page">no page yet</span>}
+                  {!r.exists && !r.self && !r.plain && <span class="no-page">no page yet</span>}
                   {m.fit_note && <span class="mate-note">{m.fit_note}</span>}
                 </li>
               );

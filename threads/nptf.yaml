@@ -1,0 +1,51 @@
+core:
+  slug: nptf
+  name: NPTF (Dryseal American Pipe Taper)
+  aliases: [Dryseal, NPTF fuel thread]
+  summary: A tapered 60° pipe thread made so the crests and roots crush together and seal without sealant. Same sizes and TPI as NPT.
+  family: pipe
+  geometry: tapered
+  angle_deg: 60
+  crest_root: Flat crests and roots, controlled so they meet with interference
+  standards:
+    - { designation: ASME B1.20.3, body: ASME, note: "Dryseal pipe threads (inch)" }
+  regions: [North America, US-origin hydraulic and fuel equipment]
+  industries: [Hydraulics, Fuel systems, Automotive (US), Refrigeration, Instrumentation]
+  sizes:
+    - { designation: 1/8",  major_dia_in: 0.405, tpi: 27 }
+    - { designation: 1/4",  major_dia_in: 0.540, tpi: 18 }
+    - { designation: 3/8",  major_dia_in: 0.675, tpi: 18 }
+    - { designation: 1/2",  major_dia_in: 0.840, tpi: 14 }
+    - { designation: 3/4",  major_dia_in: 1.050, tpi: 14 }
+    - { designation: 1",    major_dia_in: 1.315, tpi: 11.5 }
+  mates_with:
+    - { thread: nptf, fit_note: "NPTF male into NPTF female gives the designed dry seal." }
+    - { thread: npt, fit_note: "Will assemble, but the dry seal is no longer certain. Use a compatible sealant when mixing." }
+  do_not_mate:
+    - thread: bspt
+      severity: critical
+      reason: "55° vs 60° form. At 1/2 and 3/4 in both are 14 TPI, so they start together and then leak."
+    - thread: npsm
+      severity: critical
+      reason: "Parallel mechanical thread with the same TPI; it does not seal on the thread."
+modules:
+  pipe_sealing:
+    taper: { ratio: "1:16 on diameter", half_angle_deg: 1.79 }
+    seals_on: "Crests and roots crushing together, so the spiral leak path is closed by metal contact"
+    sealant:
+      - { type: None needed by design, note: "Many fitters still add a compatible sealant or lubricant to prevent galling; check the system rules (some hydraulic and fuel systems forbid tape)." }
+    makeup: "Hand-tight, then the number of turns the fitting maker gives. Do not over-tighten; it can crack female ports."
+    media_cautions:
+      - "Fuel, hydraulic oil and refrigerant: if a sealant is used, it must be rated for the fluid."
+extras:
+  identification:
+    - "You cannot tell NPTF from NPT by eye or with a pitch gauge. Check the part marking, the drawing or the supplier's data."
+  notes:
+    - "Dryseal threads have two classes (Class 1 and Class 2) that differ in inspection, not in shape."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "ASME B1.20.3 Dryseal Pipe Threads (Inch)", edition: "add edition" }
+  unverified_fields: [core.mates_with, modules.pipe_sealing.sealant, extras.notes]

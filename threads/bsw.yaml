@@ -1,0 +1,51 @@
+core:
+  slug: bsw
+  name: BSW (British Standard Whitworth)
+  aliases: [Whitworth, BSF (fine series), W thread]
+  summary: Old British 55° inch fastener thread with rounded crests. Still found on older machines, pumps and motors in India and Commonwealth countries.
+  family: fastener
+  geometry: parallel
+  angle_deg: 55
+  crest_root: Rounded crests and roots
+  standards:
+    - { designation: BS 84, body: BSI, note: "Parallel screw threads of Whitworth form (withdrawn; verify status)" }
+  india_equivalent: "Older Indian drawings may refer to IS 1368 or BS 84 for Whitworth threads (verify)"
+  regions: [UK, India, Commonwealth countries, legacy equipment]
+  industries: [Legacy machinery, Older pumps and motors, Railways (legacy), Restoration]
+  sizes:
+    - { designation: "1/4 BSW",  major_dia_in: 0.25,   tpi: 20 }
+    - { designation: "5/16 BSW", major_dia_in: 0.3125, tpi: 18 }
+    - { designation: "3/8 BSW",  major_dia_in: 0.375,  tpi: 16 }
+    - { designation: "7/16 BSW", major_dia_in: 0.4375, tpi: 14 }
+    - { designation: "1/2 BSW",  major_dia_in: 0.5,    tpi: 12 }
+    - { designation: "5/8 BSW",  major_dia_in: 0.625,  tpi: 11 }
+    - { designation: "3/4 BSW",  major_dia_in: 0.75,   tpi: 10 }
+    - { designation: "7/8 BSW",  major_dia_in: 0.875,  tpi: 9 }
+    - { designation: "1 BSW",    major_dia_in: 1.0,    tpi: 8 }
+  mates_with:
+    - { thread: bsw, fit_note: "Same size and TPI. Replace with BSW parts, or convert both parts to metric." }
+  do_not_mate:
+    - thread: unc
+      severity: critical
+      reason: "From 1/4 to 7/16 in and from 5/8 to 1 in, BSW and UNC have the same TPI and screw together. The 55° and 60° flanks touch only partly, so the joint can strip under load. At 1/2 in they differ (12 vs 13 TPI)."
+    - thread: metric-coarse
+      severity: caution
+      reason: "Different angle and pitch series."
+modules:
+  fastener:
+    property_classes: ["Legacy grades; check the original equipment drawing"]
+    torque_note: "Use the original equipment maker's value if known."
+extras:
+  identification:
+    - "Use a Whitworth (55°) pitch gauge. A 60° gauge sits with a gap at the flanks."
+    - "Rounded crests feel smoother than the flat crests of UNC."
+    - "BSW spanner sizes differ from both AF and metric sizes; an odd-sized hex head is a clue."
+  notes:
+    - "BSF is the fine Whitworth series (e.g. 1/4-26 BSF). Add a separate page when needed."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "add edition" }
+  unverified_fields: [core.standards, core.india_equivalent, core.do_not_mate]

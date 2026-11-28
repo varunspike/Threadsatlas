@@ -82,6 +82,8 @@ $defs:
             major_dia_in: { type: number }
             pitch_mm:     { type: number }
             tpi:          { type: number }
+            stress_area_mm2: { type: number, description: "Tensile stress area for this size (fasteners)." }
+            tap_drill_mm:    { type: number, description: "Typical tap drill for this size (fasteners)." }
             note:         { type: string }
       mates_with:
         type: array

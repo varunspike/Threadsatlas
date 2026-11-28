@@ -16,8 +16,12 @@ const metaLine = (t) => {
   return parts.join(", ");
 };
 
-const familyRank = (t) => ["pipe", "gauge_connection", "hydraulic_port", "flare", "face_seal", "fastener"].indexOf(t.core.family);
-const pairs = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a));
+const RANK = ["pipe", "fastener", "gauge_connection", "hydraulic_port", "flare", "face_seal", "power_screw", "conduit"];
+const familyRank = (t) => { const i = RANK.indexOf(t.core.family); return i < 0 ? 99 : i; };
+const sorted = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a));
+// Feature one pair per family first, so fastener and flare traps show up front too.
+const firstOfFamily = sorted.filter((p, i) => sorted.findIndex((q) => q.a.core.family === p.a.core.family) === i);
+const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes(p))];
 const index = searchIndex();
 const suggestions = [
   { q: "1/2", label: "1/2 in pipe" },

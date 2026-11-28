@@ -1,0 +1,53 @@
+core:
+  slug: sae-45-flare
+  name: SAE 45° flare (SAE J512)
+  aliases: [45° flare, Refrigeration flare, Automotive flare, Brass flare fitting]
+  summary: Soft-tube connection sealed on a 45° flare seat; the UNF nut only clamps. Common on copper and brass in refrigeration, gas and automotive lines.
+  family: flare
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: SAE J512, body: SAE, note: "Automotive tube fittings" }
+  regions: [Global, especially refrigeration and HVAC]
+  industries: [Refrigeration and HVAC, LPG and gas appliances, Automotive fuel and brake lines (some), Instrumentation (low pressure)]
+  sizes:
+    - { designation: "-2 (1/8 in tube)",  major_dia_in: 0.3125, tpi: 24, note: "5/16-24 UNF" }
+    - { designation: "-3 (3/16 in tube)", major_dia_in: 0.375,  tpi: 24, note: "3/8-24 UNF" }
+    - { designation: "-4 (1/4 in tube)",  major_dia_in: 0.4375, tpi: 20, note: "7/16-20 UNF" }
+    - { designation: "-5 (5/16 in tube)", major_dia_in: 0.5,    tpi: 20, note: "1/2-20 UNF" }
+    - { designation: "-6 (3/8 in tube)",  major_dia_in: 0.625,  tpi: 18, note: "5/8-18 UNF" }
+    - { designation: "-8 (1/2 in tube)",  major_dia_in: 0.75,   tpi: 16, note: "3/4-16 UNF" }
+    - { designation: "-10 (5/8 in tube)", major_dia_in: 0.875,  tpi: 14, note: "7/8-14 UNF" }
+  mates_with:
+    - { thread: sae-45-flare, fit_note: "45° male flare with a 45° flare nut and a correctly flared tube." }
+  do_not_mate:
+    - thread: jic-37-flare
+      severity: critical
+      reason: "At -4, -5, -8 and -10 the nut thread is the same as JIC, so it screws on. 45° and 37° seats touch on a thin line and leak or crack. -6 differs (5/8-18 vs 9/16-18)."
+    - thread: jis-30-flare
+      severity: critical
+      reason: "Different seat angle and thread series."
+modules:
+  connection:
+    seal_mechanism: "The flared tube end is clamped between the 45° male nose and the flare nut."
+    seal_location: flare_seat
+    seat_angle_deg: 45
+    seat_angle_note: "45° from the centreline (90° included)."
+    retention_thread: "UNF straight thread (ASME B1.1)"
+    thread_seals: false
+    sealant_note: "No sealant on the threads or seat. A drop of refrigerant oil on the flare face is common practice in HVAC; follow the system maker."
+    check_before_use:
+      - "Seat angle with a flare gauge: 45 vs 37 deg."
+      - "Flare made with a 45° tool, smooth and free of cracks."
+      - "Rating for the gas or refrigerant and pressure."
+extras:
+  identification:
+    - "Measure nut thread OD and TPI; then check the seat angle. Thread alone cannot tell 45° from JIC at most sizes."
+    - "Brass fittings on copper tube are usually 45° flare; steel hydraulic fittings are usually JIC 37°."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "SAE J512 Automotive Tube Fittings", edition: "add edition" }
+  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.sealant_note]

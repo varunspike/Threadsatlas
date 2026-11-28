@@ -1,0 +1,47 @@
+core:
+  slug: trapezoidal
+  name: Metric trapezoidal (Tr)
+  aliases: [Tr thread, Trapezoidal screw, DIN 103, Lead screw thread]
+  summary: Metric power-screw thread with a 30° flank angle. Written Tr diameter x pitch, e.g. Tr16x4. Used in lead screws, jacks, presses and valve spindles.
+  family: power_screw
+  geometry: parallel
+  angle_deg: 30
+  crest_root: Wide flat crests and roots
+  standards:
+    - { designation: ISO 2901 to ISO 2904, body: ISO, note: "Metric trapezoidal screw threads" }
+    - { designation: DIN 103, body: DIN, note: "German equivalent, widely quoted" }
+  india_equivalent: "IS 7008 (trapezoidal threads; verify)"
+  regions: [Europe, India, Asia-Pacific, Global]
+  industries: [Machine tools, Valve spindles, Jacks and presses, Linear actuators, Solar tracker actuators (some)]
+  sizes:
+    - { designation: Tr10x2, major_dia_mm: 10, pitch_mm: 2 }
+    - { designation: Tr12x3, major_dia_mm: 12, pitch_mm: 3 }
+    - { designation: Tr14x3, major_dia_mm: 14, pitch_mm: 3 }
+    - { designation: Tr16x4, major_dia_mm: 16, pitch_mm: 4 }
+    - { designation: Tr18x4, major_dia_mm: 18, pitch_mm: 4 }
+    - { designation: Tr20x4, major_dia_mm: 20, pitch_mm: 4 }
+    - { designation: Tr24x5, major_dia_mm: 24, pitch_mm: 5 }
+    - { designation: Tr28x5, major_dia_mm: 28, pitch_mm: 5 }
+    - { designation: Tr32x6, major_dia_mm: 32, pitch_mm: 6 }
+    - { designation: Tr36x6, major_dia_mm: 36, pitch_mm: 6 }
+    - { designation: Tr40x7, major_dia_mm: 40, pitch_mm: 7 }
+  mates_with:
+    - { thread: trapezoidal, fit_note: "Same diameter, pitch and number of starts (e.g. Tr16x8 P4 is two-start)." }
+  do_not_mate:
+    - thread: acme
+      severity: critical
+      reason: "Looks almost the same (30° vs 29°). Acme pitch is in TPI. Nuts bind or wear quickly and can fail under load."
+extras:
+  identification:
+    - "Measure the outside diameter and the pitch in mm with a caliper over several threads."
+    - "Count the starts at the end of the screw. Multi-start threads are written Tr16x8 P4 (lead 8, pitch 4)."
+  notes:
+    - "Left-hand versions are marked LH, e.g. Tr20x4 LH."
+meta:
+  status: draft
+  last_verified: "2026-11-28"
+  reviewer: ""
+  sources:
+    - { title: "ISO 2904 ISO metric trapezoidal screw threads - Basic dimensions", edition: "add edition" }
+    - { title: "IS 7008 (verify title and edition)" }
+  unverified_fields: [core.sizes, core.india_equivalent, core.do_not_mate]

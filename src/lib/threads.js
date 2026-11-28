@@ -41,7 +41,7 @@ export function threadRef(ref, currentSlug) {
   const t = bySlug.get(ref);
   return t
     ? { href: `/threads/${t.core.slug}/`, label: t.core.name, exists: true }
-    : { href: null, label: ref, exists: false };
+    : { href: null, label: ref, exists: false, plain: /\s/.test(ref) };
 }
 
 /** True when a dotted path (or one of its parents) is listed as unverified. */
@@ -122,7 +122,7 @@ export function criticalPairs() {
   const seen = new Map();
   for (const t of threads) {
     for (const d of t.core.do_not_mate) {
-      if (d.severity !== "critical") continue;
+      if (d.severity !== "critical" || /\s/.test(d.thread)) continue;
       const key = [t.core.slug, d.thread].sort().join("|");
       if (!seen.has(key)) seen.set(key, { a: t, b: d.thread, reason: d.reason });
     }
