@@ -7,6 +7,8 @@ def fix_url(path, prefix):
     frag = ""
     if "#" in path:
         path, frag = path.split("#", 1); frag = "#" + frag
+    if "?" in path:
+        path, query = path.split("?", 1); frag = "?" + query + frag
     if path == "" or path.endswith("/"):
         path += "index.html"
     return prefix + path + frag
