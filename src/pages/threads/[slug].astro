@@ -81,9 +81,9 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
     <!-- 1. Header -->
     <header class="sheet-head">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/">All threads</a>
+        <a href="/threads/">All threads</a>
         <span aria-hidden="true">/</span>
-        <a href={`/#fam-${core.family}`}>{FAMILY_LABELS[core.family]}</a>
+        <a href={`/threads/#fam-${core.family}`}>{FAMILY_LABELS[core.family]}</a>
       </nav>
       <h1 class="display thread-title">{core.name}</h1>
       {core.aliases?.length > 0 && <p class="aliases">Also called {core.aliases.join(", ")}</p>}
@@ -415,3 +415,12 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
     </section>
   </article>
 </Base>
+
+<script is:inline define:vars={{ slug: thread.core.slug, name: thread.core.name.split(" (")[0] }}>
+  // Remember this page for the "Pick up where you left off" row on the home page.
+  try {
+    const list = JSON.parse(localStorage.getItem("ta-recent") || "[]").filter((r) => r.s !== slug);
+    list.unshift({ s: slug, n: name });
+    localStorage.setItem("ta-recent", JSON.stringify(list.slice(0, 6)));
+  } catch (e) {}
+</script>

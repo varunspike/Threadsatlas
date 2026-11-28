@@ -1,6 +1,7 @@
 ---
 // Coverage map: every family, the threads that have a page, and the ones
 // planned in roadmap.yaml. Drawn as a tree: Threads -> family -> thread.
+// Internal page for now: not indexed, and to be removed (with its nav link) at launch.
 import { parse } from "yaml";
 import Base from "../layouts/Base.astro";
 import { threads, FAMILY_LABELS, shortName } from "../lib/threads.js";
@@ -19,7 +20,7 @@ const doneCount = threads.length;
 const todoCount = planned.length;
 const pct = (g) => Math.round((g.done.length / (g.done.length + g.todo.length)) * 100);
 ---
-<Base title="Coverage map" description="Which thread types have a page on ThreadAtlas, and which are planned next.">
+<Base noindex title="Coverage map" description="Which thread types have a page on ThreadAtlas, and which are planned next.">
   <header class="sheet-head">
     <h1 class="display thread-title">Coverage map</h1>
     <p class="lead">
@@ -46,7 +47,7 @@ const pct = (g) => Math.round((g.done.length / (g.done.length + g.todo.length)) 
       {families.map((g) => (
         <li class="cov-branch">
           <div class="cov-family">
-            <a class="cov-family-name" href={g.done.length ? `/#fam-${g.family}` : undefined}>{FAMILY_LABELS[g.family]}</a>
+            <a class="cov-family-name" href={g.done.length ? `/threads/#fam-${g.family}` : undefined}>{FAMILY_LABELS[g.family]}</a>
             <span class="cov-count">{g.done.length} of {g.done.length + g.todo.length}</span>
             <span class="cov-bar" aria-hidden="true"><span style={`width:${pct(g)}%`}></span></span>
           </div>

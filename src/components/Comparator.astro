@@ -1,0 +1,95 @@
+---
+// Home page entrance: famous look-alike pairs drawn over each other, to one
+// scale. Pick a pair; the two profiles redraw. Built at compile time from the
+// thread data (angle, crest form) and the pitches in src/lib/pairs.js.
+import { profileEdge, isRounded } from "../lib/drawing.js";
+import { getThread } from "../lib/threads.js";
+import { PAIRS } from "../lib/pairs.js";
+
+const W = 1000;
+const H = 250;
+const mid = 128; // shared pitch line
+const PX_PER_MM = 74;
+const x0 = 24;
+const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
+
+function edge(side, taper) {
+  const t = getThread(side.slug).core;
+  const p = side.pitch * PX_PER_MM;
+  const half = ((t.angle_deg / 2) * Math.PI) / 180;
+  const sharpH = p / (2 * Math.tan(half));
+  const teeth = Math.ceil((W - x0) / p);
+  const e = profileEdge({
+    x0, teeth, pitch: p, angle: t.angle_deg, rootY: mid + sharpH / 2,
+    rounded: isRounded(t), taper: taper ? -0.045 : 0,
+  });
+  return { d: e.d, angle: t.angle_deg, rounded: isRounded(t), pitch: side.pitch };
+}
+
+const pairs = PAIRS.map((p) => ({ ...p, ea: edge(p.a, p.a.taper), eb: edge(p.b, p.b.taper) }));
+const first = pairs[0];
+---
+<figure class="cmp" data-cmp>
+  <div class="cmp-head">
+    <p class="cmp-title">Look-alikes, drawn to the same scale</p>
+    <div class="cmp-tabs" role="group" aria-label="Choose a look-alike pair">
+      {pairs.map((p, i) => (
+        <button type="button" class="cmp-tab" data-pair={p.id} aria-pressed={i === 0 ? "true" : "false"}>{p.tab}</button>
+      ))}
+    </div>
+  </div>
+
+  <div class="cmp-drawing">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="cmp-desc" preserveAspectRatio="xMidYMid slice">
+      <title id="cmp-desc">Two thread profiles drawn over each other to show how similar they look.</title>
+      <line x1="0" y1={mid} x2={W} y2={mid} class="dw-axis" />
+      {pairs.map((p, i) => (
+        <g data-group={p.id} hidden={i !== 0}>
+          <path d={p.eb.d} class="dw-line dw-alt dw-draw" pathLength="1" />
+          <path d={p.ea.d} class="dw-line dw-draw dw-draw-2" pathLength="1" />
+        </g>
+      ))}
+    </svg>
+  </div>
+
+  <figcaption class="cmp-foot">
+    {pairs.map((p, i) => (
+      <div class="cmp-info" data-info={p.id} hidden={i !== 0}>
+        <ul class="cmp-key" aria-label="Key">
+          <li><span class="cmp-swatch cmp-swatch-a"></span><strong>{p.a.label}</strong> {p.ea.angle}°, {fmt(p.ea.pitch)} mm pitch</li>
+          <li><span class="cmp-swatch cmp-swatch-b"></span><strong>{p.b.label}</strong> {p.eb.angle}°, {fmt(p.eb.pitch)} mm pitch</li>
+        </ul>
+        <p class="cmp-caption">
+          {p.caption} <a href={`/threads/${p.a.slug}/#dnm`}>Why {p.a.label.split(" (")[0]} and {p.b.label.split(" (")[0]} must not be mixed</a>
+        </p>
+      </div>
+    ))}
+  </figcaption>
+</figure>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-cmp]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(".cmp-tab")];
+    const groups = [...root.querySelectorAll<SVGGElement>("[data-group]")];
+    const infos = [...root.querySelectorAll<HTMLElement>("[data-info]")];
+    const show = (id: string) => {
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.pair === id)));
+      groups.forEach((g) => {
+        const on = g.dataset.group === id;
+        if (on) g.removeAttribute("hidden");
+        else g.setAttribute("hidden", "");
+        if (on) {
+          // restart the draw-in so the change is visible
+          g.querySelectorAll<SVGPathElement>(".dw-draw").forEach((p) => {
+            p.style.animation = "none";
+            void p.getBoundingClientRect();
+            p.style.animation = "";
+          });
+        }
+      });
+      infos.forEach((n) => (n.hidden = n.dataset.info !== id));
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.pair!)));
+  }
+</script>

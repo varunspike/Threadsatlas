@@ -25,8 +25,8 @@ Not a profit project: ads (plus voluntary contributions) only to cover running c
 ## Design system (redesign, Nov 2026)
 - Look: drafting office. Cool paper `#F5F7F9`, navy ink `#0F1E38`, one drawing blue `#1D4ED8`, rules `#DCE3EC`. Red `#B42318` is reserved for do-not-mate. Dark mode is a blueprint sheet.
 - Type: Source Serif 4 (headlines, key figures) + IBM Plex Sans (everything else), self-hosted via @fontsource. No all-caps labels, no arrows on links.
-- Signature element: original SVG drawings generated from each thread's data (`src/lib/drawing.js`, `ProfileDrawing.astro`; home hero `HeroDrawing.astro` overlays NPT on BSPT). Only motion: profiles draw once; off under reduced motion.
-- Thread pages are ruled "drawing sheet" sections (title in the margin), ending in an engineering title block. Home: hero + search, families as ruled rows, look-alike pairs (6 shown, rest behind "Show all"), 4-step identification method.
+- Signature element: original SVG drawings generated from each thread's data (`src/lib/drawing.js`, `ProfileDrawing.astro`; home `Comparator.astro` overlays look-alike pairs). Only motion: profiles draw once; off under reduced motion.
+- Thread pages are ruled "drawing sheet" sections (title in the margin), ending in an engineering title block. Home: see Customer journey below.
 - **Text size control** (header, 100/115/130/150%, saved in localStorage, applied before paint). All sizes in rem; layout breakpoints are container queries in rem so larger text reflows to fewer columns. Test every change at 390 px and 1280 px, at text size 0 and 3, light and dark, with zero horizontal scroll.
 
 ## Identifier feature (on-screen thread gauge)
@@ -49,10 +49,21 @@ Optional later: photo analysis with a coin/card for scale, strictly as suggestio
 - Schema has a `connection` module (seal mechanism, seal location, seat angle, holding thread, checks) required for families `hydraulic_port`, `flare`, `face_seal`, `gauge_connection`. Use it whenever the thread only holds the joint and something else seals.
 - **v0.1 prototype** (Next.js, repo `varunspike/AuditedoldTA`) was reviewed and is NOT the codebase; this repo is the live one. Ported so far: visual style (navy/pale-blue cards), end-connection content (rewritten as YAML with sizes and unverified flags). Since ported as threads: metric, UNC/UNF, Acme, Tr. Not ported: buttress, analytical fluidics ports, thread finder, compare page, overlay, data policy text. Out of scope (no thread or not a thread type): UHP face seal (VCR/VCO-type), PFA systems, DIN 11851/11853/11864 sanitary, PV DC connectors. Skipped on purpose: "NPT with shoulder O-seal" (vendor-specific), AI-generated market images, Swagelok guide measured male/female diameters (unverified; owner to decide on citing a single supplier's guide).
 - `roadmap.yaml` lists planned threads (name, family, note); `/coverage/` draws the coverage tree from it plus `threads/`. `validate.py` checks roadmap families and fails if a planned name already has a page, so delete the roadmap line when you add the page.
-- Private preview of the built site is published as a claude.ai artifact (https://claude.ai/artifact/FgZZn1FEB232peCrJfDRN6); it uses a copy of `dist/` with relative links and `_astro` renamed to `assets`. The real deploy target is still Cloudflare Pages.
+- Private preview of the built site is published as a claude.ai artifact (https://claude.ai/artifact/FgZZn1FEB232peCrJfDRN6). To refresh: `npm run build`, copy `dist/` to a scratch folder, run `python -I scripts/preview_relative.py <folder>`, publish `<folder>/index.html` with every other file in `files`. The real deploy target is still Cloudflare Pages.
+- `industries.yaml`: 16 industries, each with the threads typically found there (slugs or roadmap names; validate.py checks them). `/industries/` draws it as a wired map on wide screens and a list on narrow screens or large text; `#industry-id` selects one.
 - CI: `.github/workflows/check.yml` runs `validate.py` and `npm run build` on every PR and on `main`.
 - `validate.py`: validates every thread file against the schema and checks slug = file name. Run `python -I validate.py` (needs `pyyaml`, `jsonschema`). All entries pass.
 - **Static site (Astro 5, step 1 done):** `npm install`, then `npm run dev` / `npm run build` (output in `dist/`). `src/lib/threads.js` loads `threads/*.yaml` at build time; `src/pages/threads/[slug].astro` renders one page per thread in a fixed section order (header, safety note, red Do NOT mate box, at a glance, sizes, mates with, sealing/fastener data, identify, standards + India, where used, cautions/notes, sources). Empty sections are hidden; `meta.unverified_fields` paths show a "Not yet verified" tag. Pipe/hydraulic/flare/gas families get the stronger pressure safety note. Refs to threads without a page show "(no page yet)". Pitch in mm is derived from TPI (25.4/TPI) and marked with *. Index page groups threads by family.
+
+## Customer journey (Nov 2026 redesign)
+Think of the site as a house tour. Home = the entrance: one headline, the search box (the action people came for), and the look-alike comparator (`Comparator.astro`, pairs in `src/lib/pairs.js`, drawn to one px-per-mm scale so pitch drift shows). Then three doors (Identify, Industries, All threads) set as a drawing register, and a "Pick up where you left off" row for returning visitors (thread pages store the last 6 in localStorage `ta-recent`). Long lists live behind the doors: `/threads/` (families + look-alike pairs), `/identify/` (4 checks), `/industries/` (map). Keep the home page short; add new things behind a door, not on the entrance.
+
+## Go-live checklist
+- Remove `/coverage/` (src/pages/coverage.astro) and its nav link in `Base.astro`; it is noindex until then.
+- Lawyer review of the safety and disclaimer wording.
+- Content licence for the data (CC BY or CC BY-SA) and a LICENSE note for content.
+- Reviewer sign-off: pages stay "Draft" until `meta.reviewer` is set.
+- Cloudflare Pages: build `npm run build`, output `dist`.
 
 ## Data caveats (verify before publishing)
 All content is draft. Entries list `unverified_fields`. Specifically check: NPT size range and mating notes (NPTF/NPSC), BSPP size table, the Indian standard numbers/editions (IS 2643 in particular), metric/inch stress areas and tap drills, and the pitch-matching claims in each "do not mate" reason. Cross-check against the actual standards.

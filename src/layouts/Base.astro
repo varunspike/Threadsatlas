@@ -11,6 +11,7 @@ const {
   title,
   description = "A free, open reference for industrial threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.",
   wide = false,
+  noindex = false,
 } = Astro.props;
 const path = Astro.url.pathname;
 ---
@@ -24,6 +25,7 @@ const path = Astro.url.pathname;
     <meta name="theme-color" content="#F5F7F9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex" />}
     <script is:inline>
       // Apply the saved text size before first paint.
       try {
@@ -44,10 +46,10 @@ const path = Astro.url.pathname;
           <span class="brand-name">ThreadAtlas</span>
         </a>
         <nav class="mainnav" aria-label="Main">
-          <a href="/#families">Threads</a>
-          <a href="/#lookalikes">Look-alikes</a>
-          <a href="/coverage/">Coverage</a>
-          <a href="https://github.com/varunspike/Threadatlas" rel="noopener">Contribute</a>
+          <a href="/threads/" aria-current={path.startsWith("/threads") ? "page" : undefined}>Threads</a>
+          <a href="/industries/" aria-current={path.startsWith("/industries") ? "page" : undefined}>Industries</a>
+          <a href="/identify/" aria-current={path.startsWith("/identify") ? "page" : undefined}>Identify</a>
+          <a href="/coverage/" aria-current={path.startsWith("/coverage") ? "page" : undefined}>Coverage</a>
         </nav>
         <TextSize />
       </div>
@@ -65,7 +67,7 @@ const path = Astro.url.pathname;
           thread with a pitch gauge and caliper before you buy or install, and follow the component
           maker's instructions for pressure, gas and oxygen service.
         </p>
-        <p class="colophon-small">Code under the MIT licence. Built in the open on GitHub.</p>
+        <p class="colophon-small">Code under the MIT licence. <a href="https://github.com/varunspike/Threadatlas" rel="noopener">Contribute on GitHub</a>: every change needs a cited source.</p>
       </div>
     </footer>
   </body>

@@ -1,0 +1,192 @@
+---
+// Industry map: industries on the left, threads on the right, wired together.
+// Wide containers draw the wiring; narrow ones (or large text) get a list.
+import Base from "../layouts/Base.astro";
+import { industries, boardGroups } from "../lib/catalog.js";
+
+const groups = boardGroups();
+const first = industries[0];
+const pageCount = (i) => i.nodes.filter((n) => !n.planned).length;
+---
+<Base title="Threads by industry" description="Which thread types you are likely to meet in each industry, on one map.">
+  <header class="sheet-head map-head">
+    <h1 class="display thread-title">Threads by industry</h1>
+    <p class="lead">Pick an industry to see the threads you are likely to meet there. Pick a thread to see where else it turns up.</p>
+  </header>
+
+  <!-- Wide view: the wired map -->
+  <section class="imap" data-imap aria-label="Industry and thread map" data-active={first.id}>
+    <div class="imap-title" aria-live="polite">
+      <p class="imap-kicker" data-kicker>Industry</p>
+      <h2 class="imap-name" data-name>{first.name}</h2>
+      <p class="imap-note" data-note>{first.note}</p>
+    </div>
+
+    <div class="imap-grid">
+      <ol class="imap-inds">
+        {industries.map((i) => (
+          <li>
+            <button
+              type="button"
+              class="ind"
+              id={`ind-${i.id}`}
+              data-ind={i.id}
+              data-name={i.name}
+              data-note={i.note}
+              data-threads={i.nodes.map((n) => n.key).join("|")}
+              aria-pressed={i.id === first.id ? "true" : "false"}
+            >
+              <span class="ind-name">{i.name}</span>
+              <span class="ind-count">{i.nodes.length}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="imap-board">
+        {groups.map((g) => (
+          <section class="imap-fam" aria-label={g.label}>
+            <h3 class="imap-fam-name">{g.label}</h3>
+            <ul class="imap-leaves">
+              {g.nodes.map((n) => (
+                <li>
+                  {n.planned ? (
+                    <span class="leaf leaf-todo" data-t={n.key} tabindex="0">{n.label}<span class="sr-only"> (planned, no page yet)</span></span>
+                  ) : (
+                    <a class="leaf leaf-done" data-t={n.key} href={n.href}>{n.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <svg class="imap-wires" data-wires aria-hidden="true"></svg>
+    </div>
+
+    <ul class="cov-legend imap-legend" aria-label="Key">
+      <li><span class="chip-key chip-done"></span>Has a page</li>
+      <li><span class="chip-key chip-todo"></span>Planned</li>
+      <li>Typical threads, not a complete list. Always check the equipment drawing.</li>
+    </ul>
+  </section>
+
+  <!-- Narrow view and large text: a list -->
+  <section class="ilist" aria-label="Industries and their threads">
+    <p class="fine">Typical threads, not a complete list. Always check the equipment drawing.</p>
+    {industries.map((i, idx) => (
+      <details class="ilist-item" open={idx === 0}>
+        <summary>
+          <span class="ilist-name">{i.name}</span>
+          <span class="ind-count">{pageCount(i)} pages{i.nodes.length > pageCount(i) && `, ${i.nodes.length - pageCount(i)} planned`}</span>
+        </summary>
+        <p class="ilist-note">{i.note}</p>
+        <ul class="cov-leaves">
+          {i.nodes.map((n) => (
+            <li>{n.planned ? <span class="leaf leaf-todo">{n.label}<span class="sr-only"> (planned)</span></span> : <a class="leaf leaf-done" href={n.href}>{n.label}</a>}</li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<script>
+  const map = document.querySelector<HTMLElement>("[data-imap]");
+  if (map) {
+    const svg = map.querySelector<SVGSVGElement>("[data-wires]")!;
+    const grid = map.querySelector<HTMLElement>(".imap-grid")!;
+    const buttons = [...map.querySelectorAll<HTMLButtonElement>("button.ind")];
+    const leaves = [...map.querySelectorAll<HTMLElement>("[data-t]")];
+    const nameEl = map.querySelector("[data-name]")!;
+    const noteEl = map.querySelector("[data-note]")!;
+    const kickerEl = map.querySelector("[data-kicker]")!;
+    const NS = "http://www.w3.org/2000/svg";
+    const uses = new Map<string, string[]>(); // thread -> industries
+    buttons.forEach((b) => (b.dataset.threads ?? "").split("|").forEach((t) => uses.set(t, [...(uses.get(t) ?? []), b.dataset.ind!])));
+
+    let selected = buttons[0].dataset.ind!;
+    let wires: { ind: string; t: string; el: SVGPathElement }[] = [];
+
+    function draw() {
+      const box = grid.getBoundingClientRect();
+      if (box.width === 0) return; // list view is showing
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      svg.replaceChildren();
+      wires = [];
+      for (const b of buttons) {
+        const r = b.getBoundingClientRect();
+        const x1 = r.right - box.left;
+        const y1 = r.top + r.height / 2 - box.top;
+        for (const t of (b.dataset.threads ?? "").split("|")) {
+          const leaf = map!.querySelector<HTMLElement>(`[data-t="${CSS.escape(t)}"]`);
+          if (!leaf) continue;
+          const lr = leaf.getBoundingClientRect();
+          const x2 = lr.left - box.left;
+          const y2 = lr.top + lr.height / 2 - box.top;
+          const c = Math.max(40, (x2 - x1) * 0.5);
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", `M ${x1} ${y1} C ${x1 + c} ${y1}, ${x2 - c} ${y2}, ${x2} ${y2}`);
+          p.setAttribute("class", "wire");
+          svg.appendChild(p);
+          wires.push({ ind: b.dataset.ind!, t, el: p });
+        }
+      }
+      paint(selected, null);
+    }
+
+    // Show one industry's wiring, or (when a thread is hovered) every industry that uses it.
+    function paint(ind: string, thread: string | null) {
+      const activeInds = thread ? new Set(uses.get(thread) ?? []) : new Set([ind]);
+      const b = buttons.find((x) => x.dataset.ind === ind)!;
+      const activeThreads = thread ? new Set([thread]) : new Set((b.dataset.threads ?? "").split("|"));
+      wires.forEach((w) => {
+        const on = thread ? w.t === thread : w.ind === ind;
+        w.el.classList.toggle("on", on);
+        if (on) svg.appendChild(w.el); // bring to front
+      });
+      buttons.forEach((x) => x.classList.toggle("lit", activeInds.has(x.dataset.ind!)));
+      leaves.forEach((l) => l.classList.toggle("dim", !activeThreads.has(l.dataset.t!)));
+      if (thread) {
+        const leaf = leaves.find((l) => l.dataset.t === thread)!;
+        kickerEl.textContent = "Thread";
+        nameEl.textContent = leaf.textContent?.replace(" (planned, no page yet)", "") ?? thread;
+        const n = activeInds.size;
+        noteEl.textContent = `Found in ${n} ${n === 1 ? "industry" : "industries"} on this map.`;
+      } else {
+        kickerEl.textContent = "Industry";
+        nameEl.textContent = b.dataset.name ?? "";
+        noteEl.textContent = b.dataset.note ?? "";
+      }
+    }
+
+    function select(ind: string, push = true) {
+      if (!buttons.some((b) => b.dataset.ind === ind)) return;
+      selected = ind;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ind === ind)));
+      paint(ind, null);
+      if (push) history.replaceState(null, "", `#${ind}`);
+    }
+
+    buttons.forEach((b) => {
+      b.addEventListener("click", () => select(b.dataset.ind!));
+      b.addEventListener("mouseenter", () => paint(b.dataset.ind!, null));
+      b.addEventListener("mouseleave", () => paint(selected, null));
+    });
+    leaves.forEach((l) => {
+      const show = () => paint(selected, l.dataset.t!);
+      const hide = () => paint(selected, null);
+      l.addEventListener("mouseenter", show);
+      l.addEventListener("focus", show);
+      l.addEventListener("mouseleave", hide);
+      l.addEventListener("blur", hide);
+    });
+
+    const fromHash = location.hash.slice(1);
+    if (fromHash) select(fromHash, false);
+    new ResizeObserver(() => draw()).observe(grid);
+    document.fonts?.ready.then(draw);
+    draw();
+  }
+</script>

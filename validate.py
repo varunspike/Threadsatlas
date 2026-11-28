@@ -34,4 +34,16 @@ for item in (yaml.safe_load(open("roadmap.yaml")) or {}).get("planned", []):
         failed += 1
         print(f"FAIL roadmap.yaml: {item['name']} already has a page; remove it from the roadmap")
 print("ok   roadmap.yaml" if not failed else "")
+
+# industries.yaml: every thread must be a page slug or a planned name from the roadmap.
+slugs = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob("threads/*.yaml")}
+planned_names = {i["name"] for i in (yaml.safe_load(open("roadmap.yaml")) or {}).get("planned", [])}
+before = failed
+for ind in (yaml.safe_load(open("industries.yaml")) or {}).get("industries", []):
+    for t in ind.get("threads", []):
+        if t not in slugs and t not in planned_names:
+            failed += 1
+            print(f"FAIL industries.yaml: {ind['id']} lists '{t}', which is neither a page nor in roadmap.yaml")
+if failed == before:
+    print("ok   industries.yaml")
 sys.exit(1 if failed else 0)

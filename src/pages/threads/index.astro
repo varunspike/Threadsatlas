@@ -1,0 +1,80 @@
+---
+import Base from "../../layouts/Base.astro";
+import PairItem from "../../components/PairItem.astro";
+import { threads, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs } from "../../lib/threads.js";
+
+const groups = Object.keys(FAMILY_LABELS)
+  .map((f) => ({ family: f, items: threads.filter((t) => t.core.family === f) }))
+  .filter((g) => g.items.length > 0);
+
+const fmt = (n) => (Math.round(n * 100) / 100).toString();
+const metaLine = (t) => {
+  const pr = pitchRange(t);
+  const parts = [t.core.geometry === "tapered" ? "Tapered" : "Parallel", `${t.core.angle_deg}°`];
+  if (pr) parts.push(pr[0] === pr[1] ? `${fmt(pr[0])} mm pitch` : `${fmt(pr[0])} to ${fmt(pr[1])} mm pitch`);
+  return parts.join(", ");
+};
+
+const RANK = ["pipe", "fastener", "gauge_connection", "hydraulic_port", "flare", "face_seal", "power_screw", "conduit"];
+const familyRank = (t) => { const i = RANK.indexOf(t.core.family); return i < 0 ? 99 : i; };
+const sorted = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a));
+// Feature one pair per family first, so fastener and flare traps show up front too.
+const firstOfFamily = sorted.filter((p, i) => sorted.findIndex((q) => q.a.core.family === p.a.core.family) === i);
+const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes(p))];
+---
+<Base title="All threads" description="Every thread type on ThreadAtlas, grouped by family, with the look-alike pairs that cause failures.">
+  <header class="sheet-head">
+    <h1 class="display thread-title">All threads</h1>
+    <p class="lead">{threads.length} thread types in {groups.length} families. Each page has a drawing, sizes and a do-not-mate list.</p>
+  </header>
+
+  <section id="families" class="band" aria-labelledby="families-title">
+    <div class="band-head">
+      <h2 id="families-title" class="section-title">By family</h2>
+      <p class="band-note">{threads.length} thread pages. Every page is a draft until a named reviewer checks it against the standard.</p>
+    </div>
+    <div class="families">
+      {groups.map((g) => (
+        <section class="family" aria-labelledby={`fam-${g.family}`}>
+          <div class="family-intro">
+            <h3 id={`fam-${g.family}`} class="family-name">{FAMILY_LABELS[g.family]}</h3>
+            <p class="family-note">{FAMILY_NOTES[g.family]}</p>
+          </div>
+          <ul class="family-list">
+            {g.items.map((t) => (
+              <li>
+                <a href={`/threads/${t.core.slug}/`} class="thread-link">
+                  <span class="thread-link-name">{t.core.name}</span>
+                  <span class="thread-link-meta">{metaLine(t)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+
+
+  <section id="lookalikes" class="band" aria-labelledby="la-title">
+    <div class="band-head">
+      <h2 id="la-title" class="section-title">Pairs that start together, then fail</h2>
+      <p class="band-note">
+        These pairs share a size or a pitch, so they can be threaded together by hand. Each one is
+        marked critical on its thread page.
+      </p>
+    </div>
+    <ul class="pairs">
+      {pairs.slice(0, 6).map((p) => <PairItem p={p} />)}
+    </ul>
+    {pairs.length > 6 && (
+      <details class="more">
+        <summary>Show all {pairs.length} pairs</summary>
+        <ul class="pairs">
+          {pairs.slice(6).map((p) => <PairItem p={p} />)}
+        </ul>
+      </details>
+    )}
+  </section>
+
+</Base>

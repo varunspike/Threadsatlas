@@ -1,0 +1,80 @@
+---
+// Find a thread by name, size, thread size or standard. Client-side, no server.
+import { searchIndex } from "../lib/threads.js";
+const index = searchIndex();
+const suggestions = [
+  { q: "1/2", label: "1/2 in pipe" },
+  { q: "G1/4", label: "G1/4" },
+  { q: "9/16-18", label: "9/16-18" },
+  { q: "M12", label: "M12" },
+];
+---
+<form class="search" role="search" action="/" onsubmit="return false">
+  <label for="q" class="search-label">Find a thread by name, size or standard</label>
+  <div class="search-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
+    <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="For example NPT, G1/2 or 7/16-20" aria-describedby="q-status" />
+  </div>
+  <p class="search-try">
+    <span>Try</span>
+    {suggestions.map((s) => <button type="button" class="pill" data-q={s.q}>{s.label}</button>)}
+  </p>
+  <p id="q-status" class="search-status" aria-live="polite"></p>
+  <ul id="q-results" class="search-results" hidden></ul>
+</form>
+<script type="application/json" id="search-data" set:html={JSON.stringify(index)} />
+
+<script>
+  type Entry = { s: string; n: string; f: string; k: string };
+  const data: Entry[] = JSON.parse(document.getElementById("search-data")?.textContent ?? "[]");
+  const input = document.getElementById("q") as HTMLInputElement;
+  const list = document.getElementById("q-results") as HTMLUListElement;
+  const status = document.getElementById("q-status") as HTMLParagraphElement;
+
+  const norm = (s: string) => s.toLowerCase().replace(/[″"”]/g, "").replace(/\s+/g, " ").trim();
+
+  function render() {
+    const q = norm(input.value);
+    list.replaceChildren();
+    if (!q) {
+      list.hidden = true;
+      status.textContent = "";
+      return;
+    }
+    const terms = q.split(" ");
+    const hits = data.filter((e) => terms.every((t) => e.k.includes(t)));
+    status.textContent = hits.length
+      ? `${hits.length} ${hits.length === 1 ? "thread matches" : "threads match"}`
+      : "No thread matches. Try a size without units, like 1/2 or M12, or a standard number.";
+    for (const h of hits) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `/threads/${h.s}/`;
+      const name = document.createElement("span");
+      name.className = "result-name";
+      name.textContent = h.n;
+      const fam = document.createElement("span");
+      fam.className = "result-family";
+      fam.textContent = h.f;
+      a.append(name, fam);
+      li.append(a);
+      list.append(li);
+    }
+    list.hidden = hits.length === 0;
+  }
+
+  input.addEventListener("input", render);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const first = list.querySelector("a");
+      if (first) window.location.href = first.href;
+    }
+  });
+  document.querySelectorAll<HTMLButtonElement>(".pill").forEach((b) =>
+    b.addEventListener("click", () => {
+      input.value = b.dataset.q ?? "";
+      render();
+      input.focus();
+    }),
+  );
+</script>
