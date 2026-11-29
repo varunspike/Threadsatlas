@@ -826,3 +826,39 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 .identify-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.4rem; }
 .drawing-col { min-width: 0; display: grid; gap: 0.6rem; }
 .gauge-link { justify-self: start; font-weight: 600; }
+
+/* ---------- Threads menu (header) ---------- */
+.masthead { position: relative; z-index: 20; }
+.mainnav { align-items: center; }
+.tmenu-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem; font: inherit; font-weight: 500; color: var(--ink);
+  background: none; border: 0; padding: 0.55rem 0; min-height: 2.75rem; cursor: pointer;
+}
+.tmenu-btn svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform 0.15s; }
+.tmenu-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.tmenu-btn:hover, .tmenu-btn[aria-expanded="true"] { color: var(--line); }
+.tmenu-btn[aria-current="page"] { color: var(--line); box-shadow: inset 0 -2px 0 var(--line); }
+.tmenu-panel {
+  position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--sheet); border-bottom: 1.5px solid var(--ink); box-shadow: 0 1.5rem 2.5rem -1.5rem var(--shadow-color);
+  max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto;
+}
+.tmenu-inner { padding-block: 1.2rem 1.6rem; container-type: inline-size; }
+.tmenu-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 1.1rem; }
+.tmenu-top input {
+  flex: 1 1 18rem; min-width: 0; font: inherit; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--rule-strong); border-radius: 0.4rem; min-height: 2.75rem; padding: 0 0.8rem;
+}
+.tmenu-top input:focus-visible { border-color: var(--line); }
+.tmenu-all { font-weight: 600; }
+.tmenu-groups { display: grid; gap: 1.1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.tmenu-fam { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0 0 0.3rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); }
+.tmenu-group ul { list-style: none; margin: 0; padding: 0; }
+.tmenu-group a { display: flex; align-items: center; min-height: 2.4rem; text-decoration: none; color: var(--ink); font-weight: 500; }
+.tmenu-group a:hover { color: var(--line); text-decoration: underline; }
+.tmenu-empty { margin: 0.5rem 0 0; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .tmenu-btn svg { transition: none; } }
+.siblings { margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+.siblings-title { font-size: 1rem; font-weight: 600; color: var(--ink-2); margin: 0 0 0.6rem; }
+.mainnav .tmenu-all { color: var(--line); text-decoration: underline; text-underline-offset: 0.18em; font-weight: 600; }
+.mainnav .tmenu-group a { padding: 0; }

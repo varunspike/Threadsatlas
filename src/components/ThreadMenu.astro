@@ -1,0 +1,85 @@
+---
+// "Threads" in the header: opens a panel listing every thread, grouped by
+// family, with a filter box. Any thread is one click away from any page.
+import { threads, FAMILY_LABELS, shortName } from "../lib/threads.js";
+
+const { current = false } = Astro.props;
+const groups = Object.keys(FAMILY_LABELS)
+  .map((f) => ({ label: FAMILY_LABELS[f], items: threads.filter((t) => t.core.family === f) }))
+  .filter((g) => g.items.length);
+---
+<div class="tmenu" data-tmenu>
+  <button type="button" class="tmenu-btn" aria-expanded="false" aria-controls="tmenu-panel" aria-current={current ? "page" : undefined} data-tmenu-btn>
+    Threads
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" /></svg>
+  </button>
+  <div class="tmenu-panel" id="tmenu-panel" hidden data-tmenu-panel>
+    <div class="frame tmenu-inner">
+      <div class="tmenu-top">
+        <label for="tmenu-filter" class="sr-only">Filter threads</label>
+        <input id="tmenu-filter" type="search" placeholder={`Filter ${threads.length} threads, e.g. BSP or flare`} autocomplete="off" data-tmenu-filter />
+        <a href="/threads/" class="tmenu-all">All threads, with look-alike pairs</a>
+      </div>
+      <div class="tmenu-groups">
+        {groups.map((g) => (
+          <section class="tmenu-group" data-group>
+            <h2 class="tmenu-fam">{g.label}</h2>
+            <ul>
+              {g.items.map((t) => (
+                <li data-k={[t.core.name, ...(t.core.aliases ?? []), g.label].join(" ").toLowerCase()}>
+                  <a href={`/threads/${t.core.slug}/`}>{shortName(t)}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <p class="tmenu-empty" hidden data-tmenu-empty>No thread matches. Try a shorter word, or <a href="/gauge/">find it by measurement</a>.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const wrap = document.querySelector<HTMLElement>("[data-tmenu]");
+  if (wrap) {
+    const btn = wrap.querySelector<HTMLButtonElement>("[data-tmenu-btn]")!;
+    const panel = wrap.querySelector<HTMLElement>("[data-tmenu-panel]")!;
+    const filter = wrap.querySelector<HTMLInputElement>("[data-tmenu-filter]")!;
+    const empty = wrap.querySelector<HTMLElement>("[data-tmenu-empty]")!;
+    const items = [...wrap.querySelectorAll<HTMLLIElement>("li[data-k]")];
+    const groups = [...wrap.querySelectorAll<HTMLElement>("[data-group]")];
+
+    const open = (on: boolean) => {
+      btn.setAttribute("aria-expanded", String(on));
+      panel.hidden = !on;
+      if (on) filter.focus({ preventScroll: true });
+    };
+    btn.addEventListener("click", () => open(panel.hidden));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.hidden) {
+        open(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (!panel.hidden && !wrap.contains(e.target as Node)) open(false);
+    });
+    filter.addEventListener("input", () => {
+      const q = filter.value.toLowerCase().trim();
+      let shown = 0;
+      items.forEach((li) => {
+        const on = !q || q.split(/\s+/).every((w) => li.dataset.k!.includes(w));
+        li.hidden = !on;
+        if (on) shown++;
+      });
+      groups.forEach((g) => (g.hidden = ![...g.querySelectorAll("li")].some((li) => !li.hidden)));
+      empty.hidden = shown > 0;
+    });
+    filter.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        const first = items.find((li) => !li.hidden)?.querySelector("a");
+        if (first) location.href = first.href;
+      }
+    });
+  }
+</script>

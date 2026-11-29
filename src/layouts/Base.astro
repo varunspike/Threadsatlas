@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-sans/700.css";
 import "../styles/global.css";
 import TextSize from "../components/TextSize.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
+import ThreadMenu from "../components/ThreadMenu.astro";
 
 const {
   title,
@@ -49,9 +50,10 @@ const path = Astro.url.pathname;
           <span class="brand-name">ThreadAtlas</span>
         </a>
         <nav class="mainnav" aria-label="Main">
-          <a href="/threads/" aria-current={path.startsWith("/threads") ? "page" : undefined}>Threads</a>
+          <ThreadMenu current={path.startsWith("/threads")} />
           <a href="/industries/" aria-current={path.startsWith("/industries") ? "page" : undefined}>Industries</a>
           <a href="/identify/" aria-current={path.startsWith("/identify") ? "page" : undefined}>Identify</a>
+          <a href="/gauge/" aria-current={path.startsWith("/gauge") ? "page" : undefined}>Gauge</a>
           <a href="/coverage/" aria-current={path.startsWith("/coverage") ? "page" : undefined}>Coverage</a>
         </nav>
         <TextSize />

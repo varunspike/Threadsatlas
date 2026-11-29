@@ -74,6 +74,7 @@ const figures = [
   },
   sealsOn(thread) && { k: "Seals on", v: sealsOn(thread), sub: cn || pl ? "not the thread" : "", text: true },
 ].filter(Boolean);
+const siblings = threads.filter((t) => t.core.family === core.family && t.core.slug !== core.slug);
 const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P") : "Pitch P";
 ---
 <Base title={core.name} description={core.summary}>
@@ -381,6 +382,15 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
           {notes.length > 0 && <ul class="bulleted">{notes.map((n) => <li>{n}</li>)}</ul>}
         </div>
       </section>
+    )}
+
+    {siblings.length > 0 && (
+      <nav class="siblings" aria-label={`Also in ${FAMILY_LABELS[core.family]}`}>
+        <h2 class="siblings-title">Also in {FAMILY_LABELS[core.family].toLowerCase()}</h2>
+        <ul class="cov-leaves">
+          {siblings.map((t) => <li><a class="leaf leaf-done" href={`/threads/${t.core.slug}/`}>{t.core.name.split(" (")[0]}</a></li>)}
+        </ul>
+      </nav>
     )}
 
     <!-- 12. Title block -->
