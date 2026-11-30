@@ -79,7 +79,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .logo { display: grid; justify-items: center; gap: 5px; color: var(--cobalt); text-decoration: none; }
 .logo b { font: 600 22px/1 var(--serif); letter-spacing: .01em; }
 .logo i { font: 600 9px/1 var(--sans); font-style: normal; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; }
-.top .count { justify-self: end; }
+.top .top-r { justify-self: end; display: flex; align-items: center; gap: 14px; }
+.exit { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font: 600 11px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.exit svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+.exit:hover { background: var(--cobalt); }
 .tabs { position: fixed; left: 50%; top: calc(50% - var(--H)/2 - 86px); transform: translateX(-50%); display: flex; z-index: 20; }
 .tabs .ind { position: absolute; left: 0; top: 0; height: 23px; background: var(--cobalt); transition: transform .6s var(--ease), width .6s var(--ease); }
 .tabs button { position: relative; height: 23px; padding: 0 11px; border: 1px solid var(--rule); margin-left: -1px; white-space: nowrap; transition: color .45s; }
@@ -163,9 +166,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <body>
 <div class="grain" aria-hidden="true"></div>
 <header class="top">
-  <a class="box lbl back" href="/" data-btn>Back<span class="wide-only">&nbsp;to the reference</span></a>
+  <span class="back" aria-hidden="true"></span>
   <a class="logo" href="/" aria-label="ThreadAtlas home" data-btn><b>ThreadAtlas</b><i>Showcase</i></a>
-  <span class="lbl count" data-counter>01 of {items.length}</span>
+  <span class="top-r"><span class="lbl count" data-counter>01 of {items.length}</span><a class="exit" href="/" data-exit data-btn aria-label="Exit the showcase"><span>Exit</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2 L10 10 M10 2 L2 10" /></svg></a></span>
 </header>
 
 <nav class="tabs" aria-label="Families">
@@ -290,7 +293,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   function onTapeClick(t: (typeof tapes)[number]) {
     if (suppressClick) return;
     const r = rel(t.v);
-    if (Math.abs(r) < 0.5) openDetail(); else T = Math.round(T + r);
+    if (Math.abs(r) >= 0.5) T = Math.round(T + r); // the active cover is opened from pointerup
   }
 
   // ---- caption swap through masks ----
@@ -333,12 +336,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   // ---- inputs ----
   const counter = $<HTMLElement>("[data-counter]");
+  // Exit goes back to the page the visitor came from on this site, else home.
+  function leave() {
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { history.back(); return; } } catch {}
+    location.href = $<HTMLAnchorElement>("[data-exit]").href;
+  }
+  $("[data-exit]").addEventListener("click", (e) => { e.preventDefault(); leave(); });
   const prevBtn = $<HTMLButtonElement>("[data-prev]"), nextBtn = $<HTMLButtonElement>("[data-next]");
   $("[data-prev]").addEventListener("click", () => (T = Math.round(T) - 1));
   $("[data-next]").addEventListener("click", () => (T = Math.round(T) + 1));
   ring.addEventListener("click", () => openDetail());
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isOpen) closeDetail();
+    if (e.key === "Escape") { if (isOpen) closeDetail(); else leave(); return; }
     if (isOpen) return;
     if (e.key === "ArrowLeft") T = Math.round(T) - 1;
     if (e.key === "ArrowRight") T = Math.round(T) + 1;
@@ -366,7 +375,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     if (dragging) { T = Math.round(T); suppressClick = true; setTimeout(() => (suppressClick = false), 0); }
     // A tap on the turned-out cover opens the card. Checked by screen position,
     // because taps on 3D-rotated faces are not reliable on every phone browser.
-    else if (pressing && !isOpen && e.pointerType !== "mouse" && Math.abs(T - s) < 0.3 && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
+    else if (pressing && !isOpen && Math.abs(T - s) < 0.3 && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
       const r = coverRect();
       if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { suppressClick = true; setTimeout(() => (suppressClick = false), 0); openDetail(); }
     }
