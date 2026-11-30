@@ -863,15 +863,23 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 .mainnav .tmenu-all { color: var(--line); text-decoration: underline; text-underline-offset: 0.18em; font-weight: 600; }
 .mainnav .tmenu-group a { padding: 0; }
 
-/* Gold showcase button (header, every page) */
+/* Gold showcase button (header, every page): shifting gold, soft glow */
 .gold {
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px;
   font-weight: 600; font-size: 0.95rem; letter-spacing: 0.01em; text-decoration: none; color: #2b1d00;
-  background: linear-gradient(135deg, #f7e08f 0%, #d9a944 45%, #f3d47a 70%, #b98a2b 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 10px -4px rgba(150,105,20,.7);
+  background: linear-gradient(110deg, #f9e7a3, #d9a944, #fff3c4, #c8902c, #f3d47a, #b98a2b, #f9e7a3);
+  background-size: 300% 100%;
   border: 1px solid #b98a2b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 1px rgba(255,214,120,.25), 0 0 14px 2px rgba(236,184,70,.55), 0 0 30px 6px rgba(236,184,70,.25);
+  animation: gold-shift 6s linear infinite, gold-glow 2.8s ease-in-out infinite;
 }
-.gold:hover { color: #2b1d00; filter: brightness(1.06) saturate(1.1); }
+.gold:hover { color: #2b1d00; filter: brightness(1.06) saturate(1.15); }
+@keyframes gold-shift { to { background-position: 300% 0; } }
+@keyframes gold-glow {
+  50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 0 0 1px rgba(255,214,120,.45), 0 0 20px 4px rgba(236,184,70,.75), 0 0 44px 10px rgba(236,184,70,.35); }
+}
+@media (prefers-reduced-motion: reduce) { .gold { animation: none; } }
 @container (max-width: 44rem) {
   .masthead-inner { column-gap: 0.5rem; }
   .gold { order: 1; padding: 0 0.75rem; min-height: 2.75rem; font-size: 0.88rem; }
