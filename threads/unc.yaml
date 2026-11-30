@@ -25,6 +25,8 @@ core:
     - { designation: "3/4-10", major_dia_in: 0.75, tpi: 10, stress_area_mm2: 216.0 }
     - { designation: "7/8-9", major_dia_in: 0.875, tpi: 9, stress_area_mm2: 298.0 }
     - { designation: "1-8", major_dia_in: 1, tpi: 8, stress_area_mm2: 391.0 }
+    - { designation: "1-1/4-7", major_dia_in: 1.25, tpi: 7, stress_area_mm2: 625.0 }
+    - { designation: "1-1/2-6", major_dia_in: 1.5, tpi: 6, stress_area_mm2: 907.0 }
   mates_with:
     - { thread: unc, fit_note: "Same size and TPI. Normal fit is class 2A on the bolt with 2B in the nut." }
   do_not_mate:

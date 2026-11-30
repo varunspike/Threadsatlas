@@ -14,7 +14,13 @@ const TABS = [
   { id: "fit", label: "Fittings", fams: ["hydraulic_port", "flare", "compression", "face_seal", "gauge_connection"] },
   { id: "spec", label: "Special", fams: ["power_screw", "gas_cylinder", "conduit", "other"] },
 ];
-const COLOR = { pipe: "#9a6a17", fast: "#3d4a5c", fit: "#1d4ed8", spec: "#b42318" };
+// spine gradients (light to deep), text colour, and the accent used on covers
+const PAL = {
+  pipe: { a: "#f6dc8b", b: "#c8902c", tx: "#3a2602", c: "#a8740f" },
+  fast: { a: "#e3ecf6", b: "#8fa5bd", tx: "#1c2a3a", c: "#4f6684" },
+  fit: { a: "#a9c4ff", b: "#3f6fe6", tx: "#ffffff", c: "#1d4ed8" },
+  spec: { a: "#ffc3b4", b: "#e0573d", tx: "#ffffff", c: "#c2412d" },
+};
 const BADGE = { pipe: "PIPE", fast: "BOLT", fit: "FITTING", spec: "SPECIAL" };
 const fmt = (n) => String(Math.round(n * 1000) / 1000);
 const items = TABS.flatMap((tab) =>
@@ -34,7 +40,7 @@ const items = TABS.flatMap((tab) =>
         meta: [`${t.core.angle_deg}°`, t.core.geometry === "tapered" ? "TAPERED" : "PARALLEL", pr ? (pr[0] === pr[1] ? `${fmt(pr[0])} MM PITCH` : `${fmt(pr[0])}–${fmt(pr[1])} MM PITCH`) : ""].filter(Boolean).join(" / "),
         summary: t.core.summary,
         dnm: dnm.slice(0, 3),
-        color: COLOR[tab.id],
+        color: PAL[tab.id].c, pa: PAL[tab.id].a, pb: PAL[tab.id].b, tx: PAL[tab.id].tx,
         badge: BADGE[tab.id],
         rounded: /^rounded|rounded crest/i.test(t.core.crest_root ?? "") || t.core.angle_deg === 55,
       };
@@ -59,7 +65,7 @@ const start = Math.max(0, items.findIndex((i) => i.id === "npt"));
   color-scheme: light;
 }
 @media (max-width: 767px) { :root { --H: min(60vw, 40svh); } }
-html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; font-family: var(--sans); }
+html, body { margin: 0; height: 100%; background: radial-gradient(120% 80% at 50% 45%, #fbf9f4 0%, #efe9dd 55%, #e2d9c8 100%) fixed; color: var(--ink); overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; font-family: var(--sans); }
 @media (pointer: fine) { html, body, button, a { cursor: none; } }
 .lbl { font: 600 10.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
 .box { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: none; }
@@ -78,22 +84,27 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tabs .ind { position: absolute; left: 0; top: 0; height: 23px; background: var(--cobalt); transition: transform .6s var(--ease), width .6s var(--ease); }
 .tabs button { position: relative; height: 23px; padding: 0 11px; border: 1px solid var(--rule); margin-left: -1px; white-space: nowrap; transition: color .45s; }
 .tabs button.on { color: #fff; }
+.ledge { position: fixed; left: 0; right: 0; top: calc(50% + var(--H)/2 + 1px); height: 12px; z-index: 9;
+  background: linear-gradient(180deg, #e9dcc0, #c9b285 60%, #a88d5c); box-shadow: 0 10px 22px -8px rgba(80,55,20,.45); }
 .shelf { position: fixed; left: 0; right: 0; top: calc(50% - var(--H)/2 - 40px); height: calc(var(--H) + 80px); perspective: 2200px; perspective-origin: 50% 50%; touch-action: pan-y; z-index: 10; }
 .stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .tape { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
 .face { position: absolute; top: calc(var(--H) / -2); height: var(--H); backface-visibility: hidden; border-radius: 2px; overflow: hidden; }
 .face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; }
-.sp { width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--d) / 2)); background: var(--c); color: #f4efe4;
+.sp { width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--d) / 2)); background: var(--pb); color: var(--tx);
   display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: calc(var(--H) * .03) 0; box-sizing: border-box;
-  background-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.08) 18%, rgba(0,0,0,0) 40%, rgba(0,0,0,.12)); }
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.35) 22%, rgba(255,255,255,0) 48%, rgba(0,0,0,.14)),
+    linear-gradient(180deg, var(--pa), var(--pb));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
 .sp svg { width: 62%; height: auto; }
 .sp .t { writing-mode: vertical-rl; font: 600 calc(var(--ws) * .42)/1 var(--serif); letter-spacing: .02em; text-transform: uppercase; align-self: center; white-space: nowrap; overflow: hidden; max-height: 100%; }
 .sp .f { display: grid; justify-items: center; gap: 4px; }
 .sp .f span:first-child { font: 600 calc(var(--ws) * .13)/1 var(--sans); letter-spacing: .12em; }
 .sp .f span:last-child { font: 600 calc(var(--ws) * .12)/1 var(--sans); border: 1px solid currentColor; padding: 2px 3px; }
-.cv { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2)); background: #f3efe6; box-shadow: 0 30px 60px -28px rgba(20,16,10,.55);
+.cv { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2)); background: #fbf8f1; box-shadow: 0 34px 70px -26px rgba(60,40,10,.5);
   display: grid; grid-template-rows: auto auto 1fr auto; padding: calc(var(--d) * .07); box-sizing: border-box; color: var(--ink);
-  background-image: linear-gradient(180deg, var(--c) 0 calc(var(--d) * .035), transparent 0); }
+  background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, color-mix(in srgb, var(--pa) 55%, #fff) 0%, #fbf8f1 70%); }
 .cv .k { font: 600 calc(var(--d) * .032)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-top: calc(var(--d) * .05); }
 .cv h3 { margin: calc(var(--d) * .03) 0 0; font: 600 calc(var(--d) * .15)/.95 var(--serif); letter-spacing: -.02em; color: var(--c); text-transform: uppercase; }
 .cv .img { background: center / contain no-repeat; margin: calc(var(--d) * .03) 0; }
@@ -111,6 +122,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .arrow { position: fixed; top: calc(50% + var(--H)/2 + 40px); width: 44px; height: 44px; display: grid; place-items: center; z-index: 21; }
 .arrow svg { width: 18px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .arrow.l { left: 20px; } .arrow.r { right: 20px; }
+.arrow:disabled { opacity: .25; }
 .foot { position: fixed; left: 32px; right: 32px; bottom: 26px; display: flex; justify-content: space-between; gap: 1rem; z-index: 20; }
 .foot a { text-decoration: none; }
 .cur { position: fixed; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; z-index: 100; pointer-events: none; display: none; }
@@ -121,9 +133,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .cur.spine .o { transform: scale(.72); }
 .cur.btn .o { transform: scale(.55); } .cur.btn .d { transform: scale(0); }
 .cur.open .o { transform: scale(1.75); background: var(--cobalt); border-color: var(--cobalt); } .cur.open .d { transform: scale(0); } .cur.open .x { transform: scale(1); }
-.detail { position: fixed; inset: 0; z-index: 60; background: var(--sheet); visibility: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding: 110px 6vw 56px 7vw; box-sizing: border-box; overflow: hidden; }
-.detail .close { position: absolute; left: 32px; top: 31px; }
-.detail .band { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: grid; place-items: center; pointer-events: none; }
+.veil { position: fixed; inset: 0; z-index: 55; background: rgba(40,28,8,.3); visibility: hidden; }
+.veil.on { visibility: visible; }
+.detail { position: fixed; inset: 0; z-index: 60; visibility: hidden; display: grid; place-items: center; pointer-events: none; }
+.card { pointer-events: auto; position: relative; width: min(980px, 92vw); height: min(620px, 86vh); box-sizing: border-box; background: var(--sheet); border-radius: 14px;
+  display: grid; grid-template-columns: 1.1fr .9fr; gap: 3vw; padding: 64px 48px 40px; box-shadow: 0 40px 90px -30px rgba(40,28,8,.55); overflow: hidden; }
+.card .close { position: absolute; left: 24px; top: 22px; }
 .dl { align-self: center; display: grid; gap: 18px; max-width: 520px; }
 .dl .sub { color: var(--cobalt); }
 .dl h2 { margin: 0; font: 400 clamp(44px, 5.4vw, 84px)/1 var(--serif); letter-spacing: -.025em; }
@@ -132,16 +147,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .dl .dnm { font: 400 15px/1.45 var(--serif); font-style: italic; color: var(--red); margin: 0; }
 .dl .go { margin-top: 10px; height: 44px; padding: 0 20px; border-color: var(--cobalt); color: var(--cobalt); justify-self: start; }
 .dl .m { width: auto; text-align: left; }
-.poster { align-self: center; justify-self: center; height: min(100%, 78vh); aspect-ratio: 474 / 900; }
+.poster { align-self: center; justify-self: center; height: 100%; max-height: 100%; aspect-ratio: 474 / 900; }
 .poster svg { width: 100%; height: 100%; display: block; }
 @media (max-width: 767px) {
   .top { height: 64px; padding: 0 16px; } .logo b { font-size: 17px; } .logo i { font-size: 7.5px; } .lbl { font-size: 9px; } .top .count, .wide-only { display: none; }
   .tabs { top: calc(50% - var(--H)/2 - 70px); } .tabs button { padding: 0 7px; }
   .cap .title { font-size: 24px; } .arrow.l { left: 6px; } .arrow.r { right: 6px; }
   .foot { left: 16px; right: 16px; bottom: 18px; }
-  .detail { grid-template-columns: 1fr; padding: 84px 22px 40px; gap: 24px; overflow-y: auto; align-content: start; }
-  .detail .poster { order: -1; height: 46svh; } .dl h2 { font-size: 42px; } .dl .syn { font-size: 16px; }
-  .detail .close { left: 16px; top: 21px; } .detail .band { height: 64px; }
+  .card { width: 94vw; height: 88svh; grid-template-columns: 1fr; padding: 60px 20px 28px; gap: 18px; overflow-y: auto; align-content: start; }
+  .card .poster { order: -1; height: 32svh; } .dl h2 { font-size: 38px; } .dl .syn { font-size: 16px; }
+  .card .close { left: 16px; top: 16px; }
 }
 </style>
 </head>
@@ -150,7 +165,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <header class="top">
   <a class="box lbl back" href="/" data-btn>Back<span class="wide-only">&nbsp;to the reference</span></a>
   <a class="logo" href="/" aria-label="ThreadAtlas home" data-btn><b>ThreadAtlas</b><i>Showcase</i></a>
-  <span class="lbl count">{items.length} threads on the shelf</span>
+  <span class="lbl count" data-counter>01 of {items.length}</span>
 </header>
 
 <nav class="tabs" aria-label="Families">
@@ -159,6 +174,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   {TABS.map((t) => <button class="lbl" data-tab={t.id}>{t.label}</button>)}
 </nav>
 
+<div class="ledge" aria-hidden="true"></div>
 <section class="shelf" aria-label="Thread shelf" data-shelf><div class="stage" data-stage></div></section>
 <button class="ring" aria-label="Open thread" data-ring><svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg></button>
 
@@ -175,8 +191,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   <span class="lbl"><a href="/threads/" data-btn>Threads</a> / <a href="/gauge/" data-btn>Gauge</a></span>
 </footer>
 
+<div class="veil" data-veil></div>
 <div class="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" data-detail>
-  <div class="band"><span class="logo" aria-hidden="true"><b>ThreadAtlas</b><i>Showcase</i></span></div>
+ <div class="card" data-card>
   <button class="box lbl close" data-close>Close</button>
   <div class="dl">
     <div class="m lbl sub"><span data-d="sub"></span></div>
@@ -206,21 +223,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       </g>
     </svg>
   </div>
+ </div>
 </div>
 
 <div class="cur" aria-hidden="true" data-cur><span class="o"></span><span class="d"></span><span class="x">OPEN</span></div>
 
 <script type="application/json" id="items" set:html={JSON.stringify({ items, start })} />
 <script>
-  type Item = { id: string; tab: string; short: string; spine: string; full: string; std: string; meta: string; summary: string; dnm: string[]; color: string; badge: string; rounded: boolean };
+  type Item = { id: string; tab: string; short: string; spine: string; pa: string; pb: string; tx: string; full: string; std: string; meta: string; summary: string; dnm: string[]; color: string; badge: string; rounded: boolean };
   const { items, start } = JSON.parse(document.getElementById("items")!.textContent!) as { items: Item[]; start: number };
-  const N = items.length, COPIES = 3, TOTAL = N * COPIES;
+  const N = items.length, TOTAL = N; // one copy: the shelf has a start and an end
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EASE = "cubic-bezier(.2,.8,.2,1)", SHEET = "cubic-bezier(.76,0,.18,1)";
   const $ = <E extends Element>(s: string) => document.querySelector<E>(s)!;
   const stage = $<HTMLElement>("[data-stage]"), shelf = $<HTMLElement>("[data-shelf]");
   const ring = $<HTMLElement>("[data-ring]"), cur = $<HTMLElement>("[data-cur]");
   const detail = $<HTMLElement>("[data-detail]");
+  const card = $<HTMLElement>("[data-card]");
+  const veil = $<HTMLElement>("[data-veil]");
+  veil.addEventListener("click", () => closeDetail());
   const img = (id: string) => `/showcase/${id}.webp`;
   items.forEach((it) => { const im = new Image(); im.src = img(it.id); });
 
@@ -233,7 +254,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     const it = items[v % N];
     const el = document.createElement("div");
     el.className = "tape";
-    el.style.setProperty("--c", it.color);
+    el.style.setProperty("--c", it.color); el.style.setProperty("--pa", it.pa); el.style.setProperty("--pb", it.pb); el.style.setProperty("--tx", it.tx);
     el.innerHTML = `<div class="face sp">${glyph(it.rounded)}<span class="t">${it.spine}</span><span class="f"><span>THREADATLAS</span><span>${it.badge}</span></span></div>
       <div class="face cv"><span class="k">A ThreadAtlas specimen</span><h3>${it.short}</h3><span class="img" style="background-image:url(${img(it.id)})"></span><span class="b"><span>${it.meta.split(" / ").slice(0, 2).join(" / ")}</span><span>${it.badge}</span></span></div>`;
     stage.appendChild(el);
@@ -260,10 +281,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   const sstep = (x: number) => x * x * (3 - 2 * x);
 
   // ---- state ----
-  let s = start + N, T = s, active = -1, isOpen = false, dragging = false;
+  let s = start, T = s, active = -1, isOpen = false, dragging = false;
   let mx = W / 2, my = innerHeight / 2, cx = mx, cy = my, tiltX = 0, tiltY = 0, onCover = false;
   const shelfY = () => shelf.getBoundingClientRect().top + shelf.offsetHeight / 2;
-  const rel = (v: number) => { let r = (v - s) % TOTAL; if (r > TOTAL / 2) r -= TOTAL; if (r < -TOTAL / 2) r += TOTAL; return r; };
+  const rel = (v: number) => v - s;
+  const clampT = (x: number) => Math.min(N - 1, Math.max(0, x));
 
   function onTapeClick(t: (typeof tapes)[number]) {
     if (suppressClick) return;
@@ -306,12 +328,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   }
   tabBtns.forEach((b) => b.addEventListener("click", () => {
     const target = b.dataset.tab === "all" ? 0 : items.findIndex((it) => it.tab === b.dataset.tab);
-    let delta = (target - (Math.round(T) % N) + N) % N;
-    if (delta > N / 2) delta -= N;
-    T = Math.round(T) + delta;
+    T = target;
   }));
 
   // ---- inputs ----
+  const counter = $<HTMLElement>("[data-counter]");
+  const prevBtn = $<HTMLButtonElement>("[data-prev]"), nextBtn = $<HTMLButtonElement>("[data-next]");
   $("[data-prev]").addEventListener("click", () => (T = Math.round(T) - 1));
   $("[data-next]").addEventListener("click", () => (T = Math.round(T) + 1));
   ring.addEventListener("click", () => openDetail());
@@ -357,7 +379,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   function openDetail() {
     if (isOpen) return;
     T = Math.round(T);
-    const it = items[((Math.round(T) % N) + N) % N];
+    const it = items[clampT(Math.round(T))];
     $("[data-d=sub]").textContent = `${it.full} / ${it.std}`;
     $("[data-d=title]").textContent = it.short;
     $("[data-d=meta]").textContent = it.meta;
@@ -374,9 +396,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     const ins = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
     isOpen = true;
     detail.style.visibility = "visible";
+    veil.classList.add("on");
+    const c = card.getBoundingClientRect();
+    const end = `inset(${c.top}px ${innerWidth - c.right}px ${innerHeight - c.bottom}px ${c.left}px round 14px)`;
     detail.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
     const dur = reduce ? 1 : 1050;
-    detail.animate([{ clipPath: ins, transform: "rotate(-4.5deg)" }, { clipPath: "inset(0 0 0 0 round 0)", transform: "rotate(0)" }], { duration: dur, easing: SHEET, fill: "both" });
+    detail.animate([{ clipPath: ins, transform: "rotate(-4.5deg)" }, { clipPath: end, transform: "rotate(0)" }], { duration: dur, easing: SHEET, fill: "both" });
     masks().forEach((el, k) => el.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], { duration: reduce ? 1 : 900, delay: reduce ? 0 : 620 + k * 75, easing: EASE, fill: "both" }));
     const t0 = performance.now() + (reduce ? -5000 : 520);
     cancelAnimationFrame(inkRaf);
@@ -392,9 +417,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     ($("[data-close]") as HTMLElement).focus({ preventScroll: true });
   }
   function closeDetail() {
+    if (!isOpen) return;
+    veil.classList.remove("on");
+    const c = card.getBoundingClientRect();
+    const end = `inset(${c.top}px ${innerWidth - c.right}px ${innerHeight - c.bottom}px ${c.left}px round 14px)`;
     const r = coverRect();
     const ins = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
-    const a = detail.animate([{ clipPath: "inset(0 0 0 0 round 0)", transform: "rotate(0)" }, { clipPath: ins, transform: "rotate(-4.5deg)" }], { duration: reduce ? 1 : 850, easing: SHEET, fill: "both" });
+    const a = detail.animate([{ clipPath: end, transform: "rotate(0)" }, { clipPath: ins, transform: "rotate(-4.5deg)" }], { duration: reduce ? 1 : 850, easing: SHEET, fill: "both" });
     a.onfinish = () => { detail.style.visibility = "hidden"; detail.getAnimations({ subtree: true }).forEach((x) => x.cancel()); isOpen = false; };
   }
   $("[data-close]").addEventListener("click", closeDetail);
@@ -406,8 +435,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     const k = reduce ? 1e3 : dragging ? 18 : 5.2;
     s += (T - s) * (1 - Math.exp(-k * dt));
     if (Math.abs(T - s) < 1e-4) s = T;
-    if (Math.abs(s - N * 1.5) > N * 4) { const shift = Math.round((s - N * 1.5) / N) * N; s -= shift; T -= shift; }
-    const a = ((Math.round(s) % N) + N) % N;
+    T = clampT(T);
+    counter.textContent = `${String(Math.round(s) + 1).padStart(2, "0")} of ${N}`;
+    prevBtn.disabled = Math.round(T) <= 0; nextBtn.disabled = Math.round(T) >= N - 1;
+    const a = Math.min(N - 1, Math.max(0, Math.round(s)));
     if (a !== active) setActive(a, Math.sign(T - s) || 1);
 
     cx += (mx - cx) * (1 - Math.exp(-16 * dt)); cy += (my - cy) * (1 - Math.exp(-16 * dt));

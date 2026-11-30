@@ -20,6 +20,12 @@ core:
     - { designation: R1/2, major_dia_mm: 20.955, tpi: 14 }
     - { designation: R3/4, major_dia_mm: 26.441, tpi: 14 }
     - { designation: R1,   major_dia_mm: 33.249, tpi: 11 }
+    - { designation: R1-1/4, major_dia_mm: 41.91, tpi: 11 }
+    - { designation: R1-1/2, major_dia_mm: 47.803, tpi: 11 }
+    - { designation: R2, major_dia_mm: 59.614, tpi: 11 }
+    - { designation: R2-1/2, major_dia_mm: 75.184, tpi: 11 }
+    - { designation: R3, major_dia_mm: 87.884, tpi: 11 }
+    - { designation: R4, major_dia_mm: 113.03, tpi: 11 }
   mates_with:
     - { thread: bspt, fit_note: "R male into Rc (tapered) female: taper-to-taper joint." }
     - { thread: "Rp (parallel female)", fit_note: "R male into Rp female is a designed pairing in ISO 7-1; seals on the thread with sealant." }

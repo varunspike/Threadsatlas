@@ -11,8 +11,9 @@ import sharp from "sharp";
 const BRASS = new Set(["pipe", "hydraulic_port", "flare", "compression", "face_seal", "gauge_connection", "gas_cylinder"]);
 const specs = readdirSync("threads").filter((f) => f.endsWith(".yaml")).map((f) => {
   const t = parse(readFileSync(`threads/${f}`, "utf8")).core;
-  const sizes = (t.sizes ?? []).map((s) => ({ od: s.major_dia_mm ?? (s.major_dia_in ? s.major_dia_in * 25.4 : null), p: s.pitch_mm ?? (s.tpi ? 25.4 / s.tpi : null) })).filter((s) => s.p);
-  const s = sizes[Math.floor(sizes.length / 2)] ?? { od: 20, p: 1.5 };
+  const sizes = (t.sizes ?? []).map((s) => ({ d: String(s.designation), od: s.major_dia_mm ?? (s.major_dia_in ? s.major_dia_in * 25.4 : null), p: s.pitch_mm ?? (s.tpi ? 25.4 / s.tpi : null) })).filter((s) => s.p);
+  // a familiar size: 1/2 in where the thread has one, else the middle of the table
+  const s = sizes.find((x) => /(^|[^/\d])1\/2(\b|")/.test(x.d)) ?? sizes[Math.floor(sizes.length / 2)] ?? { od: 20, p: 1.5 };
   return {
     slug: t.slug, angle: t.angle_deg, pitch: s.p, od: s.od ?? s.p * 12,
     rounded: /^rounded|rounded crest/i.test(t.crest_root ?? "") || t.angle_deg === 55,

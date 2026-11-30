@@ -19,6 +19,12 @@ core:
     - { designation: 1/2",  major_dia_in: 0.840, tpi: 14 }
     - { designation: 3/4",  major_dia_in: 1.050, tpi: 14 }
     - { designation: 1",    major_dia_in: 1.315, tpi: 11.5, note: "Half-step pitch" }
+    - { designation: 1-1/4", major_dia_in: 1.660, tpi: 11.5 }
+    - { designation: 1-1/2", major_dia_in: 1.900, tpi: 11.5 }
+    - { designation: 2",     major_dia_in: 2.375, tpi: 11.5 }
+    - { designation: 2-1/2", major_dia_in: 2.875, tpi: 8 }
+    - { designation: 3",     major_dia_in: 3.500, tpi: 8 }
+    - { designation: 4",     major_dia_in: 4.500, tpi: 8 }
   mates_with:
     - { thread: npt, fit_note: "Normal pairing, male into female." }
     - { thread: nptf, fit_note: "Generally compatible; add sealant when mixed." }
