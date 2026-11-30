@@ -353,16 +353,23 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     wheelTimer = window.setTimeout(() => (T = Math.round(T)), 160);
   }, { passive: true });
   let downX = 0, T0 = 0, pressing = false, suppressClick = false;
-  shelf.addEventListener("pointerdown", (e) => { pressing = true; downX = e.clientX; T0 = T; suppressClick = false; });
+  let downY = 0, dragSlop = 5;
+  shelf.addEventListener("pointerdown", (e) => { pressing = true; downX = e.clientX; downY = e.clientY; T0 = T; suppressClick = false; dragSlop = e.pointerType === "mouse" ? 5 : 12; });
   addEventListener("pointermove", (e) => {
     mx = e.clientX; my = e.clientY;
     if (!pressing) return;
     const dx = e.clientX - downX;
-    if (!dragging && Math.abs(dx) > 5) dragging = true;
+    if (!dragging && Math.abs(dx) > dragSlop) dragging = true;
     if (dragging) T = T0 - dx / (ws + gap);
   });
-  addEventListener("pointerup", () => {
+  addEventListener("pointerup", (e) => {
     if (dragging) { T = Math.round(T); suppressClick = true; setTimeout(() => (suppressClick = false), 0); }
+    // A tap on the turned-out cover opens the card. Checked by screen position,
+    // because taps on 3D-rotated faces are not reliable on every phone browser.
+    else if (pressing && !isOpen && e.pointerType !== "mouse" && Math.abs(T - s) < 0.3 && Math.hypot(e.clientX - downX, e.clientY - downY) < 12) {
+      const r = coverRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) { suppressClick = true; setTimeout(() => (suppressClick = false), 0); openDetail(); }
+    }
     pressing = false; dragging = false;
   });
 
