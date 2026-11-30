@@ -29,7 +29,7 @@ for dp, _, fs in os.walk(root):
                 s = re.sub(r"</?(html|body)[^>]*>", "", s)
                 s = re.sub(r"</?head>", "", s)
             open(p, "w", encoding="utf-8").write(s)
-        elif f.endswith(".js") and "assets" in rel:
+        elif f.endswith(".js") and ("_astro" in rel or "assets" in rel):
             # page scripts (gauge, showcase) run on pages one folder deep
             s = open(p, encoding="utf-8").read()
             s = s.replace("`/showcase/${", "`../showcase/${").replace("`/threads/${", "`../threads/${")
