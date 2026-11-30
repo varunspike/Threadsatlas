@@ -34,6 +34,7 @@ for dp, _, fs in os.walk(root):
             s = open(p, encoding="utf-8").read()
             s = s.replace("`/showcase/${", "`../showcase/${").replace("`/threads/${", "`../threads/${")
             s = s.replace("}/`", "}/index.html`").replace("}/#dnm`", "}/index.html#dnm`")
+            s = s.replace('href="/threads/${', 'href="../threads/${').replace('}/#dnm"', '}/index.html#dnm"')
             open(p, "w", encoding="utf-8").write(s)
         elif f.endswith(".css"):
             s = open(p, encoding="utf-8").read()
