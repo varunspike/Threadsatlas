@@ -74,6 +74,7 @@ const figures = [
   },
   sealsOn(thread) && { k: "Seals on", v: sealsOn(thread), sub: cn || pl ? "not the thread" : "", text: true },
 ].filter(Boolean);
+const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.some((t) => t.core.slug === d.thread && (t.core.sizes ?? []).length))?.thread;
 const siblings = threads.filter((t) => t.core.family === core.family && t.core.slug !== core.slug);
 const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P") : "Pitch P";
 ---
@@ -108,6 +109,7 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
       <div class="drawing-col">
         <ProfileDrawing core={core} id={`pd-${core.slug}`} pitchLabel={drawingPitch} />
         {sizes.length > 0 && <a class="gauge-link" href={`/gauge/?t=${core.slug}`}>Hold your part to this thread at life size</a>}
+        {lookalike && <a class="gauge-link" href={`/compare/?a=${core.slug}&b=${lookalike}`}>Compare with its look-alike</a>}
       </div>
     </div>
 

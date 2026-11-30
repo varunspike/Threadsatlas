@@ -1,0 +1,196 @@
+---
+// Thread comparator: pick two threads and sizes; see whether they mate, both
+// profiles overlaid at one scale, and the key numbers side by side.
+import Base from "../layouts/Base.astro";
+import { threads, FAMILY_LABELS, sealsOn } from "../lib/threads.js";
+import { isRounded } from "../lib/drawing.js";
+
+const data = threads
+  .filter((t) => (t.core.sizes ?? []).length)
+  .map((t) => ({
+    slug: t.core.slug,
+    name: t.core.name.split(" (")[0],
+    full: t.core.name,
+    family: FAMILY_LABELS[t.core.family],
+    angle: t.core.angle_deg,
+    rounded: isRounded(t.core),
+    tapered: t.core.geometry === "tapered",
+    power: t.core.family === "power_screw",
+    seals: sealsOn(t) ?? "Not a sealing thread",
+    std: t.core.standards[0].designation,
+    dnm: t.core.do_not_mate.map((d) => ({ t: d.thread, sev: d.severity, why: d.reason })),
+    sizes: t.core.sizes
+      .map((s) => ({
+        d: String(s.designation),
+        od: s.major_dia_mm ?? (s.major_dia_in != null ? +(s.major_dia_in * 25.4).toFixed(3) : null),
+        p: s.pitch_mm ?? (s.tpi ? +(25.4 / s.tpi).toFixed(4) : null),
+        tpi: s.tpi ?? null,
+      }))
+      .filter((s) => s.p),
+  }))
+  .filter((t) => t.sizes.length)
+  .sort((a, b) => a.family.localeCompare(b.family) || a.name.localeCompare(b.name));
+const families = [...new Set(data.map((t) => t.family))];
+---
+<Base title="Compare threads" description="Put two threads side by side: whether they mate, both profiles at one scale, and the numbers that differ.">
+  <header class="sheet-head">
+    <h1 class="display thread-title">Compare threads</h1>
+    <p class="lead">Pick two threads and sizes. See whether they mate, how their profiles line up, and which numbers differ.</p>
+  </header>
+
+  <div class="cmpt" data-cmpt>
+    <div class="cmpt-pick">
+      {["a", "b"].map((side) => (
+        <fieldset class={`cmpt-side side-${side}`}>
+          <legend><span class={`cmpt-dot dot-${side}`}></span>{side === "a" ? "Thread A" : "Thread B"}</legend>
+          <div class="field">
+            <label for={`t-${side}`}>Thread</label>
+            <select id={`t-${side}`} data-t={side}>
+              {families.map((f) => (
+                <optgroup label={f}>{data.filter((t) => t.family === f).map((t) => <option value={t.slug}>{t.name}</option>)}</optgroup>
+              ))}
+            </select>
+          </div>
+          <div class="field">
+            <label for={`s-${side}`}>Size</label>
+            <select id={`s-${side}`} data-s={side}></select>
+          </div>
+        </fieldset>
+      ))}
+      <button type="button" class="step-btn cmpt-swap" data-swap aria-label="Swap A and B">⇄</button>
+    </div>
+
+    <section class="cmpt-verdict" data-verdict aria-live="polite"></section>
+
+    <figure class="gauge-sheet cmpt-sheet">
+      <div class="gauge-head">
+        <p class="gauge-name">Profiles at the same scale</p>
+        <p class="gauge-scale">Not to scale on screen: enlarged so both fit</p>
+      </div>
+      <div class="cmpt-canvas" data-canvas><svg data-svg role="img" aria-label="Thread A and thread B profiles drawn over each other"></svg></div>
+      <figcaption class="gauge-foot">
+        <p><span class="cmpt-key key-a"></span> <span data-k="a"></span> &nbsp; <span class="cmpt-key key-b"></span> <span data-k="b"></span></p>
+        <p class="fine">Both are drawn from their angle, crest shape and pitch, starting together at the left. If the crests drift apart along the length, the pitch is different and the thread will not run on. Taper is exaggerated.</p>
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table class="cmpt-table">
+        <thead><tr><th scope="col"></th><th scope="col"><span class="cmpt-dot dot-a"></span>A</th><th scope="col"><span class="cmpt-dot dot-b"></span>B</th></tr></thead>
+        <tbody data-rows></tbody>
+      </table>
+    </div>
+    <p class="fine">Differences are highlighted. Sizes come from each thread's page; draft values are marked there. Always confirm with a gauge before you fit or buy.</p>
+  </div>
+
+  <script type="application/json" id="cmpt-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import { profileEdge } from "../lib/drawing.js";
+  type Size = { d: string; od: number | null; p: number; tpi: number | null };
+  type T = { slug: string; name: string; full: string; family: string; angle: number; rounded: boolean; tapered: boolean; power: boolean; seals: string; std: string; dnm: { t: string; sev: string; why: string }[]; sizes: Size[] };
+  const DATA: T[] = JSON.parse(document.getElementById("cmpt-data")!.textContent!);
+  const by = new Map(DATA.map((t) => [t.slug, t]));
+  const $ = <E extends Element>(q: string) => document.querySelector<E>(q)!;
+  const fmt = (n: number | null, d = 3) => (n == null ? "–" : String(Math.round(n * 10 ** d) / 10 ** d));
+  const NS = "http://www.w3.org/2000/svg";
+  const sel = (side: string) => ({ t: $<HTMLSelectElement>(`[data-t="${side}"]`), s: $<HTMLSelectElement>(`[data-s="${side}"]`) });
+
+  function fill(side: string, keep?: string) {
+    const { t, s } = sel(side);
+    const th = by.get(t.value)!;
+    s.replaceChildren(...th.sizes.map((z, i) => new Option(z.d + (z.tpi ? ` (${z.tpi} per inch)` : ` (${fmt(z.p)} mm)`), String(i))));
+    if (keep) { const i = th.sizes.findIndex((z) => z.d === keep); if (i >= 0) s.value = String(i); }
+  }
+  const pick = (side: string) => { const { t, s } = sel(side); const th = by.get(t.value)!; return { th, z: th.sizes[Number(s.value) || 0] }; };
+
+  function verdict(A: ReturnType<typeof pick>, B: ReturnType<typeof pick>) {
+    const v = $<HTMLElement>("[data-verdict]");
+    const listed = A.th.dnm.find((d) => d.t === B.th.slug) ?? B.th.dnm.find((d) => d.t === A.th.slug);
+    const dp = Math.abs(A.z.p - B.z.p) / A.z.p;
+    const dd = A.z.od && B.z.od ? Math.abs(A.z.od - B.z.od) / A.z.od : null;
+    let cls = "ok", head = "", body = "";
+    if (A.th.slug === B.th.slug && A.z.d === B.z.d) { head = "Same thread and size: these mate."; body = "Male and female of the same thread and size. Still check the seal type on the thread's page."; }
+    else if (listed) { cls = listed.sev === "critical" ? "bad" : "warn"; head = listed.sev === "critical" ? "Do not mate these." : "Avoid mating these."; body = listed.why; }
+    else if (dp < 0.01 && dd != null && dd < 0.04) { cls = "warn"; head = "Close enough to start by hand. Do not mix them."; body = `Same pitch and a diameter within ${fmt(dd * 100, 1)}%. They may screw together, but they are different threads and will not seal or hold as designed.`; }
+    else if (dp < 0.01) { cls = "info"; head = "Same pitch, different size."; body = "They will not fit each other, but a pitch gauge alone cannot tell them apart. Measure the diameter."; }
+    else { cls = "info"; head = "These will not engage."; body = `The pitch differs by ${fmt(dp * 100, 1)}%${dd != null ? ` and the diameter by ${fmt(dd * 100, 1)}%` : ""}. Easy to tell apart with a pitch gauge.`; }
+    v.className = `cmpt-verdict v-${cls}`;
+    v.innerHTML = "";
+    const h = document.createElement("p"); h.className = "v-head"; h.textContent = head;
+    const b = document.createElement("p"); b.className = "v-body"; b.textContent = body;
+    v.append(h, b);
+  }
+
+  function el(n: string, a: Record<string, string | number>, p: Element) { const e = document.createElementNS(NS, n); for (const [k, x] of Object.entries(a)) e.setAttribute(k, String(x)); p.appendChild(e); return e; }
+  function draw(A: ReturnType<typeof pick>, B: ReturnType<typeof pick>) {
+    const svg = $<SVGSVGElement>("[data-svg]");
+    const W = svg.parentElement!.clientWidth, H = 230, mid = 118;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", String(W)); svg.setAttribute("height", String(H));
+    svg.replaceChildren();
+    const k = Math.min(70, 120 / Math.max(A.z.p, B.z.p)); // px per mm, so the coarser pitch is ~120 px
+    el("line", { x1: 0, y1: mid, x2: W, y2: mid, class: "dw-axis" }, svg);
+    for (const [S, cls] of [[B, "dw-line dw-alt"], [A, "dw-line"]] as const) {
+      const P = S.z.p * k, half = (S.th.angle / 2) * Math.PI / 180, sharp = P / (2 * Math.tan(half));
+      const e = profileEdge({ x0: 12, teeth: Math.ceil(W / P) + 1, pitch: P, angle: S.th.angle, rootY: mid + sharp / 2, rounded: S.th.rounded, taper: S.th.tapered ? -0.035 : 0, flat: S.th.power ? 0.37 : 1 / 8 });
+      el("path", { d: e.d, class: cls }, svg);
+    }
+    $("[data-k=a]").textContent = `A: ${A.th.name} ${A.z.d}, ${A.th.angle}°, ${fmt(A.z.p)} mm pitch`;
+    $("[data-k=b]").textContent = `B: ${B.th.name} ${B.z.d}, ${B.th.angle}°, ${fmt(B.z.p)} mm pitch`;
+  }
+
+  function rows(A: ReturnType<typeof pick>, B: ReturnType<typeof pick>) {
+    const R: [string, string, string, boolean?][] = [
+      ["Thread", A.th.full, B.th.full],
+      ["Size", A.z.d, B.z.d],
+      ["Family", A.th.family, B.th.family],
+      ["Thread angle", `${A.th.angle}°`, `${B.th.angle}°`],
+      ["Crests", A.th.rounded ? "Rounded" : "Flat", B.th.rounded ? "Rounded" : "Flat"],
+      ["Form", A.th.tapered ? "Tapered" : "Parallel", B.th.tapered ? "Tapered" : "Parallel"],
+      ["Pitch, mm", fmt(A.z.p), fmt(B.z.p)],
+      ["Threads per inch", A.z.tpi ? String(A.z.tpi) : fmt(25.4 / A.z.p, 2), B.z.tpi ? String(B.z.tpi) : fmt(25.4 / B.z.p, 2)],
+      ["Outside diameter, mm", fmt(A.z.od, 2), fmt(B.z.od, 2)],
+      ["Seals on", A.th.seals, B.th.seals],
+      ["Standard", A.th.std, B.th.std],
+    ];
+    const tb = $("[data-rows]"); tb.replaceChildren();
+    for (const [k, a, b] of R) {
+      const tr = document.createElement("tr");
+      const diff = k !== "Thread" && k !== "Size" && a !== b;
+      if (diff) tr.className = "diff";
+      const th = document.createElement("th"); th.scope = "row"; th.textContent = k;
+      const ta = document.createElement("td"); ta.textContent = a;
+      const tdb = document.createElement("td"); tdb.textContent = b;
+      tr.append(th, ta, tdb); tb.append(tr);
+    }
+    const links = document.createElement("tr");
+    links.innerHTML = `<th scope="row">Full page</th><td><a href="/threads/${A.th.slug}/#dnm">Open ${A.th.name}</a></td><td><a href="/threads/${B.th.slug}/#dnm">Open ${B.th.name}</a></td>`;
+    tb.append(links);
+  }
+
+  function update() {
+    const A = pick("a"), B = pick("b");
+    verdict(A, B); draw(A, B); rows(A, B);
+    const u = new URL(location.href);
+    u.searchParams.set("a", A.th.slug); u.searchParams.set("as", A.z.d); u.searchParams.set("b", B.th.slug); u.searchParams.set("bs", B.z.d);
+    history.replaceState(null, "", u);
+  }
+  for (const side of ["a", "b"]) {
+    const { t, s } = sel(side);
+    t.addEventListener("change", () => { fill(side); update(); });
+    s.addEventListener("change", update);
+  }
+  $("[data-swap]").addEventListener("click", () => {
+    const A = pick("a"), B = pick("b");
+    sel("a").t.value = B.th.slug; fill("a", B.z.d);
+    sel("b").t.value = A.th.slug; fill("b", A.z.d);
+    update();
+  });
+  const q = new URLSearchParams(location.search);
+  sel("a").t.value = by.has(q.get("a") ?? "") ? q.get("a")! : "npt";
+  sel("b").t.value = by.has(q.get("b") ?? "") ? q.get("b")! : "bspt";
+  fill("a", q.get("as") ?? '1/2"'); fill("b", q.get("bs") ?? "R1/2");
+  new ResizeObserver(() => update()).observe($("[data-canvas]"));
+  update();
+</script>
