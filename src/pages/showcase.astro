@@ -1,0 +1,453 @@
+---
+// Showcase: a museum shelf of thread "specimens". Spines stand side by side;
+// the active one turns out to show its cover (ThreadAtlas's own render of the
+// thread). Click the cover and a sheet of paper grows into a detail page.
+// Plain HTML, CSS and JS; only this page uses it. Renders: public/showcase/.
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import { threads, threadRef, pitchRange } from "../lib/threads.js";
+
+const TABS = [
+  { id: "pipe", label: "Pipe", fams: ["pipe"] },
+  { id: "fast", label: "Fasteners", fams: ["fastener"] },
+  { id: "fit", label: "Fittings", fams: ["hydraulic_port", "flare", "compression", "face_seal", "gauge_connection"] },
+  { id: "spec", label: "Special", fams: ["power_screw", "gas_cylinder", "conduit", "other"] },
+];
+const COLOR = { pipe: "#9a6a17", fast: "#3d4a5c", fit: "#1d4ed8", spec: "#b42318" };
+const BADGE = { pipe: "PIPE", fast: "BOLT", fit: "FITTING", spec: "SPECIAL" };
+const fmt = (n) => String(Math.round(n * 1000) / 1000);
+const items = TABS.flatMap((tab) =>
+  threads
+    .filter((t) => tab.fams.includes(t.core.family))
+    .map((t) => {
+      const pr = pitchRange(t);
+      const dnm = t.core.do_not_mate.filter((d) => d.severity === "critical").map((d) => threadRef(d.thread, t.core.slug).label.split(" (")[0]);
+      return {
+        id: t.core.slug,
+        tab: tab.id,
+        short: t.core.name.split(" (")[0],
+        // spine label: first designation, without trailing generic words
+        spine: t.core.name.split(" (")[0].split(" / ")[0].replace(/\s+(cylinder|valve|outlet|thread|port|connection|pressure|gauge)\b.*$/i, ""),
+        full: (t.core.name.match(/\((.*)\)/) ?? [])[1] ?? t.core.standards[0].designation,
+        std: t.core.standards.map((s) => s.designation).slice(0, 2).join(" / "),
+        meta: [`${t.core.angle_deg}°`, t.core.geometry === "tapered" ? "TAPERED" : "PARALLEL", pr ? (pr[0] === pr[1] ? `${fmt(pr[0])} MM PITCH` : `${fmt(pr[0])}–${fmt(pr[1])} MM PITCH`) : ""].filter(Boolean).join(" / "),
+        summary: t.core.summary,
+        dnm: dnm.slice(0, 3),
+        color: COLOR[tab.id],
+        badge: BADGE[tab.id],
+        rounded: /^rounded|rounded crest/i.test(t.core.crest_root ?? "") || t.core.angle_deg === 55,
+      };
+    }),
+);
+const start = Math.max(0, items.findIndex((i) => i.id === "npt"));
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Showcase | ThreadAtlas</title>
+<meta name="description" content="A museum shelf of industrial threads. Turn each specimen out, then open it." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style is:global>
+:root {
+  --paper: #edebe6; --sheet: #f4f2ed; --ink: #141414; --muted: #6d6a63; --cobalt: #1d4ed8; --red: #b42318;
+  --rule: rgba(20,20,20,.9); --ease: cubic-bezier(.2,.8,.2,1);
+  --H: min(46vh, 31vw);
+  --serif: "Source Serif 4 Variable", Georgia, serif; --sans: "IBM Plex Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (max-width: 767px) { :root { --H: min(60vw, 40svh); } }
+html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; font-family: var(--sans); }
+@media (pointer: fine) { html, body, button, a { cursor: none; } }
+.lbl { font: 600 10.5px/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; }
+.box { display: inline-flex; align-items: center; height: 21px; padding: 0 8px; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; background: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.grain { position: fixed; inset: 0; z-index: 40; pointer-events: none; opacity: .55; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.top { position: fixed; top: 0; left: 0; right: 0; height: 84px; padding: 0 32px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 30; }
+.top .back { justify-self: start; }
+.logo { display: grid; justify-items: center; gap: 5px; color: var(--cobalt); text-decoration: none; }
+.logo b { font: 600 22px/1 var(--serif); letter-spacing: .01em; }
+.logo i { font: 600 9px/1 var(--sans); font-style: normal; letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; }
+.top .count { justify-self: end; }
+.tabs { position: fixed; left: 50%; top: calc(50% - var(--H)/2 - 86px); transform: translateX(-50%); display: flex; z-index: 20; }
+.tabs .ind { position: absolute; left: 0; top: 0; height: 23px; background: var(--cobalt); transition: transform .6s var(--ease), width .6s var(--ease); }
+.tabs button { position: relative; height: 23px; padding: 0 11px; border: 1px solid var(--rule); margin-left: -1px; white-space: nowrap; transition: color .45s; }
+.tabs button.on { color: #fff; }
+.shelf { position: fixed; left: 0; right: 0; top: calc(50% - var(--H)/2 - 40px); height: calc(var(--H) + 80px); perspective: 2200px; perspective-origin: 50% 50%; touch-action: pan-y; z-index: 10; }
+.stage { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.tape { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.face { position: absolute; top: calc(var(--H) / -2); height: var(--H); backface-visibility: hidden; border-radius: 2px; overflow: hidden; }
+.face::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--shade, 0); pointer-events: none; }
+.sp { width: var(--ws); left: calc(var(--ws) / -2); transform: translateZ(calc(var(--d) / 2)); background: var(--c); color: #f4efe4;
+  display: grid; grid-template-rows: auto 1fr auto; justify-items: center; padding: calc(var(--H) * .03) 0; box-sizing: border-box;
+  background-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.08) 18%, rgba(0,0,0,0) 40%, rgba(0,0,0,.12)); }
+.sp svg { width: 62%; height: auto; }
+.sp .t { writing-mode: vertical-rl; font: 600 calc(var(--ws) * .42)/1 var(--serif); letter-spacing: .02em; text-transform: uppercase; align-self: center; white-space: nowrap; overflow: hidden; max-height: 100%; }
+.sp .f { display: grid; justify-items: center; gap: 4px; }
+.sp .f span:first-child { font: 600 calc(var(--ws) * .13)/1 var(--sans); letter-spacing: .12em; }
+.sp .f span:last-child { font: 600 calc(var(--ws) * .12)/1 var(--sans); border: 1px solid currentColor; padding: 2px 3px; }
+.cv { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2)); background: #f3efe6; box-shadow: 0 30px 60px -28px rgba(20,16,10,.55);
+  display: grid; grid-template-rows: auto auto 1fr auto; padding: calc(var(--d) * .07); box-sizing: border-box; color: var(--ink);
+  background-image: linear-gradient(180deg, var(--c) 0 calc(var(--d) * .035), transparent 0); }
+.cv .k { font: 600 calc(var(--d) * .032)/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-top: calc(var(--d) * .05); }
+.cv h3 { margin: calc(var(--d) * .03) 0 0; font: 600 calc(var(--d) * .15)/.95 var(--serif); letter-spacing: -.02em; color: var(--c); text-transform: uppercase; }
+.cv .img { background: center / contain no-repeat; margin: calc(var(--d) * .03) 0; }
+.cv .b { display: flex; justify-content: space-between; align-items: end; font: 600 calc(var(--d) * .03)/1.2 var(--sans); letter-spacing: .08em; }
+.cv .b span:last-child { border: 1px solid var(--c); color: var(--c); padding: 3px 5px; }
+.ring { position: fixed; z-index: 25; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; border: 1px solid var(--cobalt); color: var(--cobalt); background: rgba(237,235,230,.75); display: grid; place-items: center; transform: scale(0); }
+.ring svg { width: 12px; height: 12px; margin-left: 2px; }
+.cap { position: fixed; left: 0; right: 0; top: calc(50% + var(--H)/2 + 30px); display: grid; justify-items: center; gap: 9px; pointer-events: none; z-index: 20; }
+.m { position: relative; overflow: hidden; width: min(92vw, 760px); text-align: center; }
+.m > span { display: block; }
+.m > span + span { position: absolute; left: 0; right: 0; top: 0; }
+.cap .title { font: 400 31px/1.12 var(--serif); letter-spacing: -.01em; }
+.cap .sub { color: var(--cobalt); font-weight: 500; }
+.cap .yr { font: 500 11px/1.2 var(--sans); letter-spacing: .08em; }
+.arrow { position: fixed; top: calc(50% + var(--H)/2 + 40px); width: 44px; height: 44px; display: grid; place-items: center; z-index: 21; }
+.arrow svg { width: 18px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.arrow.l { left: 20px; } .arrow.r { right: 20px; }
+.foot { position: fixed; left: 32px; right: 32px; bottom: 26px; display: flex; justify-content: space-between; gap: 1rem; z-index: 20; }
+.foot a { text-decoration: none; }
+.cur { position: fixed; left: 0; top: 0; width: 58px; height: 58px; margin: -29px 0 0 -29px; z-index: 100; pointer-events: none; display: none; }
+@media (pointer: fine) { .cur { display: block; } }
+.cur .o { position: absolute; inset: 0; border: 1.5px solid var(--ink); border-radius: 50%; transition: transform .5s var(--ease), background-color .4s var(--ease), border-color .4s var(--ease); }
+.cur .d { position: absolute; left: 26px; top: 26px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transition: transform .4s var(--ease); }
+.cur .x { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 600 10px/1.25 var(--sans); letter-spacing: .1em; transform: scale(0); transition: transform .45s var(--ease); }
+.cur.spine .o { transform: scale(.72); }
+.cur.btn .o { transform: scale(.55); } .cur.btn .d { transform: scale(0); }
+.cur.open .o { transform: scale(1.75); background: var(--cobalt); border-color: var(--cobalt); } .cur.open .d { transform: scale(0); } .cur.open .x { transform: scale(1); }
+.detail { position: fixed; inset: 0; z-index: 60; background: var(--sheet); visibility: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; padding: 110px 6vw 56px 7vw; box-sizing: border-box; overflow: hidden; }
+.detail .close { position: absolute; left: 32px; top: 31px; }
+.detail .band { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: grid; place-items: center; pointer-events: none; }
+.dl { align-self: center; display: grid; gap: 18px; max-width: 520px; }
+.dl .sub { color: var(--cobalt); }
+.dl h2 { margin: 0; font: 400 clamp(44px, 5.4vw, 84px)/1 var(--serif); letter-spacing: -.025em; }
+.dl .meta { color: var(--muted); }
+.dl .syn { font: 400 17px/1.5 var(--serif); max-width: 42ch; margin: 0; }
+.dl .dnm { font: 400 15px/1.45 var(--serif); font-style: italic; color: var(--red); margin: 0; }
+.dl .go { margin-top: 10px; height: 44px; padding: 0 20px; border-color: var(--cobalt); color: var(--cobalt); justify-self: start; }
+.dl .m { width: auto; text-align: left; }
+.poster { align-self: center; justify-self: center; height: min(100%, 78vh); aspect-ratio: 474 / 900; }
+.poster svg { width: 100%; height: 100%; display: block; }
+@media (max-width: 767px) {
+  .top { height: 64px; padding: 0 16px; } .logo b { font-size: 17px; } .logo i { font-size: 7.5px; } .lbl { font-size: 9px; } .top .count, .wide-only { display: none; }
+  .tabs { top: calc(50% - var(--H)/2 - 70px); } .tabs button { padding: 0 7px; }
+  .cap .title { font-size: 24px; } .arrow.l { left: 6px; } .arrow.r { right: 6px; }
+  .foot { left: 16px; right: 16px; bottom: 18px; }
+  .detail { grid-template-columns: 1fr; padding: 84px 22px 40px; gap: 24px; overflow-y: auto; align-content: start; }
+  .detail .poster { order: -1; height: 46svh; } .dl h2 { font-size: 42px; } .dl .syn { font-size: 16px; }
+  .detail .close { left: 16px; top: 21px; } .detail .band { height: 64px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="box lbl back" href="/" data-btn>Back<span class="wide-only">&nbsp;to the reference</span></a>
+  <a class="logo" href="/" aria-label="ThreadAtlas home" data-btn><b>ThreadAtlas</b><i>Showcase</i></a>
+  <span class="lbl count">{items.length} threads on the shelf</span>
+</header>
+
+<nav class="tabs" aria-label="Families">
+  <span class="ind" data-ind></span>
+  <button class="lbl" data-tab="all">All</button>
+  {TABS.map((t) => <button class="lbl" data-tab={t.id}>{t.label}</button>)}
+</nav>
+
+<section class="shelf" aria-label="Thread shelf" data-shelf><div class="stage" data-stage></div></section>
+<button class="ring" aria-label="Open thread" data-ring><svg viewBox="0 0 12 12"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor" /></svg></button>
+
+<div class="cap" aria-live="polite">
+  <div class="m title" data-c="title"></div>
+  <div class="m lbl sub" data-c="sub"></div>
+  <div class="m yr" data-c="yr"></div>
+</div>
+<button class="arrow l" aria-label="Previous thread" data-prev><svg viewBox="0 0 18 10"><path d="M5 1 L1 5 L5 9 M1 5 H17" /></svg></button>
+<button class="arrow r" aria-label="Next thread" data-next><svg viewBox="0 0 18 10"><path d="M13 1 L17 5 L13 9 M17 5 H1" /></svg></button>
+
+<footer class="foot">
+  <span class="lbl">© ThreadAtlas. Draft data: confirm with a gauge.</span>
+  <span class="lbl"><a href="/threads/" data-btn>Threads</a> / <a href="/gauge/" data-btn>Gauge</a></span>
+</footer>
+
+<div class="detail" role="dialog" aria-modal="true" aria-labelledby="d-title" data-detail>
+  <div class="band"><span class="logo" aria-hidden="true"><b>ThreadAtlas</b><i>Showcase</i></span></div>
+  <button class="box lbl close" data-close>Close</button>
+  <div class="dl">
+    <div class="m lbl sub"><span data-d="sub"></span></div>
+    <div class="m"><h2 id="d-title" data-d="title"></h2></div>
+    <div class="m lbl meta"><span data-d="meta"></span></div>
+    <div class="m"><p class="syn" data-d="syn"></p></div>
+    <div class="m"><p class="dnm" data-d="dnm"></p></div>
+    <div class="m"><a class="box lbl go" data-d="go" data-btn href="#">Open the full reference</a></div>
+  </div>
+  <div class="poster" aria-hidden="true">
+    <svg viewBox="0 0 474 900">
+      <defs>
+        <filter id="ink" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="3" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="120" xChannelSelector="R" yChannelSelector="G" /></filter>
+        <mask id="blots" maskUnits="userSpaceOnUse" x="-200" y="-200" width="874" height="1300">
+          <g filter="url(#ink)" fill="#fff" data-blots>
+            <circle cx="150" cy="330" r="0" data-delay="0" /><circle cx="340" cy="600" r="0" data-delay="120" /><circle cx="250" cy="120" r="0" data-delay="220" />
+            <circle cx="90" cy="760" r="0" data-delay="300" /><circle cx="400" cy="250" r="0" data-delay="360" /><circle cx="260" cy="860" r="0" data-delay="420" /><circle cx="230" cy="470" r="0" data-delay="180" />
+          </g>
+        </mask>
+      </defs>
+      <g mask="url(#blots)">
+        <rect width="474" height="900" fill="#f3efe6" />
+        <rect width="474" height="24" data-p="band" />
+        <text x="34" y="74" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" letter-spacing="2">A THREADATLAS SPECIMEN</text>
+        <text x="34" y="150" font-family="Source Serif 4 Variable, Georgia, serif" font-weight="600" font-size="66" data-p="title"></text>
+        <image x="24" y="190" width="426" height="640" preserveAspectRatio="xMidYMid meet" data-p="img" />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="cur" aria-hidden="true" data-cur><span class="o"></span><span class="d"></span><span class="x">OPEN</span></div>
+
+<script type="application/json" id="items" set:html={JSON.stringify({ items, start })} />
+<script>
+  type Item = { id: string; tab: string; short: string; spine: string; full: string; std: string; meta: string; summary: string; dnm: string[]; color: string; badge: string; rounded: boolean };
+  const { items, start } = JSON.parse(document.getElementById("items")!.textContent!) as { items: Item[]; start: number };
+  const N = items.length, COPIES = 3, TOTAL = N * COPIES;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const EASE = "cubic-bezier(.2,.8,.2,1)", SHEET = "cubic-bezier(.76,0,.18,1)";
+  const $ = <E extends Element>(s: string) => document.querySelector<E>(s)!;
+  const stage = $<HTMLElement>("[data-stage]"), shelf = $<HTMLElement>("[data-shelf]");
+  const ring = $<HTMLElement>("[data-ring]"), cur = $<HTMLElement>("[data-cur]");
+  const detail = $<HTMLElement>("[data-detail]");
+  const img = (id: string) => `/showcase/${id}.webp`;
+  items.forEach((it) => { const im = new Image(); im.src = img(it.id); });
+
+  // ---- build the tapes (three copies for an endless shelf) ----
+  const glyph = (rounded: boolean) => rounded
+    ? '<svg viewBox="0 0 40 14" aria-hidden="true"><path d="M0 12 Q5 0 10 12 T20 12 T30 12 T40 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+    : '<svg viewBox="0 0 40 14" aria-hidden="true"><path d="M0 12 L5 2 L10 12 L15 2 L20 12 L25 2 L30 12 L35 2 L40 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+  const tapes: { el: HTMLElement; sp: HTMLElement; cv: HTMLElement; v: number; i: number; lift: number; liftT: number }[] = [];
+  for (let v = 0; v < TOTAL; v++) {
+    const it = items[v % N];
+    const el = document.createElement("div");
+    el.className = "tape";
+    el.style.setProperty("--c", it.color);
+    el.innerHTML = `<div class="face sp">${glyph(it.rounded)}<span class="t">${it.spine}</span><span class="f"><span>THREADATLAS</span><span>${it.badge}</span></span></div>
+      <div class="face cv"><span class="k">A ThreadAtlas specimen</span><h3>${it.short}</h3><span class="img" style="background-image:url(${img(it.id)})"></span><span class="b"><span>${it.meta.split(" / ").slice(0, 2).join(" / ")}</span><span>${it.badge}</span></span></div>`;
+    stage.appendChild(el);
+    const t = { el, sp: el.children[0] as HTMLElement, cv: el.children[1] as HTMLElement, v, i: v % N, lift: 0, liftT: 0 };
+    el.addEventListener("pointerenter", () => (t.liftT = 1));
+    el.addEventListener("pointerleave", () => (t.liftT = 0));
+    el.addEventListener("click", () => onTapeClick(t));
+    tapes.push(t);
+  }
+
+  // ---- geometry from the real --H ----
+  let H = 0, ws = 0, d = 0, gap = 0, W = innerWidth;
+  function measure() {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;height:var(--H)";
+    document.body.appendChild(probe);
+    H = probe.getBoundingClientRect().height; probe.remove();
+    ws = (H * 142) / 840; d = (H * 474) / 900; gap = H * 0.03; W = innerWidth;
+    stage.style.setProperty("--ws", `${ws}px`); stage.style.setProperty("--d", `${d}px`);
+    moveIndicator();
+  }
+  const B = (r: number) => (Math.abs(r) < 1 ? (r + Math.sin(Math.PI * r) / Math.PI) / 2 : Math.sign(r) * 0.5);
+  const F = (r: number) => r * (ws + gap) + (d - ws + 1.6 * gap) * B(r);
+  const sstep = (x: number) => x * x * (3 - 2 * x);
+
+  // ---- state ----
+  let s = start + N, T = s, active = -1, isOpen = false, dragging = false;
+  let mx = W / 2, my = innerHeight / 2, cx = mx, cy = my, tiltX = 0, tiltY = 0, onCover = false;
+  const shelfY = () => shelf.getBoundingClientRect().top + shelf.offsetHeight / 2;
+  const rel = (v: number) => { let r = (v - s) % TOTAL; if (r > TOTAL / 2) r -= TOTAL; if (r < -TOTAL / 2) r += TOTAL; return r; };
+
+  function onTapeClick(t: (typeof tapes)[number]) {
+    if (suppressClick) return;
+    const r = rel(t.v);
+    if (Math.abs(r) < 0.5) openDetail(); else T = Math.round(T + r);
+  }
+
+  // ---- caption swap through masks ----
+  function swap(el: HTMLElement, text: string, dir: number) {
+    const span = document.createElement("span");
+    span.textContent = text;
+    el.appendChild(span);
+    if (reduce || el.children.length === 1) { [...el.children].forEach((c) => c !== span && c.remove()); return; }
+    span.animate([{ transform: `translateY(${dir * 105}%)` }, { transform: "translateY(0)" }], { duration: 650, easing: EASE, fill: "both" });
+    [...el.children].forEach((c) => {
+      if (c === span || (c as HTMLElement).dataset.leaving) return;
+      (c as HTMLElement).dataset.leaving = "1";
+      const a = c.animate([{ transform: getComputedStyle(c).transform === "none" ? "translateY(0)" : getComputedStyle(c).transform }, { transform: `translateY(${-dir * 105}%)` }], { duration: 650, easing: EASE, fill: "both" });
+      a.onfinish = () => c.remove();
+    });
+  }
+  function setActive(i: number, dir: number) {
+    active = i;
+    const it = items[i];
+    swap($("[data-c=title]"), it.short, dir);
+    swap($("[data-c=sub]"), `${it.full} / ${it.std}`, dir);
+    swap($("[data-c=yr]"), it.meta, dir);
+    moveIndicator();
+  }
+
+  // ---- tabs ----
+  const tabBtns = [...document.querySelectorAll<HTMLButtonElement>("[data-tab]")];
+  const ind = $<HTMLElement>("[data-ind]");
+  function moveIndicator() {
+    if (active < 0) return;
+    const b = tabBtns.find((x) => x.dataset.tab === items[active].tab)!;
+    tabBtns.forEach((x) => x.classList.toggle("on", x === b));
+    ind.style.width = `${b.offsetWidth}px`;
+    ind.style.transform = `translateX(${b.offsetLeft}px)`;
+  }
+  tabBtns.forEach((b) => b.addEventListener("click", () => {
+    const target = b.dataset.tab === "all" ? 0 : items.findIndex((it) => it.tab === b.dataset.tab);
+    let delta = (target - (Math.round(T) % N) + N) % N;
+    if (delta > N / 2) delta -= N;
+    T = Math.round(T) + delta;
+  }));
+
+  // ---- inputs ----
+  $("[data-prev]").addEventListener("click", () => (T = Math.round(T) - 1));
+  $("[data-next]").addEventListener("click", () => (T = Math.round(T) + 1));
+  ring.addEventListener("click", () => openDetail());
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen) closeDetail();
+    if (isOpen) return;
+    if (e.key === "ArrowLeft") T = Math.round(T) - 1;
+    if (e.key === "ArrowRight") T = Math.round(T) + 1;
+    if (e.key === "Enter" && document.activeElement === document.body) openDetail();
+  });
+  let wheelTimer = 0;
+  addEventListener("wheel", (e) => {
+    if (isOpen) return;
+    const dl = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    T += (dl / (ws + gap)) * 0.5;
+    clearTimeout(wheelTimer);
+    wheelTimer = window.setTimeout(() => (T = Math.round(T)), 160);
+  }, { passive: true });
+  let downX = 0, T0 = 0, pressing = false, suppressClick = false;
+  shelf.addEventListener("pointerdown", (e) => { pressing = true; downX = e.clientX; T0 = T; suppressClick = false; });
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY;
+    if (!pressing) return;
+    const dx = e.clientX - downX;
+    if (!dragging && Math.abs(dx) > 5) dragging = true;
+    if (dragging) T = T0 - dx / (ws + gap);
+  });
+  addEventListener("pointerup", () => {
+    if (dragging) { T = Math.round(T); suppressClick = true; setTimeout(() => (suppressClick = false), 0); }
+    pressing = false; dragging = false;
+  });
+
+  // ---- cursor states ----
+  document.querySelectorAll("button, a, [data-btn]").forEach((el) => {
+    el.addEventListener("pointerenter", () => cur.classList.add("btn"));
+    el.addEventListener("pointerleave", () => cur.classList.remove("btn"));
+  });
+
+  // ---- detail: sheet grows out of the cover; text rises; poster bleeds in ----
+  const masks = () => [...detail.querySelectorAll<HTMLElement>(".dl .m > *")];
+  const coverRect = () => tapes.reduce((best, t) => (Math.abs(rel(t.v)) < Math.abs(rel(best.v)) ? t : best)).cv.getBoundingClientRect();
+  let inkRaf = 0;
+  function openDetail() {
+    if (isOpen) return;
+    T = Math.round(T);
+    const it = items[((Math.round(T) % N) + N) % N];
+    $("[data-d=sub]").textContent = `${it.full} / ${it.std}`;
+    $("[data-d=title]").textContent = it.short;
+    $("[data-d=meta]").textContent = it.meta;
+    $("[data-d=syn]").textContent = it.summary;
+    $("[data-d=dnm]").textContent = it.dnm.length ? `Never mate it with ${it.dnm.join(", ")}.` : "Check the full page before you fit it.";
+    $<HTMLAnchorElement>("[data-d=go]").href = `/threads/${it.id}/#dnm`;
+    $("[data-p=title]").textContent = it.short.toUpperCase().slice(0, 12);
+    $("[data-p=title]").setAttribute("fill", it.color);
+    $("[data-p=band]").setAttribute("fill", it.color);
+    $("[data-p=img]").setAttribute("href", img(it.id));
+    const blots = [...document.querySelectorAll<SVGCircleElement>("[data-blots] circle")];
+    blots.forEach((c) => c.setAttribute("r", "0"));
+    const r = coverRect();
+    const ins = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+    isOpen = true;
+    detail.style.visibility = "visible";
+    detail.style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    const dur = reduce ? 1 : 1050;
+    detail.animate([{ clipPath: ins, transform: "rotate(-4.5deg)" }, { clipPath: "inset(0 0 0 0 round 0)", transform: "rotate(0)" }], { duration: dur, easing: SHEET, fill: "both" });
+    masks().forEach((el, k) => el.animate([{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], { duration: reduce ? 1 : 900, delay: reduce ? 0 : 620 + k * 75, easing: EASE, fill: "both" }));
+    const t0 = performance.now() + (reduce ? -5000 : 520);
+    cancelAnimationFrame(inkRaf);
+    const ink = (now: number) => {
+      blots.forEach((c) => {
+        const p = Math.min(1, Math.max(0, (now - t0 - Number(c.dataset.delay)) / 1250));
+        c.setAttribute("r", String(720 * (1 - Math.pow(1 - p, 3))));
+      });
+      if (now - t0 < 2400) inkRaf = requestAnimationFrame(ink);
+    };
+    inkRaf = requestAnimationFrame(ink);
+    cur.classList.remove("open", "spine");
+    ($("[data-close]") as HTMLElement).focus({ preventScroll: true });
+  }
+  function closeDetail() {
+    const r = coverRect();
+    const ins = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 3px)`;
+    const a = detail.animate([{ clipPath: "inset(0 0 0 0 round 0)", transform: "rotate(0)" }, { clipPath: ins, transform: "rotate(-4.5deg)" }], { duration: reduce ? 1 : 850, easing: SHEET, fill: "both" });
+    a.onfinish = () => { detail.style.visibility = "hidden"; detail.getAnimations({ subtree: true }).forEach((x) => x.cancel()); isOpen = false; };
+  }
+  $("[data-close]").addEventListener("click", closeDetail);
+
+  // ---- the loop ----
+  let last = performance.now();
+  function frame(now: number) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const k = reduce ? 1e3 : dragging ? 18 : 5.2;
+    s += (T - s) * (1 - Math.exp(-k * dt));
+    if (Math.abs(T - s) < 1e-4) s = T;
+    if (Math.abs(s - N * 1.5) > N * 4) { const shift = Math.round((s - N * 1.5) / N) * N; s -= shift; T -= shift; }
+    const a = ((Math.round(s) % N) + N) % N;
+    if (a !== active) setActive(a, Math.sign(T - s) || 1);
+
+    cx += (mx - cx) * (1 - Math.exp(-16 * dt)); cy += (my - cy) * (1 - Math.exp(-16 * dt));
+    cur.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    const sy = shelfY();
+    onCover = !isOpen && Math.abs(mx - W / 2) < 0.55 * d && Math.abs(my - sy) < 0.55 * H && Math.abs(T - s) < 0.3;
+    const tyT = onCover ? ((mx - W / 2) / (0.55 * d)) * 9 : ((mx - W / 2) / W) * 5;
+    const txT = onCover ? (-(my - sy) / (H / 2)) * 6 : 0;
+    tiltY += (tyT - tiltY) * (1 - Math.exp(-7 * dt)); tiltX += (txT - tiltX) * (1 - Math.exp(-7 * dt));
+    cur.classList.toggle("open", onCover);
+
+    let overSpine = false;
+    for (const t of tapes) {
+      const r = rel(t.v);
+      const x = F(r);
+      if (Math.abs(x) > W / 2 + 1.5 * d) { t.el.style.visibility = "hidden"; continue; }
+      t.el.style.visibility = "visible";
+      const o = sstep(Math.max(0, 1 - Math.abs(r)));
+      t.liftT = Math.abs(r) > 0.5 && t.el.matches(":hover") ? 1 : 0;
+      if (t.liftT) overSpine = true;
+      t.lift += (t.liftT - t.lift) * (reduce ? 1 : 1 - Math.exp(-12 * dt));
+      const ry = -90 * o + tiltY * o, rx = tiltX * o, rz = -4.5 * o;
+      const z = o * 0.2 * H, y = -o * 0.025 * H - t.lift * 0.045 * H;
+      t.el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      t.el.style.zIndex = String(Math.round(100 - Math.abs(r) * 4));
+      t.sp.style.setProperty("--shade", String(o * 0.55));
+      t.cv.style.setProperty("--shade", String((1 - o) * 0.5));
+    }
+    cur.classList.toggle("spine", overSpine && !onCover);
+
+    const rs = isOpen ? 0 : sstep(Math.max(0, 1 - Math.abs(T - s) * 3));
+    ring.style.left = `${W / 2 - 0.5 * d - 6}px`;
+    ring.style.top = `${sy + 0.36 * H}px`;
+    ring.style.transform = `scale(${rs})`;
+    requestAnimationFrame(frame);
+  }
+  addEventListener("resize", measure);
+  measure();
+  document.fonts?.ready.then(measure);
+  requestAnimationFrame(frame);
+</script>
+</body>
+</html>

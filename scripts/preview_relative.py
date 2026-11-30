@@ -22,6 +22,7 @@ for dp, _, fs in os.walk(root):
             s = open(p, encoding="utf-8").read()
             s = re.sub(r'(href|src)="/(?!/)([^"]*)"', lambda m: f'{m.group(1)}="{fix_url(m.group(2), prefix)}"', s)
             s = s.replace("`/threads/${", "`" + prefix + "threads/${").replace("}/`", "}/index.html`")
+            s = s.replace("`/showcase/${", "`" + prefix + "showcase/${").replace("}/#dnm`", "}/index.html#dnm`")
             if rel == "index.html":
                 # The preview host wraps the main page in its own document skeleton.
                 s = re.sub(r"<!DOCTYPE html>|<!doctype html>", "", s)

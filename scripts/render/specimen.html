@@ -1,0 +1,91 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c" width="760" height="1140"></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// ThreadAtlas specimen renderer: builds one thread from its data and renders it
+// on a transparent background. Driven by scripts/render-specimens.mjs.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+window.renderSpecimen = (spec) => {
+  const scene = new THREE.Scene();
+  scene.environment = envTex;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6156, 1.6));
+  const key = new THREE.DirectionalLight(0xffffff, 3); key.position.set(4, 6, 5); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xfff1dc, 1.4); fill.position.set(-3, 1, 6); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xbcd0ff, 1.6); rim.position.set(-5, 3, -4); scene.add(rim);
+
+  const R = 1;
+  const P = Math.min(0.6, Math.max(0.05, (spec.pitch / spec.od) * 2 * R));
+  const half = (spec.angle / 2) * Math.PI / 180;
+  const crest = spec.rounded ? 0 : spec.power ? 0.37 : 0.125;
+  const span = (1 - 2 * crest) / 2;
+  const depth = Math.min(0.28, spec.power ? 0.5 * P : (span * P) / Math.tan(half));
+  const prof = (ph) => {
+    ph = ((ph % 1) + 1) % 1;
+    let h;
+    if (ph < crest / 2 || ph > 1 - crest / 2) h = 1;
+    else if (ph < crest / 2 + span) h = 1 - (ph - crest / 2) / span;
+    else if (ph < crest / 2 + span + crest) h = 0;
+    else h = (ph - (crest / 2 + span + crest)) / span;
+    return spec.rounded ? 0.5 - 0.5 * Math.cos(Math.PI * h) : h;
+  };
+  // threaded length along y, from y0 to y1; taper exaggerated so it reads
+  const y0 = 0, y1 = spec.kind === "bolt" ? 3.4 : 2.1;
+  const taper = spec.tapered ? 0.06 : 0;
+  const U = 220, rows = Math.min(900, Math.ceil(((y1 - y0) / P) * 30));
+  const pos = [], idx = [];
+  for (let j = 0; j <= rows; j++) {
+    const y = y0 + ((y1 - y0) * j) / rows;
+    const run = Math.min(1, (y - y0) / (P * 1.2), (y1 - y) / (P * 0.8)); // run-out and chamfer
+    const rT = R - taper * (y - y0);
+    for (let i = 0; i <= U; i++) {
+      const u = (2 * Math.PI * i) / U;
+      const r = rT - depth * (1 - prof(y / P + u / (2 * Math.PI))) * Math.max(0, run) - (run < 0.25 ? (0.25 - run) * 0.3 : 0);
+      pos.push(r * Math.cos(u), y, r * Math.sin(u));
+      if (i < U && j < rows) { const k = j * (U + 1) + i; idx.push(k, k + 1, k + U + 1, k + 1, k + U + 2, k + U + 1); }
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+
+  const metal = spec.brass
+    ? new THREE.MeshStandardMaterial({ color: 0xd9a94e, metalness: 1, roughness: 0.28 })
+    : new THREE.MeshStandardMaterial({ color: 0xc9cfd6, metalness: 1, roughness: 0.26 });
+  const flat = metal.clone(); flat.flatShading = true; flat.roughness = 0.34;
+  const obj = new THREE.Group();
+  obj.add(new THREE.Mesh(g, metal));
+  const topR = R - taper * (y1 - y0) - depth;
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(topR, 64), metal); cap.rotation.x = -Math.PI / 2; cap.position.y = y1; obj.add(cap);
+  if (spec.kind === "bolt") {
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.95, 6), flat); head.position.y = -0.48; obj.add(head);
+    const wash = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.08, 64), metal); wash.position.y = -0.0; obj.add(wash);
+  } else {
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.1, 0.25, 64), metal); neck.position.y = -0.12; obj.add(neck);
+    const hex = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 0.95, 6), flat); hex.position.y = -0.72; obj.add(hex);
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 1.1, 64), metal); tube.position.y = -1.75; obj.add(tube);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.05, 12, 64), metal); lip.rotation.x = Math.PI / 2; lip.position.y = -2.3; obj.add(lip);
+  }
+  obj.rotation.set(0.08, spec.spin ?? 0.5, -0.12);
+  const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3());
+  obj.position.sub(c);
+  scene.add(obj);
+
+  const cam = new THREE.PerspectiveCamera(24, 760 / 1140, 0.1, 100);
+  const size = box.getSize(new THREE.Vector3());
+  const dist = (Math.max(size.y * 0.6, size.x * 0.95) / Math.tan((24 * Math.PI) / 360)) * 1.08;
+  cam.position.set(dist * 0.42, dist * 0.32, dist * 0.85); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.ready = true;
+</script>
