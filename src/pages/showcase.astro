@@ -43,6 +43,7 @@ const items = TABS.flatMap((tab) =>
         color: PAL[tab.id].c, pa: PAL[tab.id].a, pb: PAL[tab.id].b, tx: PAL[tab.id].tx,
         badge: BADGE[tab.id],
         rounded: /^rounded|rounded crest/i.test(t.core.crest_root ?? "") || t.core.angle_deg === 55,
+        angle: t.core.angle_deg,
       };
     }),
 );
@@ -100,11 +101,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     linear-gradient(90deg, rgba(0,0,0,.16), rgba(255,255,255,.35) 22%, rgba(255,255,255,0) 48%, rgba(0,0,0,.14)),
     linear-gradient(180deg, var(--pa), var(--pb));
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
-.sp svg { width: 62%; height: auto; }
+.sp .ang { display: grid; place-items: center; width: calc(var(--ws) * .62); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid currentColor;
+  font: 600 calc(var(--ws) * .19)/1 var(--sans); letter-spacing: -.02em; box-sizing: border-box; }
 .sp .t { writing-mode: vertical-rl; font: 600 calc(var(--ws) * .42)/1 var(--serif); letter-spacing: .02em; text-transform: uppercase; align-self: center; white-space: nowrap; overflow: hidden; max-height: 100%; }
 .sp .f { display: grid; justify-items: center; gap: 4px; }
-.sp .f span:first-child { font: 600 calc(var(--ws) * .13)/1 var(--sans); letter-spacing: .12em; }
-.sp .f span:last-child { font: 600 calc(var(--ws) * .12)/1 var(--sans); border: 1px solid currentColor; padding: 2px 3px; }
+.sp .f span:first-child { font: 600 calc(var(--ws) * .12)/1.15 var(--sans); letter-spacing: .06em; text-align: center; }
+.sp .f span:last-child { font: 600 calc(var(--ws) * .1)/1 var(--sans); border: 1px solid currentColor; padding: 2px 3px; max-width: 86%; box-sizing: border-box; overflow: hidden; text-overflow: clip; white-space: nowrap; }
 .cv { width: var(--d); left: calc(var(--d) / -2); transform: rotateY(90deg) translateZ(calc(var(--ws) / 2)); background: #fbf8f1; box-shadow: 0 34px 70px -26px rgba(60,40,10,.5);
   display: grid; grid-template-rows: auto auto 1fr auto; padding: calc(var(--d) * .07); box-sizing: border-box; color: var(--ink);
   background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, color-mix(in srgb, var(--pa) 55%, #fff) 0%, #fbf8f1 70%); }
@@ -139,7 +141,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .veil { position: fixed; inset: 0; z-index: 55; background: rgba(40,28,8,.3); visibility: hidden; }
 .veil.on { visibility: visible; }
 .detail { position: fixed; inset: 0; z-index: 60; visibility: hidden; display: grid; place-items: center; pointer-events: none; }
-.card { pointer-events: auto; position: relative; width: min(980px, 92vw); height: min(620px, 86vh); box-sizing: border-box; background: var(--sheet); border-radius: 14px;
+.card { pointer-events: auto; position: relative; width: min(980px, 92vw); height: min(620px, 86vh); box-sizing: border-box; border-radius: 14px;
+  /* engineering graph paper: 4 mm-style minor grid, a heavier line every fifth square */
+  background-color: #f7f9fc;
+  background-image:
+    linear-gradient(rgba(29,78,216,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(29,78,216,.16) 1px, transparent 1px),
+    linear-gradient(rgba(29,78,216,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(29,78,216,.07) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+  border: 1px solid rgba(29,78,216,.35);
   display: grid; grid-template-columns: 1.1fr .9fr; gap: 3vw; padding: 64px 48px 40px; box-shadow: 0 40px 90px -30px rgba(40,28,8,.55); overflow: hidden; }
 .card .close { position: absolute; left: 24px; top: 22px; }
 .dl { align-self: center; display: grid; gap: 18px; max-width: 520px; }
@@ -233,7 +243,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 <script type="application/json" id="items" set:html={JSON.stringify({ items, start })} />
 <script>
-  type Item = { id: string; tab: string; short: string; spine: string; pa: string; pb: string; tx: string; full: string; std: string; meta: string; summary: string; dnm: string[]; color: string; badge: string; rounded: boolean };
+  type Item = { id: string; tab: string; short: string; spine: string; angle: number; pa: string; pb: string; tx: string; full: string; std: string; meta: string; summary: string; dnm: string[]; color: string; badge: string; rounded: boolean };
   const { items, start } = JSON.parse(document.getElementById("items")!.textContent!) as { items: Item[]; start: number };
   const N = items.length, TOTAL = N; // one copy: the shelf has a start and an end
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -249,16 +259,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   items.forEach((it) => { const im = new Image(); im.src = img(it.id); });
 
   // ---- build the tapes (three copies for an endless shelf) ----
-  const glyph = (rounded: boolean) => rounded
-    ? '<svg viewBox="0 0 40 14" aria-hidden="true"><path d="M0 12 Q5 0 10 12 T20 12 T30 12 T40 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
-    : '<svg viewBox="0 0 40 14" aria-hidden="true"><path d="M0 12 L5 2 L10 12 L15 2 L20 12 L25 2 L30 12 L35 2 L40 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const tapes: { el: HTMLElement; sp: HTMLElement; cv: HTMLElement; v: number; i: number; lift: number; liftT: number }[] = [];
   for (let v = 0; v < TOTAL; v++) {
     const it = items[v % N];
     const el = document.createElement("div");
     el.className = "tape";
     el.style.setProperty("--c", it.color); el.style.setProperty("--pa", it.pa); el.style.setProperty("--pb", it.pb); el.style.setProperty("--tx", it.tx);
-    el.innerHTML = `<div class="face sp">${glyph(it.rounded)}<span class="t">${it.spine}</span><span class="f"><span>THREADATLAS</span><span>${it.badge}</span></span></div>
+    el.innerHTML = `<div class="face sp"><span class="ang">${it.angle}°</span><span class="t">${it.spine}</span><span class="f"><span>THREAD<br>ATLAS</span><span>${it.badge}</span></span></div>
       <div class="face cv"><span class="k">A ThreadAtlas specimen</span><h3>${it.short}</h3><span class="img" style="background-image:url(${img(it.id)})"></span><span class="b"><span>${it.meta.split(" / ").slice(0, 2).join(" / ")}</span><span>${it.badge}</span></span></div>`;
     stage.appendChild(el);
     const t = { el, sp: el.children[0] as HTMLElement, cv: el.children[1] as HTMLElement, v, i: v % N, lift: 0, liftT: 0 };
@@ -430,7 +437,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     };
     inkRaf = requestAnimationFrame(ink);
     cur.classList.remove("open", "spine");
-    ($("[data-close]") as HTMLElement).focus({ preventScroll: true });
+    // focus for keyboard and screen-reader users, without a focus ring after a mouse click
+    ($("[data-close]") as HTMLElement).focus({ preventScroll: true, focusVisible: false } as FocusOptions);
   }
   function closeDetail() {
     if (!isOpen) return;
