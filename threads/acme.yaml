@@ -40,7 +40,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ASME B1.5 Acme Screw Threads", edition: "add edition" }
   unverified_fields: []

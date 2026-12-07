@@ -47,7 +47,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "SAE J512 Automotive Tube Fittings", edition: "add edition" }
   unverified_fields: []

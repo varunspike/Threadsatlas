@@ -40,7 +40,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ISO 2904 ISO metric trapezoidal screw threads - Basic dimensions", edition: "add edition" }
     - { title: "IS 7008 (verify title and edition)" }

@@ -67,7 +67,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ISO 8434-1 Metallic tube connections for fluid power and general use - 24° cone connectors", edition: "add edition" }
     - { title: "DIN 2353 Compression fittings with cutting ring (verify status)" }

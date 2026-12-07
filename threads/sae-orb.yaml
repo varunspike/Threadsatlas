@@ -54,7 +54,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "SAE J1926 Connections for General Use and Fluid Power - Ports and Stud Ends with ASME B1.1 Threads and O-Ring Sealing", edition: "add edition" }
     - { title: "ISO 11926", edition: "add edition" }

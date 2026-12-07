@@ -45,10 +45,10 @@ extras:
     - "Check the gauge dial or datasheet first: many state the connection (e.g. G1/2 B or 1/2 NPT)."
     - "Measure OD and pitch; look for taper on the stem."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun"
   sources:
     - { title: "EN 837-1 Pressure gauges - Bourdon tube pressure gauges", edition: "add edition" }
     - { title: "EN 837-3 Pressure gauges - Diaphragm and capsule pressure gauges", edition: "add edition" }
-  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.seal_mechanism]
+  unverified_fields: []

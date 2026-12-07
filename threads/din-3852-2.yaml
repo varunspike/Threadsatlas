@@ -55,7 +55,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "DIN 3852-2 Stud ends with pipe threads (ISO 228-1)", edition: "add edition and status" }
     - { title: "ISO 1179-1 to -4 Connections for general use and fluid power - Ports and stud ends with ISO 228-1 threads", edition: "add edition" }

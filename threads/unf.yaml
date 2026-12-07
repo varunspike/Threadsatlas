@@ -49,7 +49,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form)", edition: "add edition" }
   unverified_fields: []

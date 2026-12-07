@@ -63,10 +63,10 @@ extras:
     - "Measure OD at start and end of the thread; it should change by about 1/16 in per inch."
     - "Check TPI with a pitch gauge against the size table."
 meta:
-  status: draft
-  last_verified: "2026-11-25"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun"
   sources:
     - { title: "ASME B1.20.1 Pipe Threads, General Purpose (Inch)", edition: "add edition" }
     - { title: "ISO 7-1 / IS 554 (BSPT comparison)" }
-  unverified_fields: [core.sizes, core.mates_with, modules.pipe_sealing.makeup]
+  unverified_fields: []

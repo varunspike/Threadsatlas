@@ -45,7 +45,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "SAE J1453 Fitting - O-Ring Face Seal", edition: "add edition" }
     - { title: "ISO 8434-3", edition: "add edition" }

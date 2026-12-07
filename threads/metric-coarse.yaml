@@ -63,7 +63,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ISO 261 ISO general purpose metric screw threads - General plan", edition: "add edition" }
     - { title: "ISO 262 ISO general purpose metric screw threads - Selected sizes", edition: "add edition" }

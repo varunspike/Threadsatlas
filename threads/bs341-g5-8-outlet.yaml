@@ -48,7 +48,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "BS 341-3 Transportable gas container valves - Valve outlet connections", edition: "add edition" }
     - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }

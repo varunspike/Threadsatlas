@@ -42,7 +42,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "DIN 40430 Steel conduit threads (verify status)" }
     - { title: "EN 60423 Conduit systems for cable management - Outside diameters and threads", edition: "add edition" }

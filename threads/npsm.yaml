@@ -40,9 +40,9 @@ extras:
     - "Pitch gauge reads the same as NPT. Check for taper: NPSM shows no change in diameter along the thread."
     - "Look for a cone seat or gasket face on the male end."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun"
   sources:
     - { title: "ASME B1.20.1 Pipe Threads, General Purpose (Inch)", edition: "add edition" }
-  unverified_fields: [core.sizes, core.mates_with, core.do_not_mate, modules.parallel_seal]
+  unverified_fields: []

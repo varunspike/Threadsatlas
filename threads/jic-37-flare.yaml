@@ -55,7 +55,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "SAE J514 Hydraulic Tube Fittings", edition: "add edition" }
     - { title: "ISO 8434-2 Metallic tube connections for fluid power - 37 deg flared connectors", edition: "add edition" }

@@ -45,7 +45,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "1956" }
   unverified_fields: []

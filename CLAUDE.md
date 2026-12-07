@@ -44,7 +44,7 @@ Optional later: photo analysis with a coin/card for scale, strictly as suggestio
 
 ## Current state
 - `schema/thread.schema.yaml`: JSON Schema (in YAML) with family rules (pipe needs pipe_sealing or parallel_seal; fastener needs the fastener module).
-- `threads/*.yaml`: 25 entries. Owner review 2026-12-07: 21 `reviewed` (reviewer Varun Spike); 4 not approved and fixed, awaiting his re-check (NPSM, NPT, JIS 30°, EN 837), still `draft`. Sizes may carry their own `angle_deg` (EN 837 metric sizes are 60°) and `core.angle_note` explains it. Pipe: NPT, NPTF, BSPT, BSPP, NPSM. Fastener: ISO metric coarse, ISO metric fine, UNC, UNF, BSW, BSF. Ports: SAE ORB, ISO 6149, DIN 3852-2 / ISO 1179. Flare: JIC 37°, SAE 45°, JIS 30°. Compression: 24° cone (DIN 2353 / ISO 8434-1). Face seal: ORFS. Gauge: EN 837. Power screw: Acme, metric trapezoidal. Gas cylinder: BS 341 G5/8 outlet, DIN 477 W21.8x1/14. Conduit: PG.
+- `threads/*.yaml`: 25 entries. Owner review 2026-12-07: all 25 `reviewed` (reviewer shown as "Varun"; the 4 fixed ones, NPSM, NPT, JIS 30° and EN 837, were re-checked and approved). Sizes may carry their own `angle_deg` (EN 837 metric sizes are 60°) and `core.angle_note` explains it. Pipe: NPT, NPTF, BSPT, BSPP, NPSM. Fastener: ISO metric coarse, ISO metric fine, UNC, UNF, BSW, BSF. Ports: SAE ORB, ISO 6149, DIN 3852-2 / ISO 1179. Flare: JIC 37°, SAE 45°, JIS 30°. Compression: 24° cone (DIN 2353 / ISO 8434-1). Face seal: ORFS. Gauge: EN 837. Power screw: Acme, metric trapezoidal. Gas cylinder: BS 341 G5/8 outlet, DIN 477 W21.8x1/14. Conduit: PG.
 - Size rows may carry `stress_area_mm2` and `tap_drill_mm`. Stress areas are calculated (metric As = π/4 (d − 0.9382P)²; inch As = 0.7854 (d − 0.9743/n)²); tap drills are the usual workshop sizes (d − P, with M8 6.8 and M12 10.2). Say so on the page.
 - `do_not_mate.thread` may be a slug or a plain name; a plain name (contains a space) is shown as text without "no page yet" and is left out of the home page pairs.
 - Schema has a `connection` module (seal mechanism, seal location, seat angle, holding thread, checks) required for families `hydraulic_port`, `flare`, `compression`, `face_seal`, `gauge_connection`, `gas_cylinder`. Use it whenever the thread only holds the joint and something else seals.
@@ -70,7 +70,7 @@ Think of the site as a house tour. Home = the entrance: one headline, the search
 - Remove `/coverage/` (src/pages/coverage.astro) and its nav link in `Base.astro`; it is noindex until then.
 - Lawyer review of the safety and disclaimer wording.
 - Content licence for the data (CC BY or CC BY-SA) and a LICENSE note for content.
-- Reviewer sign-off: pages stay "Draft" until `meta.reviewer` is set.
+- Reviewer sign-off: done for all 25 (07/12/2026). New threads stay "Draft" until reviewed. Thread pages show "Last reviewed DD/MM/YYYY" at the top (dates stored as YYYY-MM-DD).
 - Cloudflare Pages: build `npm run build`, output `dist`.
 
 ## Data caveats (verify before publishing)

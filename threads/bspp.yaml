@@ -51,7 +51,7 @@ extras:
 meta:
   status: reviewed
   last_verified: "2026-12-07"
-  reviewer: "Varun Spike"
+  reviewer: "Varun"
   sources:
     - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
     - { title: "IS 2643 (verify)" }

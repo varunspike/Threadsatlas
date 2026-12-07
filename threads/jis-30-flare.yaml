@@ -48,9 +48,9 @@ extras:
   notes:
     - "Japanese drawings use PF for parallel G threads and PT for tapered (R) threads."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun"
   sources:
     - { title: "JIS B 8363 Hydraulic hose fittings (verify)", edition: "add edition" }
-  unverified_fields: [core.standards, core.sizes, core.do_not_mate]
+  unverified_fields: []
