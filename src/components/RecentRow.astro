@@ -1,0 +1,27 @@
+---
+// "Pick up where you left off" (same storage as the live home page).
+const { base = "/" } = Astro.props;
+---
+<section class="recent rd-recent" data-recent hidden aria-labelledby="recent-title">
+  <h2 id="recent-title" class="recent-title">Pick up where you left off</h2>
+  <ul class="recent-list" data-recent-list data-base={base}></ul>
+</section>
+<script>
+  try {
+    const list = JSON.parse(localStorage.getItem("ta-recent") ?? "[]") as { s: string; n: string }[];
+    const wrap = document.querySelector<HTMLElement>("[data-recent]");
+    const ul = document.querySelector<HTMLUListElement>("[data-recent-list]");
+    if (wrap && ul && list.length) {
+      for (const r of list.slice(0, 6)) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.className = "leaf leaf-done";
+        a.href = r.s === "npt" ? `${ul.dataset.base}npt/` : `/threads/${r.s}/`;
+        a.textContent = r.n;
+        li.append(a);
+        ul.append(li);
+      }
+      wrap.hidden = false;
+    }
+  } catch {}
+</script>

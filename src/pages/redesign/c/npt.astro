@@ -1,0 +1,82 @@
+---
+// Design C thread page: an editorial spread. The specimen render stays on the
+// left while the reference scrolls on the right; an index of sections sits
+// under the profile, and the round menu button follows.
+import Redesign from "../../../layouts/Redesign.astro";
+import ThreadSections from "../../../components/ThreadSections.astro";
+import LiveProfile from "../../../components/LiveProfile.astro";
+import { getThread, threads, FAMILY_LABELS } from "../../../lib/threads.js";
+import { figuresFor, tocFor } from "../../../lib/rd.js";
+import "../../../styles/rd-c.css";
+
+const thread = getThread("npt");
+const { core, meta } = thread;
+const dmy = (iso) => String(iso).split("-").reverse().join("/");
+const figs = figuresFor(thread);
+const toc = tocFor(thread);
+const [short, expanded] = [core.name.split(" (")[0], (core.name.match(/\((.*)\)/) ?? [])[1]];
+const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.some((t) => t.core.slug === d.thread))?.thread;
+---
+<Redesign design="c" title={core.name} description={core.summary} page="thread">
+  <article class="rd-thread c-thread">
+    <aside class="c-th-plate" aria-hidden="true">
+      <div class="c-th-plate-in" data-parallax>
+        <img src={`/showcase/${core.slug}.webp`} alt="" width="461" height="705" />
+      </div>
+      <p class="c-th-plate-cap">{FAMILY_LABELS[core.family]}</p>
+    </aside>
+
+    <div class="c-th-main">
+      <header class="c-th-head">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/threads/">All threads</a><span aria-hidden="true">/</span><a href={`/threads/#fam-${core.family}`}>{FAMILY_LABELS[core.family]}</a>
+        </nav>
+        <h1 class="c-th-title" aria-label={core.name}>
+          <span class="c-line"><span>{short}</span></span>
+          {expanded && <span class="c-line c-it"><span>({expanded})</span></span>}
+        </h1>
+        {core.aliases?.length > 0 && <p class="aliases" data-reveal>Also called {core.aliases.join(", ")}</p>}
+        <p class="c-th-sum" data-reveal>{core.summary}</p>
+        <p class={`status status-${meta.status}`} data-reveal>
+          {meta.status === "draft" ? "Draft. Not yet reviewed." : `Last reviewed ${dmy(meta.last_verified)}`}
+        </p>
+      </header>
+
+      <dl class="c-figs">
+        {figs.map((f, i) => (
+          <div class="c-fig" data-reveal style={`--i:${i}`}>
+            <dt>{f.k}</dt>
+            <dd class:list={["c-fig-v", { "c-fig-text": f.text }]}>{f.v}</dd>
+            {f.sub && <dd class="c-fig-s">{f.sub}</dd>}
+          </div>
+        ))}
+      </dl>
+
+      <section class="c-th-profile" aria-label="Profile at size" data-reveal>
+        <LiveProfile thread={thread} id="c-lp" />
+        <p class="c-links">
+          <a href={`/gauge/?t=${core.slug}`}>Hold your part to this thread at life size</a>
+          {lookalike && <a href={`/compare/?a=${core.slug}&b=${lookalike}`}>Compare with its look-alike</a>}
+        </p>
+      </section>
+
+      <nav class="c-toc" aria-label="On this page" data-toc>
+        <p class="c-toc-h">On this page</p>
+        <ol>{toc.map(([id, label], i) => <li><a href={`#${id}`}><span>{String(i + 1).padStart(2, "0")}</span>{label}</a></li>)}</ol>
+      </nav>
+
+      <div class="c-sections thread">
+        <ThreadSections thread={thread} />
+      </div>
+    </div>
+  </article>
+  <button type="button" class="c-fab on" slot="after" data-menu-toggle aria-label="Menu"><span>Menu</span></button>
+</Redesign>
+
+<script is:inline define:vars={{ slug: core.slug, name: core.name.split(" (")[0] }}>
+  try {
+    const list = JSON.parse(localStorage.getItem("ta-recent") || "[]").filter((r) => r.s !== slug);
+    list.unshift({ s: slug, n: name });
+    localStorage.setItem("ta-recent", JSON.stringify(list.slice(0, 6)));
+  } catch (e) {}
+</script>

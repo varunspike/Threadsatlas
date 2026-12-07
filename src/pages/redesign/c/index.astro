@@ -1,0 +1,106 @@
+---
+// Design C: Specimen Catalogue. Motion after ad.boutique: an intro curtain,
+// a dark hero with sans and serif-italic headline lines rising, smooth scroll,
+// a catalogue of every thread's specimen render with a round "Open" bubble
+// that follows the cursor, and a floating round menu button.
+import Redesign from "../../../layouts/Redesign.astro";
+import Search from "../../../components/Search.astro";
+import Comparator from "../../../components/Comparator.astro";
+import DoorGlyph from "../../../components/DoorGlyph.astro";
+import RecentRow from "../../../components/RecentRow.astro";
+import { threads, FAMILY_LABELS, shortName } from "../../../lib/threads.js";
+import { industries } from "../../../lib/catalog.js";
+import { doors, hrefFor, cardLine } from "../../../lib/rd.js";
+import { profileEdge, isRounded } from "../../../lib/drawing.js";
+import "../../../styles/rd-c.css";
+const mini = (c) => {
+  const half = ((c.angle_deg / 2) * Math.PI) / 180;
+  const flat = c.family === "power_screw" ? 0.37 : 1 / 8;
+  return profileEdge({ x0: 0, teeth: 6, pitch: 20, angle: c.angle_deg, rootY: 30 + (flat * 20) / (2 * Math.tan(half)), rounded: isRounded(c), flat, taper: c.geometry === "tapered" ? -0.05 : 0 }).d;
+};
+
+const base = "/redesign/c/";
+const D = doors(threads, industries);
+// catalogue order: pipe first (the site's edge), then the rest by family
+const order = ["pipe", "hydraulic_port", "flare", "compression", "face_seal", "gauge_connection", "gas_cylinder", "fastener", "power_screw", "conduit", "other"];
+const cards = [...threads].sort((a, b) => order.indexOf(a.core.family) - order.indexOf(b.core.family));
+---
+<Redesign design="c" title="ThreadAtlas">
+  <div class="c-intro" slot="intro" aria-hidden="true">
+    <p class="c-intro-mark">{"ThreadAtlas".split("").map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</p>
+    <span class="c-intro-line"></span>
+  </div>
+
+  <section class="c-hero" aria-labelledby="hero-title">
+    <div class="c-hero-img" data-parallax aria-hidden="true">
+      <img src="/showcase/npt.webp" alt="" width="461" height="705" fetchpriority="high" />
+    </div>
+    <div class="rd-wrap c-hero-in">
+      <h1 id="hero-title" class="c-title">
+        <span class="c-line"><span>Know the thread</span></span>
+        <span class="c-line c-it"><span>before it meets the fitting.</span></span>
+      </h1>
+      <p class="c-lead" data-reveal>A free reference for pipe, fitting and fastener threads, and the look-alikes that cause leaks.</p>
+    </div>
+  </section>
+
+  <div class="rd-wrap c-search-wrap">
+    <div class="c-search" data-reveal><Search /></div>
+    <RecentRow base={base} />
+  </div>
+
+  <section class="rd-wrap c-cat" aria-labelledby="cat-title">
+    <div class="c-cat-head">
+      <h2 id="cat-title" class="c-h2" data-reveal><a href="/threads/">{D[2].title}</a></h2>
+      <p class="c-cat-line" data-reveal>{D[2].line}</p>
+    </div>
+    <ul class="c-grid" data-cursor="Open">
+      {cards.map((t, i) => (
+        <li class="c-card" data-reveal style={`--i:${i % 3}`}>
+          <a href={hrefFor(t.core.slug, base)}>
+            <span class={`c-card-img c-fam-${t.core.family}`}>
+              <img src={`/showcase/${t.core.slug}.webp`} alt="" width="461" height="705" loading="lazy" decoding="async" />
+              <span class="c-ang" aria-hidden="true">{t.core.angle_deg}°</span>
+              <svg class="c-mini" viewBox="0 0 120 34" aria-hidden="true"><path d={mini(t.core)} /></svg>
+              <span class="c-chip">{cardLine(t)}</span>
+            </span>
+            <span class="c-card-n">{shortName(t)}</span>
+            <span class="c-card-f">{FAMILY_LABELS[t.core.family]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="rd-wrap c-cmp" data-reveal>
+    <Comparator />
+  </section>
+
+  <section class="rd-wrap c-doors" aria-labelledby="register-title">
+    <h2 id="register-title" class="c-h2" data-reveal>Where would you like to start?</h2>
+    <ul class="c-door-list">
+      {D.map((d, i) => (
+        <li data-reveal>
+          <a class="c-door" href={d.href}>
+            <span class="c-door-i">{String(i + 1).padStart(2, "0")}</span>
+            <span class="c-door-t">{d.title}</span>
+            <span class="c-door-l">{d.line}</span>
+            <DoorGlyph glyph={d.glyph} cls="c-door-glyph" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <button type="button" class="c-fab" slot="after" data-menu-toggle aria-label="Menu"><span>Menu</span></button>
+</Redesign>
+
+<script>
+  const d = document.documentElement;
+  if (d.classList.contains("rd-intro")) (window as any).__finishIntro?.(1250);
+  // the round menu button appears once the header has scrolled away
+  const fab = document.querySelector<HTMLElement>(".c-fab");
+  const onScroll = () => fab?.classList.toggle("on", scrollY > innerHeight * 0.6);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+</script>

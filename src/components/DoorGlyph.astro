@@ -1,0 +1,27 @@
+---
+// The three home "door" drawings (same as the live home page).
+const { glyph, cls = "door-glyph" } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 120 64" aria-hidden="true">
+  {glyph === "caliper" && (
+    <g>
+      <path d="M8 14 H112 V24 H8 Z" />
+      <path d="M16 24 V50 L26 50 V24" />
+      <path d="M70 24 V50 L80 50 V24" />
+      <path d="M20 14 V8 M30 14 V10 M40 14 V8 M50 14 V10 M60 14 V8 M70 14 V10 M80 14 V8 M90 14 V10 M100 14 V8" class="thin" />
+    </g>
+  )}
+  {glyph === "map" && (
+    <g>
+      <circle cx="14" cy="14" r="5" /><circle cx="14" cy="32" r="5" /><circle cx="14" cy="50" r="5" />
+      <rect x="82" y="8" width="30" height="12" rx="2" /><rect x="82" y="26" width="30" height="12" rx="2" /><rect x="82" y="44" width="30" height="12" rx="2" />
+      <path d="M19 14 C50 14 50 14 82 14 M19 14 C50 14 50 32 82 32 M19 32 C50 32 50 50 82 50 M19 50 C50 50 50 14 82 14" class="thin" />
+    </g>
+  )}
+  {glyph === "profile" && (
+    <g>
+      <path d="M4 44 L14 20 L24 44 L34 20 L44 44 L54 20 L64 44 L74 20 L84 44 L94 20 L104 44 L114 20" />
+      <path d="M4 54 H116" class="thin dash" />
+    </g>
+  )}
+</svg>

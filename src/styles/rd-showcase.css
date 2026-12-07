@@ -1,0 +1,64 @@
+/* Showcase restyles for the redesign prototypes. Only applies when the page
+   carries data-design (the live /showcase/ has none, so it is unchanged). */
+
+/* ---------- A: Blueprint Night ---------- */
+html[data-design="a"] { --paper: #071327; --sheet: #0b1a33; --ink: #e2e9f3; --muted: #93a4bd; --cobalt: #6f9bff; --rule: rgba(226,233,243,.55); color-scheme: dark; }
+html[data-design="a"], html[data-design="a"] body { background: radial-gradient(110% 80% at 50% 42%, #10264a 0%, #0a1830 50%, #050d1c 100%) fixed; }
+html[data-design="a"] .grain { mix-blend-mode: screen; opacity: .25; }
+html[data-design="a"] .ledge { height: 2px; background: linear-gradient(90deg, transparent, #6f9bff 15%, #6f9bff 85%, transparent); box-shadow: none; }
+html[data-design="a"] .ledge::after { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: rgba(111,155,255,.25); }
+html[data-design="a"] .cv { background-color: #0b1a33; color: #e2e9f3; box-shadow: 0 34px 70px -26px rgba(0,0,0,.7);
+  background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, color-mix(in srgb, var(--pb) 30%, #0b1a33) 0%, #0b1a33 70%); }
+html[data-design="a"] .exit { background: #e2e9f3; color: #071327; }
+html[data-design="a"] .exit:hover { background: var(--cobalt); color: #071327; }
+html[data-design="a"] .tabs button.on { color: #071327; }
+html[data-design="a"] .ring { background: rgba(7,19,39,.75); }
+html[data-design="a"] .cur .o { border-color: #e2e9f3; } html[data-design="a"] .cur .d { background: #e2e9f3; }
+html[data-design="a"] .cur.open .x { color: #071327; }
+html[data-design="a"] .veil { background: rgba(2,8,20,.55); }
+html[data-design="a"] .card { background-color: #0b1a33; color: #e2e9f3; border-color: rgba(111,155,255,.45); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8);
+  background-image: linear-gradient(rgba(111,155,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(111,155,255,.22) 1px, transparent 1px), linear-gradient(rgba(111,155,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(111,155,255,.08) 1px, transparent 1px); }
+html[data-design="a"] .dl .dnm { color: #ff9a8c; }
+html[data-design="a"] .logo { color: #e2e9f3; }
+
+/* ---------- B: Open Sheet ---------- */
+html[data-design="b"] { --paper: #f5f7f9; --ink: #0f1e38; --muted: #56657c; --cobalt: #1d4ed8; --rule: rgba(15,30,56,.3); }
+html[data-design="b"], html[data-design="b"] body { background: linear-gradient(180deg, #cfdcf7 0%, #e6edfb 38%, #f5f7f9 70%, #ffffff 100%) fixed; }
+html[data-design="b"] .grain { display: none; }
+html[data-design="b"] .ledge { height: 18px; border-radius: 999px; left: 4vw; right: 4vw; background: linear-gradient(180deg, #ffffff, #e8eefc); box-shadow: 0 22px 40px -18px rgba(29,78,216,.35); }
+html[data-design="b"] .tabs { gap: 6px; }
+html[data-design="b"] .tabs button { border-radius: 999px; margin: 0; border-color: rgba(15,30,56,.18); background: none; }
+html[data-design="b"] .tabs button:not(.on) { background: rgba(255,255,255,.6); }
+html[data-design="b"] .tabs .ind { border-radius: 999px; }
+html[data-design="b"] .cap .title { font: 400 38px/1.08 var(--serif); letter-spacing: -.02em; }
+html[data-design="b"] .exit { background: #fff; color: var(--ink); box-shadow: 0 6px 20px -8px rgba(15,30,56,.3); }
+html[data-design="b"] .exit:hover { background: var(--cobalt); color: #fff; }
+html[data-design="b"] .face { border-radius: 6px; }
+html[data-design="b"] .cv { background-color: #ffffff; background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, #e8eefc 0%, #ffffff 70%); box-shadow: 0 40px 70px -30px rgba(29,78,216,.45); }
+html[data-design="b"] .veil { background: rgba(207,220,247,.55); backdrop-filter: blur(6px); }
+html[data-design="b"] .card { border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(29,78,216,.45); }
+html[data-design="b"] .box { border-radius: 999px; }
+html[data-design="b"] .logo { color: var(--ink); }
+
+/* ---------- C: Specimen Catalogue ---------- */
+html[data-design="c"] { --paper: #f5f7f9; --ink: #0f1e38; --muted: #56657c; --cobalt: #1d4ed8; --rule: rgba(15,30,56,.85); }
+html[data-design="c"], html[data-design="c"] body { background: #eef2f6; }
+html[data-design="c"] .grain { opacity: .35; }
+html[data-design="c"] .ledge { height: 2px; background: var(--ink); box-shadow: none; }
+html[data-design="c"] .tabs { gap: 18px; }
+html[data-design="c"] .tabs button { border: 0; margin: 0; padding: 0 2px; }
+html[data-design="c"] .tabs .ind { height: 2px; top: 23px; }
+html[data-design="c"] .tabs button.on { color: var(--cobalt); }
+html[data-design="c"] .cap .title { font: 600 34px/1.05 var(--sans); letter-spacing: -.03em; }
+html[data-design="c"] .cap .sub { font: italic 400 19px/1.2 var(--serif); letter-spacing: 0; text-transform: none; }
+html[data-design="c"] .exit { background: var(--cobalt); }
+html[data-design="c"] .exit:hover { background: var(--ink); }
+html[data-design="c"] .face { border-radius: 0; }
+html[data-design="c"] .cv { background-color: #ffffff; background-image: linear-gradient(180deg, var(--ink) 0 calc(var(--d) * .035), transparent 0); box-shadow: 0 30px 60px -30px rgba(15,30,56,.5); }
+html[data-design="c"] .cv h3 { font-family: var(--sans); letter-spacing: -.04em; text-transform: none; }
+html[data-design="c"] .card { border-radius: 0; border-color: var(--ink); }
+html[data-design="c"] .dl h2 { font: 600 clamp(40px, 5vw, 76px)/1 var(--sans); letter-spacing: -.04em; }
+html[data-design="c"] .dl .syn { font-style: italic; }
+html[data-design="c"] .ring { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+html[data-design="c"] .logo { color: var(--ink); }
+html[data-design="c"] .logo b { font-family: var(--sans); letter-spacing: -.02em; }

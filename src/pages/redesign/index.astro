@@ -1,0 +1,19 @@
+---
+// Private chooser for the three redesign prototypes (not linked from the site).
+import Base from "../../layouts/Base.astro";
+import { DESIGNS } from "../../lib/rd.js";
+---
+<Base title="Redesign directions" noindex>
+  <section class="sheet-head">
+    <h1 class="display thread-title">Three redesign directions</h1>
+    <p class="lead">Each one keeps the content, logo and colours. Open the home page, the NPT page and the Showcase in each.</p>
+  </section>
+  <ul class="plain">
+    {Object.entries(DESIGNS).map(([k, d]) => (
+      <li>
+        <strong>{k.toUpperCase()}. {d.name}</strong> <span class="muted">(motion after {d.ref})</span><br />
+        <a href={`/redesign/${k}/`}>Home</a> · <a href={`/redesign/${k}/npt/`}>NPT page</a> · <a href={`/redesign/${k}/showcase/`}>Showcase</a>
+      </li>
+    ))}
+  </ul>
+</Base>

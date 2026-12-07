@@ -1,0 +1,29 @@
+// Geometry for the size picker profile (redesign prototypes). Used at build
+// time for the first size and in the browser when the reader picks another.
+// One scale per thread (px per mm), so a finer pitch shows more teeth.
+import { profileEdge } from "./drawing.js";
+
+export const LP = { W: 1200, H: 320, root: 246, floor: 300 };
+
+export function lpScale(maxPitch, angle) {
+  const half = ((angle / 2) * Math.PI) / 180;
+  return Math.min(LP.W / (5 * maxPitch), 190 / (maxPitch / (2 * Math.tan(half))));
+}
+
+/** Path, body and pitch-dimension geometry for one size. */
+export function lpGeometry({ pitch, angle, rounded, tapered, power, scale }) {
+  const p = pitch * scale;
+  const half = ((angle / 2) * Math.PI) / 180;
+  const flat = power ? 0.37 : 1 / 8;
+  const rootY = LP.root + (flat * p) / (2 * Math.tan(half));
+  const x0 = -p / 2;
+  const teeth = Math.ceil((LP.W - x0) / p) + 1;
+  const e = profileEdge({ x0, teeth, pitch: p, angle, rootY, rounded, taper: tapered ? -0.03 : 0, flat });
+  const xEnd = x0 + teeth * p;
+  const body = `${e.d} L ${xEnd} ${LP.floor} L ${x0} ${LP.floor} Z`;
+  // pitch dimension between two crests near the middle
+  const k = Math.max(1, Math.floor(e.apexes.crest.length / 2) - 1);
+  const [c1, c2] = [e.apexes.crest[k], e.apexes.crest[k + 1]];
+  const dimY = Math.min(c1[1], c2[1]) - 26;
+  return { d: e.d, body, c1, c2, dimY };
+}

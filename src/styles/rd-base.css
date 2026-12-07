@@ -1,0 +1,139 @@
+/* Shared shell for the redesign prototypes. Each design file (rd-a/b/c.css)
+   restyles these pieces; tokens come from global.css so light and dark both work. */
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+:root { --rd-head-h: 4rem; --rd-ease: cubic-bezier(.2, .8, .2, 1); --rd-ease-io: cubic-bezier(.76, 0, .24, 1); --rd-max: 84rem; --rd-g: clamp(1rem, 4vw, 2.5rem); }
+body { overflow-x: clip; }
+.rd-wrap { width: 100%; max-width: var(--rd-max); margin-inline: auto; padding-inline: var(--rd-g); }
+
+/* ---------- header ---------- */
+.rd-head { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: transform .45s var(--rd-ease), border-color .3s, background-color .3s; }
+.rd-head.is-scrolled { border-bottom-color: var(--rule); }
+.rd-head.is-hidden { transform: translateY(-100%); }
+.rd-head-in { max-width: var(--rd-max); margin-inline: auto; padding-inline: var(--rd-g); height: var(--rd-head-h); display: flex; align-items: center; gap: 1.5rem; }
+.rd-brand { flex: none; }
+.rd-nav { display: flex; align-items: center; gap: 0.25rem 1.4rem; margin-right: auto; }
+.rd-nav > a, .rd-navbtn, .rd-nav .tmenu-btn { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.98rem; min-height: 2.75rem; display: inline-flex; align-items: center; gap: 0.3rem; background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+.rd-nav > a:hover, .rd-navbtn:hover { color: var(--line); }
+.rd-navbtn svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform .2s; }
+.rd-navbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.rd-nav > a.rd-showcase { border: 1px solid var(--rule-strong); border-radius: 999px; padding: 0 1rem; min-height: 2.25rem; }
+.rd-showcase:hover { border-color: var(--line); }
+.rd-actions { display: flex; align-items: center; gap: 0.5rem; }
+.rd-iconbtn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; padding: 0 0.8rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--sheet); color: var(--ink); font: 500 0.92rem/1 var(--sans); cursor: pointer; }
+.rd-iconbtn:hover { border-color: var(--line); color: var(--line); }
+.rd-iconbtn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rd-iconbtn kbd { font: 500 0.75rem/1 var(--sans); border: 1px solid var(--rule-strong); border-radius: 0.3rem; padding: 0.15rem 0.35rem; color: var(--muted); }
+.rd-menubtn { display: none; }
+.rd-pop-wrap { position: relative; }
+.rd-pop { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 60; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0.9rem; box-shadow: 0 1.5rem 3rem -1.5rem var(--shadow-color); padding: 0.6rem; min-width: 17rem; }
+.rd-tools { left: -1rem; right: auto; display: grid; }
+.rd-tools a { display: grid; gap: 0.1rem; padding: 0.65rem 0.8rem; border-radius: 0.6rem; text-decoration: none; color: var(--ink); }
+.rd-tools a:hover { background: var(--line-wash); }
+.rd-tool-t { font-weight: 600; }
+.rd-tool-d { font-size: 0.88rem; color: var(--muted); }
+.rd-display { padding: 0.9rem; min-width: 18.5rem; }
+.rd-pop-h { margin: 0 0 0.45rem; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.rd-pop-h + .rd-seg { margin-bottom: 0.9rem; }
+.rd-seg { display: flex; gap: 0.3rem; }
+.rd-seg button { flex: 1; min-height: 2.75rem; border: 1px solid var(--rule-strong); background: var(--paper); color: var(--ink); border-radius: 0.55rem; font-family: var(--sans); font-weight: 500; cursor: pointer; }
+.rd-seg button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.rd-head .tmenu { position: static; }
+.rd-head .tmenu-panel { top: 100%; }
+.rd-head-in { position: relative; }
+
+@media (max-width: 60rem) {
+  .rd-nav { display: none; }
+  .rd-menubtn { display: inline-flex; }
+  .rd-searchbtn-t, .rd-searchbtn kbd, .rd-iconbtn-t { display: none; }
+  .rd-iconbtn { padding: 0; }
+  .rd-actions { margin-left: auto; }
+  .rd-pop { position: fixed; left: var(--rd-g); right: var(--rd-g); top: calc(var(--rd-head-b, var(--rd-head-h)) + 0.4rem); min-width: 0; }
+}
+html[data-textsize="2"] .rd-nav, html[data-textsize="3"] .rd-nav { display: none; }
+html[data-textsize="2"] .rd-menubtn, html[data-textsize="3"] .rd-menubtn { display: inline-flex; }
+html[data-textsize="2"] .rd-searchbtn-t, html[data-textsize="3"] .rd-searchbtn-t, html[data-textsize="3"] .rd-iconbtn-t, html[data-textsize="3"] .rd-searchbtn kbd { display: none; }
+html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margin-left: auto; }
+
+/* phone menu sheet */
+.rd-sheet { position: fixed; inset: var(--rd-head-b, var(--rd-head-h)) 0 0 0; z-index: 45; background: var(--paper); overflow-y: auto; padding: 1rem var(--rd-g) 2rem; }
+.rd-sheet nav { display: grid; }
+.rd-sheet a { font: 600 1.6rem/1.2 var(--serif); color: var(--ink); text-decoration: none; padding: 0.85rem 0; border-bottom: 1px solid var(--rule); }
+.rd-sheet-open { overflow: hidden; }
+
+/* ---------- search palette ---------- */
+.rd-palette { width: min(40rem, calc(100vw - 2rem)); max-height: min(36rem, 80vh); padding: 0; border: 1px solid var(--rule-strong); border-radius: 1rem; background: var(--sheet); color: var(--ink); box-shadow: 0 2rem 5rem -2rem var(--shadow-color); margin-top: 12vh; }
+.rd-palette::backdrop { background: rgba(8, 16, 32, .45); backdrop-filter: blur(3px); }
+.rd-pal-in { display: grid; }
+.rd-pal-box { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.9rem; border-bottom: 1px solid var(--rule); }
+.rd-pal-box svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: var(--muted); stroke-width: 1.8; flex: none; }
+.rd-pal-box input { flex: 1; min-width: 0; border: 0; background: none; font: 400 1.15rem/1 var(--sans); color: var(--ink); padding: 0.9rem 0; outline: none; }
+.rd-pal-esc { font: 500 0.78rem/1 var(--sans); border: 1px solid var(--rule-strong); border-radius: 0.3rem; padding: 0.3rem 0.45rem; background: none; color: var(--muted); cursor: pointer; }
+.rd-pal-status { margin: 0; padding: 0.7rem 1rem 0.3rem; font-size: 0.9rem; color: var(--muted); }
+.rd-pal-list { list-style: none; margin: 0; padding: 0.3rem 0.5rem 0.7rem; overflow-y: auto; max-height: 26rem; }
+.rd-pal-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.6rem; border-radius: 0.55rem; text-decoration: none; color: var(--ink); }
+.rd-pal-list a[aria-current="true"], .rd-pal-list a:hover { background: var(--line-wash); }
+.rd-pal-list .result-name { font-weight: 600; }
+.rd-pal-list .result-family { color: var(--muted); font-size: 0.9rem; text-align: right; }
+
+/* ---------- footer ---------- */
+.rd-foot { background: var(--footer); color: var(--on-footer); margin-top: 6rem; }
+.rd-foot-in { max-width: var(--rd-max); margin-inline: auto; padding: 3.5rem var(--rd-g) 3rem; }
+.rd-foot p { max-width: 46rem; }
+.rd-foot .colophon-name { font: 600 1.35rem/1.2 var(--serif); color: var(--on-footer-strong); }
+.rd-foot a { color: var(--on-footer-strong); }
+.rd-foot .colophon-small { font-size: 0.9rem; }
+
+/* ---------- page transition veil (each design animates it) ---------- */
+.rd-veil { position: fixed; inset: 0; z-index: 200; pointer-events: none; visibility: hidden; }
+.rd-leave .rd-veil, .rd-enter .rd-veil { visibility: visible; }
+
+/* ---------- words split for reveals ---------- */
+.w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.w > span { display: inline-block; }
+
+/* ---------- cursor ---------- */
+.rd-cursor { position: fixed; inset: 0; pointer-events: none; z-index: 300; opacity: 0; transition: opacity .3s; }
+.rd-has-cursor .rd-cursor { opacity: 1; }
+
+/* ---------- size picker profile ---------- */
+.lp { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.lp-sizes { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.lp-size { min-height: 2.5rem; min-width: 2.75rem; padding: 0 0.85rem; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); border-radius: 999px; font: 500 0.95rem/1 var(--sans); cursor: pointer; font-variant-numeric: tabular-nums; }
+.lp-size:hover { border-color: var(--line); }
+.lp-size[aria-pressed="true"], [data-design] .lp-size[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
+.lp-fig { margin: 0; overflow: clip; }
+.lp-fig svg { width: 100%; height: auto; aspect-ratio: 1200 / 320; overflow: visible; }
+.lp-hatch { stroke: var(--line); stroke-width: 1.2; opacity: .28; }
+.lp-body { stroke: none; }
+.lp-line { fill: none; stroke: var(--line); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.lp-dim line { stroke: var(--ink); stroke-width: 1; opacity: .55; }
+.lp-dim .lp-dimline { opacity: .9; stroke-width: 1.4; }
+.lp-dim text { font: 600 22px/1 var(--sans); fill: var(--ink); }
+.lp-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem 1.5rem; margin: 0; }
+.lp-read dt { font-size: 0.85rem; color: var(--muted); }
+.lp-read dd { margin: 0; font: 600 1.35rem/1.25 var(--serif); font-variant-numeric: tabular-nums; }
+.lp-note { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.rd-motion .lp-redraw { stroke-dasharray: 1; animation: lp-draw 1.1s var(--rd-ease) both; }
+@keyframes lp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* thread page shared bits */
+.rd-thread .sheet, .rd-thread .dnm, .rd-thread .titleblock, .rd-thread .safety { scroll-margin-top: 6rem; }
+.rd-motion [data-reveal] { transition: opacity .9s var(--rd-ease), transform .9s var(--rd-ease), clip-path 1.1s var(--rd-ease-io); }
+
+/* the home search keeps its label for screen readers only, as on the live home page */
+[data-design] .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 150% text on a phone: the header wraps to two rows instead of scrolling sideways */
+@media (max-width: 34rem) {
+  html[data-textsize="3"] .rd-head-in, html[data-textsize="2"] .rd-head-in { flex-wrap: wrap; height: auto; padding-block: 0.4rem; row-gap: 0.3rem; }
+}
+
+/* filled drawing-blue surfaces: in dark the line colour is light, so fills use a deeper blue */
+:root { --fill: var(--line); --on-fill: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fill: #2f5fd0; } }
+:root[data-theme="dark"] { --fill: #2f5fd0; }

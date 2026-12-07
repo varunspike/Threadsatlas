@@ -1,0 +1,393 @@
+---
+// Thread page sections 2-12 (shared by the live page and the redesign prototypes).
+// One page per thread, laid out like a drawing sheet. The section order is
+// fixed for every thread; a section is hidden only when there is no data.
+//  1. Header: name, summary, key figures, profile drawing
+//  2. Do NOT mate with
+//  3. Safety note
+//  4. At a glance
+//  5. Sizes
+//  6. Mates with
+//  7. Sealing (pipe_sealing / parallel_seal / connection) or Fastener data
+//  8. How to identify
+//  9. Standards and India equivalent
+// 10. Where it is used
+// 11. Cautions and notes
+// 12. Title block: status, sources, verification
+import Unverified from "./Unverified.astro";
+import {
+  threads, threadRef, pitchRange, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS, SEAL_LOCATION_LABELS, sealsOn,
+} from "../lib/threads.js";
+
+
+const { thread } = Astro.props;
+const { core, modules = {}, extras = {}, meta } = thread;
+const pressure = PRESSURE_FAMILIES.has(core.family);
+
+const sizes = core.sizes ?? [];
+const has = (k) => sizes.some((s) => s[k] !== undefined);
+const sizeCols = {
+  major_mm: has("major_dia_mm"),
+  major_in: has("major_dia_in"),
+  tpi: has("tpi"),
+  pitch: has("pitch_mm") || has("tpi"),
+  stress: has("stress_area_mm2"),
+  tap: has("tap_drill_mm"),
+  note: has("note"),
+};
+// Pitch in mm from TPI is exact arithmetic (25.4 / TPI); marked as derived.
+const pitchOf = (s) =>
+  s.pitch_mm !== undefined
+    ? { value: s.pitch_mm, derived: false }
+    : s.tpi !== undefined
+      ? { value: +(25.4 / s.tpi).toFixed(3), derived: true }
+      : null;
+const majorLabel = core.geometry === "tapered" && core.family === "pipe" ? "Reference OD" : "Major diameter";
+
+const ps = modules.pipe_sealing;
+const pl = modules.parallel_seal;
+const fa = modules.fastener;
+const cn = modules.connection;
+const cautions = [...(extras.material_cautions ?? [])];
+const notes = [...(extras.notes ?? []), ...(extras.legacy_notes ?? [])];
+const severityLabel = { critical: "Critical", caution: "Caution" };
+const isPlaceholder = (e) => !e || /^add\b/i.test(e);
+
+// dates are stored as YYYY-MM-DD and shown as DD/MM/YYYY
+const dmy = (iso) => String(iso).split("-").reverse().join("/");
+const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
+const pr = pitchRange(thread);
+const tpis = sizes.map((s) => s.tpi).filter(Boolean);
+const figures = [
+  { k: "Thread angle", v: `${core.angle_deg}°`, sub: core.angle_note ?? "included" },
+  {
+    k: "Form",
+    v: core.geometry === "tapered" ? "Tapered" : "Parallel",
+    sub: ps?.taper?.ratio ?? (core.geometry === "parallel" ? "no change in diameter" : ""),
+  },
+  pr && {
+    k: "Pitch",
+    v: pr[0] === pr[1] ? `${fmt(pr[0])}` : `${fmt(pr[0])}–${fmt(pr[1])}`,
+    sub: tpis.length ? `mm, ${Math.min(...tpis) === Math.max(...tpis) ? Math.min(...tpis) : `${Math.max(...tpis)} to ${Math.min(...tpis)}`} per inch` : "mm",
+  },
+  sealsOn(thread) && { k: "Seals on", v: sealsOn(thread), sub: cn || pl ? "not the thread" : "", text: true },
+].filter(Boolean);
+const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.some((t) => t.core.slug === d.thread && (t.core.sizes ?? []).length))?.thread;
+const siblings = threads.filter((t) => t.core.family === core.family && t.core.slug !== core.slug);
+const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P") : "Pitch P";
+---
+<!-- 2. Do NOT mate with -->
+{core.do_not_mate.length > 0 && (
+  <section class="dnm" id="dnm" aria-labelledby="dnm-title">
+    <div class="dnm-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="dnm-icon"><circle cx="12" cy="12" r="10" /><line x1="5" y1="5" x2="19" y2="19" /></svg>
+      <h2 id="dnm-title">Do not mate with</h2>
+      <Unverified thread={thread} path="core.do_not_mate" />
+    </div>
+    <ul class="dnm-list">
+      {core.do_not_mate.map((d) => {
+        const r = threadRef(d.thread, core.slug);
+        return (
+          <li class={`dnm-item sev-${d.severity}`}>
+            <p class="dnm-name">
+              <span class="sev">{severityLabel[d.severity]}</span>
+              {r.exists ? <a href={r.href}>{r.label}</a> : <span>{r.label}</span>}
+              {!r.exists && !r.self && !r.plain && <span class="no-page">no page yet</span>}
+            </p>
+            <p class="dnm-reason">{d.reason}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<!-- 3. Safety note -->
+<aside class:list={["safety", { "safety-strong": pressure }]} aria-label="Safety note">
+  <p>
+    <strong>Confirm before you buy or install.</strong> Check the part with a pitch gauge and
+    caliper against the table on this page.
+    {pressure && " A wrong thread on a pressure system can leak or blow out. For gas, oxygen, steam, high pressure or hazardous media, confirm the thread type and rating with the component maker."}
+  </p>
+</aside>
+
+<!-- 4. At a glance -->
+<section class="sheet" aria-labelledby="glance">
+  <h2 id="glance" class="sheet-title">At a glance</h2>
+  <div class="sheet-body">
+    <dl class="facts">
+      <dt>Form</dt>
+      <dd>{core.geometry === "tapered" ? "Tapered" : "Parallel (straight)"} <Unverified thread={thread} path="core.geometry" /></dd>
+      <dt>Thread angle</dt>
+      <dd>{core.angle_deg}° included{core.angle_note && ` (${core.angle_note})`} <Unverified thread={thread} path="core.angle_deg" /></dd>
+      {core.crest_root && (<><dt>Crests and roots</dt><dd>{core.crest_root}</dd></>)}
+      <dt>Hand</dt>
+      <dd>{{ right: "Right-hand", left: "Left-hand", both: "Right- and left-hand versions" }[core.handedness ?? "right"]}</dd>
+      {ps?.taper && (
+        <>
+          <dt>Taper</dt>
+          <dd>
+            {ps.taper.ratio}
+            {ps.taper.half_angle_deg !== undefined && `, half-angle ${ps.taper.half_angle_deg}°`}
+            <Unverified thread={thread} path="modules.pipe_sealing.taper" />
+          </dd>
+        </>
+      )}
+      {ps?.seals_on && (<><dt>Seals on</dt><dd>{ps.seals_on}</dd></>)}
+      {pl && (<><dt>Seals on</dt><dd>{pl.seat_note ?? "A separate seal; see Sealing"}</dd></>)}
+      {cn && (
+        <>
+          <dt>Seals on</dt>
+          <dd>{SEAL_LOCATION_LABELS[cn.seal_location] ?? cn.seal_mechanism}, not the thread</dd>
+          <dt>Holding thread</dt>
+          <dd>{cn.retention_thread}</dd>
+          {cn.seat_angle_deg !== undefined && (
+            <><dt>Seat angle</dt><dd>{cn.seat_angle_deg}° <Unverified thread={thread} path="modules.connection.seat_angle_deg" /></dd></>
+          )}
+        </>
+      )}
+    </dl>
+    {extras.handedness_note && <p>{extras.handedness_note}</p>}
+  </div>
+</section>
+
+<!-- 5. Sizes -->
+{sizes.length > 0 && (
+  <section class="sheet" aria-labelledby="sizes">
+    <h2 id="sizes" class="sheet-title">Sizes <Unverified thread={thread} path="core.sizes" /></h2>
+    <div class="sheet-body">
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Sizes table, scrolls sideways on small screens">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Size</th>
+              {sizeCols.major_mm && <th scope="col" class="num">{majorLabel}, mm</th>}
+              {sizeCols.major_in && <th scope="col" class="num">{majorLabel}, in</th>}
+              {sizeCols.tpi && <th scope="col" class="num">Threads per inch</th>}
+              {sizeCols.pitch && <th scope="col" class="num">Pitch, mm</th>}
+              {sizeCols.tap && <th scope="col" class="num">Tap drill, mm</th>}
+              {sizeCols.stress && <th scope="col" class="num">Stress area, mm²</th>}
+              {sizeCols.note && <th scope="col">Note</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {sizes.map((s) => {
+              const p = pitchOf(s);
+              return (
+                <tr>
+                  <th scope="row">{s.designation}</th>
+                  {sizeCols.major_mm && <td class="num">{s.major_dia_mm ?? "–"}</td>}
+                  {sizeCols.major_in && <td class="num">{s.major_dia_in ?? "–"}</td>}
+                  {sizeCols.tpi && <td class="num">{s.tpi ?? "–"}</td>}
+                  {sizeCols.pitch && <td class="num">{p ? (p.derived ? <span title="Calculated as 25.4 ÷ threads per inch">{p.value}<span class="derived">*</span></span> : p.value) : "–"}</td>}
+                  {sizeCols.tap && <td class="num">{s.tap_drill_mm ?? "–"}</td>}
+                  {sizeCols.stress && <td class="num">{s.stress_area_mm2 ?? "–"}</td>}
+                  {sizeCols.note && <td>{s.note ?? ""}</td>}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {sizes.some((s) => s.pitch_mm === undefined && s.tpi !== undefined) && (
+        <p class="fine">* Calculated from threads per inch (25.4 ÷ TPI), rounded to 3 decimals.</p>
+      )}
+      {core.geometry === "tapered" && core.family === "pipe" && (
+        <p class="fine">For tapered pipe threads the reference diameter is the nominal pipe OD. Your caliper reading will vary along the taper.</p>
+      )}
+    </div>
+  </section>
+)}
+
+<!-- 6. Mates with -->
+{core.mates_with.length > 0 && (
+  <section class="sheet" aria-labelledby="mates">
+    <h2 id="mates" class="sheet-title">Mates with <Unverified thread={thread} path="core.mates_with" /></h2>
+    <div class="sheet-body">
+      <ul class="plain">
+        {core.mates_with.map((m) => {
+          const r = threadRef(m.thread, core.slug);
+          return (
+            <li>
+              <strong>{r.exists ? <a href={r.href}>{r.label}</a> : r.label}</strong>
+              {!r.exists && !r.self && !r.plain && <span class="no-page">no page yet</span>}
+              {m.fit_note && <span class="mate-note">{m.fit_note}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+)}
+
+<!-- 7. Sealing or fastener data -->
+{ps && (
+  <section class="sheet" aria-labelledby="sealing">
+    <h2 id="sealing" class="sheet-title">Sealing</h2>
+    <div class="sheet-body">
+      <h3>Sealants <Unverified thread={thread} path="modules.pipe_sealing.sealant" /></h3>
+      <ul class="plain">
+        {ps.sealant.map((s) => <li><strong>{s.type}</strong>{s.note && <span class="mate-note">{s.note}</span>}</li>)}
+      </ul>
+      {ps.makeup && (
+        <>
+          <h3>Make-up <Unverified thread={thread} path="modules.pipe_sealing.makeup" /></h3>
+          <p>{ps.makeup}</p>
+        </>
+      )}
+      {ps.media_cautions?.length > 0 && (
+        <div class="caution">
+          <h3>Media and material cautions</h3>
+          <ul>{ps.media_cautions.map((c) => <li>{c}</li>)}</ul>
+          <p class="fine">Check the sealant maker's data sheet for the medium, pressure and temperature.</p>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+{pl && (
+  <section class="sheet" aria-labelledby="sealing-par">
+    <h2 id="sealing-par" class="sheet-title">Sealing</h2>
+    <div class="sheet-body">
+      <p>The thread holds the joint; it does not seal. Seal with: {pl.seal_type.map((s) => SEAL_LABELS[s]).join(", ")}.</p>
+      <dl class="facts">
+        {pl.seat_note && (<><dt>Seat</dt><dd>{pl.seat_note}</dd></>)}
+        {pl.port_note && (<><dt>Port</dt><dd>{pl.port_note}</dd></>)}
+        {pl.torque_note && (<><dt>Torque</dt><dd>{pl.torque_note}</dd></>)}
+      </dl>
+    </div>
+  </section>
+)}
+{cn && (
+  <section class="sheet" aria-labelledby="sealing-conn">
+    <h2 id="sealing-conn" class="sheet-title">How it seals <Unverified thread={thread} path="modules.connection" /></h2>
+    <div class="sheet-body">
+      <p>
+        {cn.thread_seals ? "The thread is part of the seal." : "The thread only holds the joint together."}
+        {" "}{cn.seal_mechanism} <Unverified thread={thread} path="modules.connection.seal_mechanism" />
+      </p>
+      <dl class="facts">
+        {cn.seat_angle_note && (<><dt>Seat angle</dt><dd>{cn.seat_angle_note} <Unverified thread={thread} path="modules.connection.seat_angle_note" /></dd></>)}
+        {cn.sealant_note && (<><dt>Sealant</dt><dd>{cn.sealant_note}</dd></>)}
+      </dl>
+      {cn.check_before_use?.length > 0 && (
+        <div class="caution">
+          <h3>Check before fitting or ordering <Unverified thread={thread} path="modules.connection.check_before_use" /></h3>
+          <ul>{cn.check_before_use.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+{fa && (
+  <section class="sheet" aria-labelledby="fastener">
+    <h2 id="fastener" class="sheet-title">Fastener data</h2>
+    <div class="sheet-body">
+      <dl class="facts">
+        <dt>Property classes</dt><dd>{fa.property_classes.join(", ")}</dd>
+        {fa.tolerance_classes && (<><dt>Tolerance classes</dt><dd>{fa.tolerance_classes.join(", ")}</dd></>)}
+        {fa.pitch_series && (<><dt>Pitch series</dt><dd>{fa.pitch_series.map((p) => `${p.name} ${p.pitch_mm} mm`).join("; ")}</dd></>)}
+        {fa.stress_area_mm2 !== undefined && (<><dt>Tensile stress area</dt><dd>{fa.stress_area_mm2} mm² <Unverified thread={thread} path="modules.fastener.stress_area_mm2" /></dd></>)}
+        {fa.tap_drill_mm !== undefined && (<><dt>Tap drill</dt><dd>{fa.tap_drill_mm} mm <Unverified thread={thread} path="modules.fastener.tap_drill_mm" /></dd></>)}
+        {fa.torque_note && (<><dt>Torque</dt><dd>{fa.torque_note}</dd></>)}
+        {fa.locking_notes && (<><dt>Locking</dt><dd>{fa.locking_notes}</dd></>)}
+      </dl>
+    </div>
+  </section>
+)}
+
+<!-- 8. How to identify -->
+{extras.identification?.length > 0 && (
+  <section class="sheet" aria-labelledby="identify">
+    <h2 id="identify" class="sheet-title">How to identify it</h2>
+    <div class="sheet-body">
+      <ol class="numbered">{extras.identification.map((i) => <li>{i}</li>)}</ol>
+    </div>
+  </section>
+)}
+
+<!-- 9. Standards and India equivalent -->
+<section class="sheet" aria-labelledby="standards">
+  <h2 id="standards" class="sheet-title">Standards <Unverified thread={thread} path="core.standards" /></h2>
+  <div class="sheet-body">
+    <ul class="plain">
+      {core.standards.map((s) => (
+        <li>
+          <strong>{s.designation}</strong>
+          {s.body && <span class="muted"> {s.body}</span>}
+          {s.edition && `, edition ${s.edition}`}
+          {s.note && <span class="mate-note">{s.note}</span>}
+        </li>
+      ))}
+    </ul>
+    {core.india_equivalent && (
+      <p class="india"><strong>In India</strong> {core.india_equivalent} <Unverified thread={thread} path="core.india_equivalent" /></p>
+    )}
+  </div>
+</section>
+
+<!-- 10. Where it is used -->
+<section class="sheet" aria-labelledby="used">
+  <h2 id="used" class="sheet-title">Where it is used</h2>
+  <div class="sheet-body">
+    <dl class="facts">
+      <dt>Industries</dt><dd>{core.industries.join(", ")}</dd>
+      {core.regions?.length > 0 && (<><dt>Regions</dt><dd>{core.regions.join(", ")}</dd></>)}
+      {extras.regional_variants?.length > 0 && (<><dt>Regional variants</dt><dd>{extras.regional_variants.join("; ")}</dd></>)}
+    </dl>
+  </div>
+</section>
+
+<!-- 11. Cautions and notes -->
+{(cautions.length > 0 || notes.length > 0) && (
+  <section class="sheet" aria-labelledby="notes">
+    <h2 id="notes" class="sheet-title">Cautions and notes</h2>
+    <div class="sheet-body">
+      {cautions.length > 0 && <div class="caution"><ul>{cautions.map((c) => <li>{c}</li>)}</ul></div>}
+      {notes.length > 0 && <ul class="bulleted">{notes.map((n) => <li>{n}</li>)}</ul>}
+    </div>
+  </section>
+)}
+
+{siblings.length > 0 && (
+  <nav class="siblings" aria-label={`Also in ${FAMILY_LABELS[core.family]}`}>
+    <h2 class="siblings-title">Also in {FAMILY_LABELS[core.family].toLowerCase()}</h2>
+    <ul class="cov-leaves">
+      {siblings.map((t) => <li><a class="leaf leaf-done" href={`/threads/${t.core.slug}/`}>{t.core.name.split(" (")[0]}</a></li>)}
+    </ul>
+  </nav>
+)}
+
+<!-- 12. Title block -->
+<section class="titleblock" aria-labelledby="tb-title">
+  <h2 id="tb-title" class="sheet-title">Sources and verification</h2>
+  <dl class="tb-grid">
+    <div><dt>Status</dt><dd>{meta.status === "draft" ? "Draft" : meta.status}</dd></div>
+    <div><dt>{meta.status === "draft" ? "Last updated" : "Last reviewed"}</dt><dd>{dmy(meta.last_verified)}</dd></div>
+    <div><dt>Reviewer</dt><dd>{meta.reviewer || "Not yet reviewed"}</dd></div>
+    <div><dt>Page</dt><dd>{core.slug}.yaml</dd></div>
+    <div class="tb-wide">
+      <dt>Sources</dt>
+      <dd>
+        <ul class="tb-sources">
+          {meta.sources.map((s) => (
+            <li>
+              {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}
+              {!isPlaceholder(s.edition) && `, edition ${s.edition}`}
+              {isPlaceholder(s.edition) && <span class="unverified">Edition not yet recorded</span>}
+            </li>
+          ))}
+        </ul>
+      </dd>
+    </div>
+    {meta.unverified_fields?.length > 0 && (
+      <div class="tb-wide">
+        <dt>Still to confirm</dt>
+        <dd>{meta.unverified_fields.length} {meta.unverified_fields.length === 1 ? "item is" : "items are"} marked Not yet verified on this page.</dd>
+      </div>
+    )}
+  </dl>
+  <p class="fine">
+    Found an error? <a href={`https://github.com/varunspike/Threadatlas/blob/main/threads/${core.slug}.yaml`} rel="noopener">Edit this page's data on GitHub</a> and cite your source.
+  </p>
+</section>

@@ -1,0 +1,155 @@
+---
+// Shell for the three redesign prototypes. One header for all three (styled
+// per design): Threads, Industries, Tools (Identify, Gauge, Compare), Showcase,
+// then Search (any page, "/" key) and one Display popover (text size + theme).
+// On phones: brand, search, display and a menu button, on one row.
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/source-serif-4/opsz-italic.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "../styles/global.css";
+import "../styles/rd-base.css";
+import ThreadMenu from "../components/ThreadMenu.astro";
+import { searchIndex } from "../lib/threads.js";
+import { DESIGNS } from "../lib/rd.js";
+
+const { design, title, description = "A free, open reference for industrial threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.", page = "home" } = Astro.props;
+const base = `/redesign/${design}/`;
+const index = searchIndex().map((e) => ({ ...e, h: e.s === "npt" ? `${base}npt/` : `/threads/${e.s}/` }));
+const tools = [
+  { href: "/identify/", t: "Identify a thread", d: "Four checks for a part in your hand" },
+  { href: "/gauge/", t: "On-screen gauge", d: "Hold the part to a life-size profile" },
+  { href: "/compare/", t: "Compare two threads", d: "Will they mate? Overlay and table" },
+  { href: "/coverage/", t: "Coverage", d: "What is covered so far (draft)" },
+];
+---
+<!doctype html>
+<html lang="en" data-design={design} data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title === "ThreadAtlas" ? title : `${title} | ThreadAtlas`} · {DESIGNS[design].name}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ design }}>
+      // Before first paint: text size, theme, motion and the intro/transition state.
+      const d = document.documentElement;
+      try {
+        const v = localStorage.getItem("ta-textsize");
+        if (v && v !== "0") d.dataset.textsize = v;
+        const t = localStorage.getItem("ta-theme");
+        if (t === "dark" || t === "light") d.dataset.theme = t;
+        else if (design === "a" && t !== "system") d.dataset.theme = "dark"; // Blueprint Night starts on the dark sheet
+      } catch (e) {}
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      d.classList.add(still ? "rd-still" : "rd-motion");
+      if (!still) {
+        try {
+          if (sessionStorage.getItem("rd-nav")) { d.classList.add("rd-enter"); sessionStorage.removeItem("rd-nav"); }
+          else if (design !== "b" && !sessionStorage.getItem("rd-intro-" + design)) d.classList.add("rd-intro"); // A and C have an intro
+        } catch (e) {}
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot name="intro" />
+    <header class="rd-head" data-head>
+      <div class="rd-head-in">
+        <a class="brand rd-brand" href={base} aria-label="ThreadAtlas home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M4 27 L10 13 L16 27 L22 13 L28 27 L34 13" />
+            <line x1="2" y1="32" x2="38" y2="32" />
+          </svg>
+          <span class="brand-name">ThreadAtlas</span>
+        </a>
+        <nav class="rd-nav" aria-label="Main">
+          <ThreadMenu current={page === "thread"} />
+          <a href="/industries/">Industries</a>
+          <div class="rd-pop-wrap" data-pop>
+            <button type="button" class="rd-navbtn" aria-expanded="false" data-pop-btn>
+              Tools <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" /></svg>
+            </button>
+            <div class="rd-pop rd-tools" hidden data-pop-panel>
+              {tools.map((t) => <a href={t.href}><span class="rd-tool-t">{t.t}</span><span class="rd-tool-d">{t.d}</span></a>)}
+            </div>
+          </div>
+          <a class="rd-showcase" href={`${base}showcase/`} aria-current={page === "showcase" ? "page" : undefined}>Showcase</a>
+        </nav>
+        <div class="rd-actions">
+          <button type="button" class="rd-iconbtn rd-searchbtn" data-search-open aria-label="Search threads (press /)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
+            <span class="rd-searchbtn-t">Search</span><kbd>/</kbd>
+          </button>
+          <div class="rd-pop-wrap" data-pop>
+            <button type="button" class="rd-iconbtn" aria-expanded="false" aria-label="Display: text size and theme" data-pop-btn>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L8 6 L13 18 M4.8 14 H11.2" /><path d="M14.5 18 L18 10 L21.5 18 M15.6 15.5 H20.4" /></svg>
+              <span class="rd-iconbtn-t">Display</span>
+            </button>
+            <div class="rd-pop rd-display" hidden data-pop-panel>
+              <p class="rd-pop-h" id="rd-ts-h">Text size</p>
+              <div class="rd-seg" role="group" aria-labelledby="rd-ts-h">
+                {["100%", "115%", "130%", "150%"].map((l, i) => <button type="button" data-ts={i} aria-pressed="false" style={`font-size:${0.85 + i * 0.12}rem`}>{l}</button>)}
+              </div>
+              <p class="rd-pop-h" id="rd-th-h">Theme</p>
+              <div class="rd-seg" role="group" aria-labelledby="rd-th-h">
+                {["light", "dark", "system"].map((t) => <button type="button" data-th={t} aria-pressed="false">{t[0].toUpperCase() + t.slice(1)}</button>)}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="rd-iconbtn rd-menubtn" aria-expanded="false" aria-controls="rd-sheet" data-menu-open aria-label="Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8 H21 M3 16 H21" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="rd-sheet" id="rd-sheet" hidden data-sheet>
+      <nav aria-label="Menu">
+        <a href="/threads/">All threads</a>
+        <a href="/industries/">Industries</a>
+        {tools.map((t) => <a href={t.href}>{t.t}</a>)}
+        <a href={`${base}showcase/`}>Showcase</a>
+      </nav>
+    </div>
+
+    <dialog class="rd-palette" data-palette aria-label="Search threads">
+      <form method="dialog" class="rd-pal-in" onsubmit="return false">
+        <div class="rd-pal-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg>
+          <label for="rd-q" class="sr-only">Find a thread by name, size or standard</label>
+          <input id="rd-q" type="search" autocomplete="off" spellcheck="false" placeholder="For example NPT, G1/2 or 7/16-20" data-pal-q />
+          <button type="button" class="rd-pal-esc" data-pal-close>Esc</button>
+        </div>
+        <p class="rd-pal-status" aria-live="polite" data-pal-status>Type a name, a size or a standard number.</p>
+        <ul class="rd-pal-list" data-pal-list></ul>
+      </form>
+    </dialog>
+    <script type="application/json" id="rd-index" set:html={JSON.stringify(index)} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="rd-foot">
+      <div class="rd-foot-in">
+        <p class="colophon-name">ThreadAtlas</p>
+        <p>
+          An open reference. Every value carries its source, and draft pages say so. Confirm any
+          thread with a pitch gauge and caliper before you buy or install, and follow the component
+          maker's instructions for pressure, gas and oxygen service.
+        </p>
+        <p class="colophon-small">Code under the MIT licence. <a href="https://github.com/varunspike/Threadatlas" rel="noopener">Contribute on GitHub</a>: every change needs a cited source.</p>
+      </div>
+    </footer>
+    <div class="rd-veil" aria-hidden="true"><span></span></div>
+    <slot name="after" />
+  </body>
+</html>
+
+<script>
+  import "../lib/rd-motion.js";
+</script>

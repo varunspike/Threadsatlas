@@ -1,0 +1,97 @@
+---
+// Size picker + profile drawn from this thread's data. Pick a size and the
+// profile redraws at one scale for the whole thread, so finer pitches show
+// more teeth. Schematic, not life size (the gauge page does life size).
+import { isRounded } from "../lib/drawing.js";
+import { pitchRange } from "../lib/threads.js";
+import { LP, lpScale, lpGeometry } from "../lib/liveprofile.js";
+
+const { thread, id = "lp" } = Astro.props;
+const { core } = thread;
+const pr = pitchRange(thread);
+const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
+const sizes = (core.sizes ?? [])
+  .map((s) => {
+    const pitch = s.pitch_mm ?? (s.tpi ? 25.4 / s.tpi : null);
+    if (!pitch) return null;
+    return {
+      n: s.designation,
+      p: pitch,
+      pd: s.pitch_mm === undefined,
+      tpi: s.tpi ?? null,
+      od: s.major_dia_mm != null ? `${s.major_dia_mm} mm` : s.major_dia_in != null ? `${s.major_dia_in} in` : "–",
+      a: s.angle_deg ?? core.angle_deg,
+    };
+  })
+  .filter(Boolean);
+const ok = sizes.length > 0;
+if (!ok) sizes.push({ n: "", p: 1, pd: false, tpi: null, od: "–", a: core.angle_deg });
+const maxA = Math.max(...sizes.map((s) => s.a));
+const scale = lpScale(pr?.[1] ?? 1, Math.min(...sizes.map((s) => s.a)));
+const start = Math.max(0, sizes.findIndex((s) => /^1\/2|^M12|^G1\/2|^1\/2-/.test(s.n)));
+const s0 = sizes[start];
+const opts = { rounded: isRounded(core), tapered: core.geometry === "tapered", power: core.family === "power_screw", scale };
+const g = lpGeometry({ ...opts, pitch: s0.p, angle: s0.a });
+const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Reference OD" : "Major diameter";
+---
+{ok && <div class="lp" data-lp={id}>
+  <div class="lp-sizes" role="group" aria-label="Pick a size">
+    {sizes.map((s, i) => (
+      <button type="button" class="lp-size" aria-pressed={i === start ? "true" : "false"} data-i={i}>{s.n}</button>
+    ))}
+  </div>
+  <figure class="lp-fig">
+    <svg viewBox={`0 0 ${LP.W} ${LP.H}`} role="img" aria-label={`${core.name} profile at the chosen size, schematic`} preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <pattern id={`${id}-h`} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="10" class="lp-hatch" />
+        </pattern>
+      </defs>
+      <path d={g.body} fill={`url(#${id}-h)`} class="lp-body" data-body />
+      <path d={g.d} class="lp-line" pathLength="1" data-line />
+      <g class="lp-dim" data-dim>
+        <line x1={g.c1[0]} y1={g.c1[1] - 6} x2={g.c1[0]} y2={g.dimY - 8} />
+        <line x1={g.c2[0]} y1={g.c2[1] - 6} x2={g.c2[0]} y2={g.dimY - 8} />
+        <line x1={g.c1[0]} y1={g.dimY} x2={g.c2[0]} y2={g.dimY} class="lp-dimline" />
+        <text x={(g.c1[0] + g.c2[0]) / 2} y={g.dimY - 12} text-anchor="middle">P</text>
+      </g>
+    </svg>
+  </figure>
+  <dl class="lp-read" aria-live="polite">
+    <div><dt>Size</dt><dd data-r="n">{s0.n}</dd></div>
+    <div><dt>{odLabel}</dt><dd data-r="od">{s0.od}</dd></div>
+    {sizes.some((s) => s.tpi) && <div><dt>Threads per inch</dt><dd data-r="tpi">{s0.tpi ?? "–"}</dd></div>}
+    <div><dt>Pitch</dt><dd data-r="p">{fmt(s0.p)} mm{s0.pd ? "*" : ""}</dd></div>
+    {maxA !== core.angle_deg || sizes.some((s) => s.a !== core.angle_deg) ? <div><dt>Thread angle</dt><dd data-r="a">{s0.a}°</dd></div> : null}
+  </dl>
+  <p class="lp-note">Schematic, not life size.{opts.tapered && " Taper exaggerated."}{sizes.some((s) => s.pd) && " * Pitch calculated as 25.4 ÷ threads per inch."}</p>
+  <script type="application/json" data-lp-data set:html={JSON.stringify({ sizes, opts })} />
+</div>}
+
+<script>
+  import { lpGeometry } from "../lib/liveprofile.js";
+  const fmt = (n: number) => (Math.round(n * 1000) / 1000).toString();
+  document.querySelectorAll<HTMLElement>("[data-lp]").forEach((root) => {
+    const { sizes, opts } = JSON.parse(root.querySelector("[data-lp-data]")!.textContent!);
+    const line = root.querySelector<SVGPathElement>("[data-line]")!;
+    const body = root.querySelector<SVGPathElement>("[data-body]")!;
+    const dim = root.querySelector<SVGGElement>("[data-dim]")!;
+    const set = (k: string, v: string) => { const el = root.querySelector(`[data-r="${k}"]`); if (el) el.textContent = v; };
+    root.querySelectorAll<HTMLButtonElement>(".lp-size").forEach((b) =>
+      b.addEventListener("click", () => {
+        const s = sizes[+b.dataset.i!];
+        root.querySelectorAll(".lp-size").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        const g = lpGeometry({ ...opts, pitch: s.p, angle: s.a });
+        line.setAttribute("d", g.d);
+        body.setAttribute("d", g.body);
+        const [e1, e2, dl] = dim.querySelectorAll("line");
+        e1.setAttribute("x1", String(g.c1[0])); e1.setAttribute("x2", String(g.c1[0])); e1.setAttribute("y1", String(g.c1[1] - 6)); e1.setAttribute("y2", String(g.dimY - 8));
+        e2.setAttribute("x1", String(g.c2[0])); e2.setAttribute("x2", String(g.c2[0])); e2.setAttribute("y1", String(g.c2[1] - 6)); e2.setAttribute("y2", String(g.dimY - 8));
+        dl.setAttribute("x1", String(g.c1[0])); dl.setAttribute("x2", String(g.c2[0])); dl.setAttribute("y1", String(g.dimY)); dl.setAttribute("y2", String(g.dimY));
+        const t = dim.querySelector("text")!; t.setAttribute("x", String((g.c1[0] + g.c2[0]) / 2)); t.setAttribute("y", String(g.dimY - 12));
+        line.classList.remove("lp-redraw"); void line.getBoundingClientRect(); line.classList.add("lp-redraw");
+        set("n", s.n); set("od", s.od); set("tpi", s.tpi ?? "–"); set("p", `${fmt(s.p)} mm${s.pd ? "*" : ""}`); set("a", `${s.a}°`);
+      }),
+    );
+  });
+</script>
