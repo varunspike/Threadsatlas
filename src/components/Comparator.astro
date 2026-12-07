@@ -3,10 +3,11 @@
 // scale. Pick a pair; the two profiles redraw. Built at compile time from the
 // thread data (angle, crest form) and the pitches in src/lib/pairs.js.
 //
-// First visit only (and never with reduced motion): an intro plays inside the
-// same drawing. A bolt is shown side-on, a tool cuts its thread, then the view
-// zooms into the top edge. That edge is the first pair's profile at 1/K scale,
-// so at the end of the zoom it lands exactly on the comparator's line.
+// An intro plays inside the same drawing (never with reduced motion): when the
+// drawing first scrolls into view, and again each time a pair is picked. A
+// bolt is shown side-on, a tool cuts its thread, then the view zooms into the
+// top edge. That edge is the picked pair's side A profile at 1/K scale, so at
+// the end of the zoom it lands exactly on the comparator's line.
 import { profileEdge, isRounded } from "../lib/drawing.js";
 import { getThread } from "../lib/threads.js";
 import { PAIRS } from "../lib/pairs.js";
@@ -18,6 +19,9 @@ const PX_PER_MM = 74;
 const x0 = 24;
 const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
 const r2 = (n) => Math.round(n * 100) / 100;
+// drawn taper (exaggerated): the line falls to the right, so on the bolt the
+// thread narrows toward the free end, as a real male taper does
+const TAPER = 0.045;
 
 function edge(side, taper) {
   const t = getThread(side.slug).core;
@@ -27,65 +31,79 @@ function edge(side, taper) {
   const teeth = Math.ceil((W - x0) / p);
   const e = profileEdge({
     x0, teeth, pitch: p, angle: t.angle_deg, rootY: mid + sharpH / 2,
-    rounded: isRounded(t), taper: taper ? -0.045 : 0,
+    rounded: isRounded(t), taper: taper ? TAPER : 0,
   });
   return { d: e.d, angle: t.angle_deg, rounded: isRounded(t), pitch: side.pitch };
 }
 
 const pairs = PAIRS.map((p) => ({ ...p, ea: edge(p.a, p.a.taper), eb: edge(p.b, p.b.taper) }));
 
-// ---- Intro geometry (first pair, side A) ----
+// ---- Intro geometry: one bolt per pair, cut with that pair's side A ----
 const K = 6; // zoom factor
-const A = pairs[0].a;
-const At = getThread(A.slug).core;
-const pC = A.pitch * PX_PER_MM;
-const halfA = ((At.angle_deg / 2) * Math.PI) / 180;
-const sharpC = pC / (2 * Math.tan(halfA));
-const rootC = mid + sharpC / 2; // comparator sharp root y
-const crestC = rootC - sharpC; // comparator sharp crest y
 const boltCrest = 52; // sharp crest y of the bolt's top edge before zoom
 const axis = 128; // bolt centre line
 const focusB = { x: 700, y: boltCrest }; // point on the bolt that the camera zooms to
-const focusC = { x: 500, y: crestC }; // where that point lands in the comparator
-const tx = focusC.x - K * focusB.x;
-const ty = focusC.y - K * focusB.y;
-const pb = pC / K;
 const xs = 330; // start of the thread on the bolt
 const xe = 950; // free end of the bolt
-const x0Map = (x0 - tx) / K; // the comparator's start, seen on the bolt
-const m = Math.ceil((x0Map - xs) / pb) + 1;
-const startB = x0Map - m * pb;
-const teethB = Math.ceil((xe - startB) / pb) + 1;
-const top = profileEdge({ x0: startB, teeth: teethB, pitch: pb, angle: At.angle_deg, rootY: (rootC - ty) / K, rounded: isRounded(At) });
-const tTrunc = top.t;
-const majorTop = boltCrest + tTrunc; // flat crest line = blank diameter
-const majorBot = 2 * axis - majorTop;
-const helix = top.apexes.crest
-  .filter(([x]) => x > xs && x < xe - pb)
-  .map(([x, y]) => `M ${r2(x)} ${r2(y)} L ${r2(x + pb / 2)} ${r2(2 * axis - y)}`)
-  .join(" ");
-const helixRoots = top.apexes.root
-  .filter(([x]) => x > xs && x < xe - pb)
-  .map(([x, y]) => `M ${r2(x)} ${r2(y)} L ${r2(x + pb / 2)} ${r2(2 * axis - y)}`)
-  .join(" ");
-// Hex head seen across the flats' corners: three faces, chamfer arcs on the
-// outer end, a thin washer face against the shank.
-const head = [
-  "M 136 22 H 250 V 234 H 136",
-  "Q 124 207 136 181 Q 120 128 136 75 Q 124 48 136 22",
-  "M 136 75 H 250 M 136 181 H 250",
-  `M 250 ${majorTop - 10} H 262 V ${majorBot + 10} H 250`,
-].join(" ");
 // Whole bolt, with a margin: the framing the intro starts from on any screen.
 const boltView = { x: 108, y: 12, w: xe + 40 - 108, h: 236 };
-const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, boltView, W, H };
+
+function introFor(pair) {
+  const A = pair.a;
+  const At = getThread(A.slug).core;
+  const taper = A.taper ? TAPER : 0;
+  const pC = A.pitch * PX_PER_MM;
+  const half = ((At.angle_deg / 2) * Math.PI) / 180;
+  const sharpC = pC / (2 * Math.tan(half));
+  const rootC = mid + sharpC / 2; // comparator sharp root y at its start
+  const crestC = rootC - sharpC; // comparator sharp crest y at its start
+  const focusC = { x: 500, y: crestC }; // where the focus point lands in the comparator
+  const tx = focusC.x - K * focusB.x;
+  const ty = focusC.y - K * focusB.y;
+  const pb = pC / K;
+  const x0Map = (x0 - tx) / K; // the comparator's start, seen on the bolt
+  const m = Math.ceil((x0Map - xs) / pb) + 1;
+  const startB = x0Map - m * pb;
+  const teethB = Math.ceil((xe - startB) / pb) + 1;
+  const rootB = (rootC - ty) / K;
+  // profileEdge tapers from its own x0, so shift the root to match at x0Map
+  const top = profileEdge({ x0: startB, teeth: teethB, pitch: pb, angle: At.angle_deg, rootY: rootB - taper * (x0Map - startB), rounded: isRounded(At), taper });
+  const yAt = (x) => (crestC - ty) / K + top.t + taper * (x - x0Map); // blank (major) line on the bolt
+  const majorTop = yAt(xs);
+  const majorBot = 2 * axis - majorTop;
+  const endTop = yAt(xe);
+  const helix = top.apexes.crest
+    .filter(([x]) => x > xs && x < xe - pb)
+    .map(([x, y]) => `M ${r2(x)} ${r2(y)} L ${r2(x + pb / 2)} ${r2(2 * axis - y)}`)
+    .join(" ");
+  // Hex head seen across the flats' corners: three faces, chamfer arcs on the
+  // outer end, a thin washer face against the shank.
+  const head = [
+    "M 136 22 H 250 V 234 H 136",
+    "Q 124 207 136 181 Q 120 128 136 75 Q 124 48 136 22",
+    "M 136 75 H 250 M 136 181 H 250",
+    `M 250 ${r2(majorTop - 10)} H 262 V ${r2(majorBot + 10)} H 250`,
+  ].join(" ");
+  return {
+    id: pair.id,
+    head,
+    shank: `M 262 ${r2(majorTop)} H ${xs} M 262 ${r2(majorBot)} H ${xs}`,
+    blank: `M ${xs} ${r2(majorTop)} L ${xe} ${r2(endTop)} M ${xs} ${r2(majorBot)} L ${xe} ${r2(2 * axis - endTop)}`,
+    end: { y1: r2(endTop), y2: r2(2 * axis - endTop) },
+    top: top.d,
+    flip: `matrix(1 0 0 -1 ${r2(pb / 2)} ${2 * axis})`,
+    helix,
+    cfg: { id: pair.id, label: pair.cut, K, tx, ty, focusB, focusC, xs, xe, rootB, taper, x0Map, boltView, W, H },
+  };
+}
+const intros = pairs.map(introFor);
 ---
-<figure class="cmp" data-cmp data-intro={JSON.stringify(intro)}>
+<figure class="cmp" data-cmp data-intro={JSON.stringify(Object.fromEntries(intros.map((x) => [x.id, x.cfg])))}>
   <script is:inline>
     // Decide before first paint whether the intro plays, so nothing flashes.
     try {
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (!reduce && !localStorage.getItem("ta-intro-seen")) document.currentScript.parentElement.classList.add("intro-on");
+      if (!reduce) document.currentScript.parentElement.classList.add("intro-on");
     } catch (e) {}
   </script>
   <div class="cmp-head">
@@ -115,26 +133,26 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
 
       <!-- Intro: the bolt, its thread being cut, then the zoom -->
       <g class="cmp-intro" data-intro-group aria-hidden="true">
-        <g data-intro-zoom>
-          <!-- head (side view of a hex) and plain shank -->
-          <path d={head} class="in-line" />
-          <path d={`M 262 ${majorTop} H ${xs} M 262 ${majorBot} H ${xs}`} class="in-line" />
-          <line x1="90" y1={axis} x2={xe + 30} y2={axis} class="in-axis" />
-          <!-- blank, still to be cut -->
-          <g clip-path="url(#cut-blank)">
-            <path d={`M ${xs} ${majorTop} H ${xe} M ${xs} ${majorBot} H ${xe}`} class="in-line" />
+        {intros.map((n, i) => (
+          <g data-intro-zoom={n.id} hidden={i !== 0}>
+            <!-- head (side view of a hex) and plain shank -->
+            <path d={n.head} class="in-line" />
+            <path d={n.shank} class="in-line" />
+            <line x1="90" y1={axis} x2={xe + 30} y2={axis} class="in-axis" />
+            <!-- blank, still to be cut -->
+            <g clip-path="url(#cut-blank)"><path d={n.blank} class="in-line" /></g>
+            <!-- the cut thread: top edge, bottom edge (half a pitch along), helix lines -->
+            <g clip-path="url(#cut-done)">
+              <path d={n.top} class="in-line in-edge" />
+              <path d={n.top} class="in-line" transform={n.flip} />
+              <path d={n.helix} class="in-line in-thin" />
+            </g>
+            <line x1={xe} y1={n.end.y1} x2={xe} y2={n.end.y2} class="in-line" />
           </g>
-          <!-- the cut thread: top edge, bottom edge (half a pitch along), helix lines -->
-          <g clip-path="url(#cut-done)">
-            <path d={top.d} class="in-line in-edge" />
-            <path d={top.d} class="in-line" transform={`matrix(1 0 0 -1 ${r2(pb / 2)} ${2 * axis})`} />
-            <path d={helix} class="in-line in-thin" />
-          </g>
-          <line x1={xe} y1={majorTop} x2={xe} y2={majorBot} class="in-line" />
-        </g>
+        ))}
         <!-- the cutting tool rides along the top edge, outside the zoom -->
         <path data-tool d="M 0 0 L -9 -16 L 9 -16 Z" class="in-tool" />
-        <text x="640" y="230" class="dw-text in-label" text-anchor="middle" data-intro-label>Cutting a 1/2 in NPT thread</text>
+        <text x="640" y="230" class="dw-text in-label" text-anchor="middle" data-intro-label>{pairs[0].cut}</text>
       </g>
     </svg>
   </div>
@@ -179,16 +197,11 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
       });
       infos.forEach((n) => (n.hidden = n.dataset.info !== id));
     };
-    tabs.forEach((t) =>
-      t.addEventListener("click", () => {
-        stopIntro();
-        show(t.dataset.pair!);
-      }),
-    );
-
-    // ---- Intro ----
-    const cfg = JSON.parse(root.dataset.intro ?? "{}");
-    const zoom = root.querySelector<SVGGElement>("[data-intro-zoom]")!;
+    // ---- Intro: cut the picked pair's thread, then zoom onto the comparator ----
+    const cfgs = JSON.parse(root.dataset.intro ?? "{}");
+    let cfg = cfgs[tabs[0].dataset.pair!];
+    const zooms = [...root.querySelectorAll<SVGGElement>("[data-intro-zoom]")];
+    let zoom = zooms[0];
     const tool = root.querySelector<SVGPathElement>("[data-tool]")!;
     const label = root.querySelector<SVGTextElement>("[data-intro-label]")!;
     const clipDone = root.querySelector<SVGRectElement>("[data-clip-done]")!;
@@ -224,7 +237,7 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
       clipDone.setAttribute("x", String(cutX));
       clipDone.setAttribute("width", String(cfg.xe - cutX));
       clipBlank.setAttribute("width", String(Math.max(0, cutX - cfg.xs)));
-      tool.setAttribute("transform", `translate(${cutX} ${cfg.rootB})`);
+      tool.setAttribute("transform", `translate(${cutX} ${cfg.rootB + cfg.taper * (cutX - cfg.x0Map)})`);
       tool.style.opacity = cut < 1 ? "1" : String(1 - clamp((ms - 1300) / 250));
 
       const z = ease(clamp((ms - 1600) / 1100));
@@ -243,28 +256,25 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
       animating = false;
       setView(finalView());
       root!.classList.remove("intro-on", "intro-running");
-      show("pipe", false);
+      show(cfg.id, false);
       // side A is already in place from the zoom; draw side B over it
-      const g = groups.find((x) => x.dataset.group === "pipe")!;
+      const g = groups.find((x) => x.dataset.group === cfg.id)!;
       const [b, a] = g.querySelectorAll<SVGPathElement>(".dw-draw");
       a.style.animation = "none";
       a.style.strokeDashoffset = "0"; // already drawn by the zoom
       restartDraw([b]);
     }
 
-    function stopIntro() {
-      if (root!.classList.contains("intro-on")) {
-        cancelAnimationFrame(raf);
-        root!.classList.remove("intro-on", "intro-running");
-        animating = false;
-        setView(finalView());
-      }
-    }
-
-    function play() {
+    function play(id: string) {
+      cancelAnimationFrame(raf);
+      cfg = cfgs[id];
+      zooms.forEach((z) => z.toggleAttribute("hidden", z.dataset.introZoom !== id));
+      zoom = zooms.find((z) => z.dataset.introZoom === id)!;
+      label.textContent = cfg.label;
       root!.classList.add("intro-on", "intro-running");
       animating = true;
-      show("pipe", false);
+      show(id, false);
+      frame(0);
       const start = performance.now();
       const step = (now: number) => {
         const ms = now - start;
@@ -273,10 +283,15 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
         else finish();
       };
       raf = requestAnimationFrame(step);
-      try {
-        localStorage.setItem("ta-intro-seen", "1");
-      } catch {}
     }
+
+    // Picking a pair cuts that pair's thread (or just redraws, under reduced motion).
+    tabs.forEach((t) =>
+      t.addEventListener("click", () => {
+        if (reduce.matches) show(t.dataset.pair!);
+        else play(t.dataset.pair!);
+      }),
+    );
 
     if (root.classList.contains("intro-on")) {
       animating = true;
@@ -285,7 +300,7 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
       const io = new IntersectionObserver((entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           io.disconnect();
-          play();
+          play(cfg.id);
         }
       }, { threshold: 0.4 });
       io.observe(root.querySelector(".cmp-drawing")!);
@@ -293,10 +308,6 @@ const intro = { K, tx, ty, focusB, focusC, xs, xe, rootB: (rootC - ty) / K, bolt
 
     const replay = root.querySelector<HTMLButtonElement>("[data-replay]")!;
     if (reduce.matches) replay.hidden = true;
-    replay.addEventListener("click", () => {
-      cancelAnimationFrame(raf);
-      frame(0);
-      play();
-    });
+    replay.addEventListener("click", () => play(cfg.id));
   }
 </script>

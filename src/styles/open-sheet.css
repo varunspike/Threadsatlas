@@ -20,17 +20,17 @@ html[data-design="sheet"][data-theme="dark"] { --b-sky: #0f2547; --b-sky-2: #0c1
 @keyframes b-load { 0% { transform: scaleX(0); opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
 /* ---------- hero ---------- */
-.b-hero { position: relative; min-height: calc(100svh - var(--rd-head-h)); display: grid; grid-template-rows: 1fr auto; background: linear-gradient(180deg, var(--b-sky) 0%, var(--b-sky-2) 45%, var(--paper) 100%); margin-top: calc(var(--rd-head-h) * -1); padding-top: var(--rd-head-h); overflow: clip; }
-.b-hero-in { text-align: center; display: grid; justify-items: center; align-content: center; padding-block: 4rem 2rem; position: relative; z-index: 2; }
-.b-title { font: 400 clamp(2.8rem, 1rem + 6.6vw, 7.6rem)/1 var(--serif); letter-spacing: -0.035em; max-width: 11em; margin: 0; text-wrap: balance; }
+.b-hero { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: linear-gradient(180deg, var(--b-sky) 0%, var(--b-sky-2) 45%, var(--paper) 100%); margin-top: calc(var(--rd-head-h) * -1); padding-top: var(--rd-head-h); overflow: clip; }
+.b-hero-in { text-align: center; display: grid; justify-items: center; align-content: center; padding-block: clamp(1.5rem, 5svh, 3.5rem) clamp(1rem, 3svh, 2rem); position: relative; z-index: 2; }
+.b-title { font: 400 clamp(2.4rem, min(1rem + 4.4vw, 8.5svh), 5.75rem)/1.02 var(--serif); letter-spacing: -0.035em; max-width: 11em; margin: 0; text-wrap: balance; }
 .rd-motion .b-title .w > span { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
 .rd-ready .b-title .w > span { opacity: 1; transform: none; filter: none; transition: opacity 1s var(--rd-ease) calc(var(--i) * 70ms), transform 1.2s var(--rd-ease) calc(var(--i) * 70ms), filter 1s var(--rd-ease) calc(var(--i) * 70ms); }
-.b-lead { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); color: var(--ink-2); max-width: 34rem; margin: 1.5rem 0 0; }
-.b-search { width: min(100%, 38rem); margin-top: 2rem; text-align: left; }
+.b-lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); color: var(--ink-2); max-width: 34rem; margin: clamp(0.8rem, 2svh, 1.4rem) 0 0; }
+.b-search { width: min(100%, 38rem); margin-top: clamp(1rem, 3svh, 2rem); text-align: left; }
 [data-design="sheet"] .search-box { border-radius: 999px; border-color: transparent; background: var(--sheet); box-shadow: 0 1rem 2.5rem -1.2rem var(--shadow-color); padding-inline: 1.2rem; }
 [data-design="sheet"] .search-try { justify-content: center; }
 [data-design="sheet"] .search-results { text-align: left; }
-.b-horizon { position: relative; height: clamp(12rem, 30vh, 18rem); }
+.b-horizon { position: relative; height: clamp(9rem, 27svh, 16rem); }
 .b-hill { position: absolute; left: 0; right: 0; bottom: 0; transform: translateY(calc(var(--py, 0) * var(--k, 0px))); }
 .b-hill svg { height: 100%; width: auto; max-width: none; aspect-ratio: 9600 / 400; display: block; }
 .b-hill path { stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -181,14 +181,18 @@ main.bleed { padding-block: 0; }
 /* Dark mode: a blueprint sheet. A fine drafting grid (heavier every sixth
    line) behind the home hero and thread headers, and chalk-line outlines on the
    horizon, so the dark theme reads as a drawing rather than plain navy. */
-html[data-design="sheet"] { --bp-minor: transparent; --bp-major: transparent; --bp-chalk: transparent; }
+html[data-design="sheet"] { --bp-minor: transparent; --bp-major: transparent; --bp-fade: transparent; }
 @media (prefers-color-scheme: dark) {
-  html[data-design="sheet"]:not([data-theme="light"]) { --bp-minor: rgb(150 185 255 / 0.05); --bp-major: rgb(150 185 255 / 0.1); --bp-chalk: rgb(205 222 255 / 0.55); }
+  html[data-design="sheet"]:not([data-theme="light"]) { --bp-minor: rgb(150 185 255 / 0.05); --bp-major: rgb(150 185 255 / 0.1); --bp-fade: var(--paper); }
+  html[data-design="sheet"]:not([data-theme="light"]) .b-hill-0 path, html[data-design="sheet"]:not([data-theme="light"]) .b-hill-1 path { stroke: rgb(205 222 255 / 0.38); }
+  html[data-design="sheet"]:not([data-theme="light"]) .b-hill-2 path { stroke: rgb(205 222 255 / 0.55); }
 }
-html[data-design="sheet"][data-theme="dark"] { --bp-minor: rgb(150 185 255 / 0.05); --bp-major: rgb(150 185 255 / 0.1); --bp-chalk: rgb(205 222 255 / 0.55); }
+html[data-design="sheet"][data-theme="dark"] { --bp-minor: rgb(150 185 255 / 0.05); --bp-major: rgb(150 185 255 / 0.1); --bp-fade: var(--paper); }
+html[data-design="sheet"][data-theme="dark"] .b-hill-0 path, html[data-design="sheet"][data-theme="dark"] .b-hill-1 path { stroke: rgb(205 222 255 / 0.38); }
+html[data-design="sheet"][data-theme="dark"] .b-hill-2 path { stroke: rgb(205 222 255 / 0.55); }
 html[data-design="sheet"] .b-hero, html[data-design="sheet"] .b-th-head {
   background-image:
-    linear-gradient(to bottom, transparent 55%, var(--paper)),
+    linear-gradient(to bottom, transparent 55%, var(--bp-fade)),
     linear-gradient(var(--bp-major) 1px, transparent 1px), linear-gradient(90deg, var(--bp-major) 1px, transparent 1px),
     linear-gradient(var(--bp-minor) 1px, transparent 1px), linear-gradient(90deg, var(--bp-minor) 1px, transparent 1px);
   background-size: auto, 9rem 9rem, 9rem 9rem, 1.5rem 1.5rem, 1.5rem 1.5rem;
@@ -201,5 +205,7 @@ html[data-design="sheet"] .b-hero {
     linear-gradient(180deg, var(--b-sky) 0%, var(--b-sky-2) 45%, var(--paper) 100%);
   background-size: 9rem 9rem, 9rem 9rem, 1.5rem 1.5rem, 1.5rem 1.5rem, auto;
 }
-html[data-design="sheet"] .b-hill-0 path, html[data-design="sheet"] .b-hill-1 path { stroke: color-mix(in srgb, var(--bp-chalk) 70%, transparent); }
-html[data-design="sheet"] .b-hill-2 path { stroke: var(--bp-chalk); }
+
+/* The Open Sheet sky on every page: the top of each page starts in the same
+   blue as the home hero and fades into the paper. */
+html[data-design="sheet"] body { background: linear-gradient(180deg, var(--b-sky) 0, var(--b-sky-2) 18rem, var(--paper) 40rem) no-repeat, var(--paper); }
