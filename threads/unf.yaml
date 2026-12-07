@@ -47,9 +47,9 @@ extras:
   notes:
     - "Stress area is calculated with As = 0.7854 × (d − 0.9743/n)², converted to mm²."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form)", edition: "add edition" }
-  unverified_fields: [core.do_not_mate, modules.fastener.property_classes]
+  unverified_fields: []

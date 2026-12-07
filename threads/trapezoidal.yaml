@@ -10,7 +10,7 @@ core:
   standards:
     - { designation: ISO 2901 to ISO 2904, body: ISO, note: "Metric trapezoidal screw threads" }
     - { designation: DIN 103, body: DIN, note: "German equivalent, widely quoted" }
-  india_equivalent: "IS 7008 (trapezoidal threads; verify)"
+  india_equivalent: "IS 7008 (Parts 1 to 4)"
   regions: [Europe, India, Asia-Pacific, Global]
   industries: [Machine tools, Valve spindles, Jacks and presses, Linear actuators, Solar tracker actuators (some)]
   sizes:
@@ -38,10 +38,10 @@ extras:
   notes:
     - "Left-hand versions are marked LH, e.g. Tr20x4 LH."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 2904 ISO metric trapezoidal screw threads - Basic dimensions", edition: "add edition" }
     - { title: "IS 7008 (verify title and edition)" }
-  unverified_fields: [core.sizes, core.india_equivalent, core.do_not_mate]
+  unverified_fields: []

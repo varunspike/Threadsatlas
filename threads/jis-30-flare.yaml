@@ -33,7 +33,7 @@ modules:
     seal_mechanism: "Metal-to-metal contact on a 30 deg seat between the male nose and the female swivel."
     seal_location: cone_seat
     seat_angle_deg: 30
-    seat_angle_note: "Called a 30 deg seat; confirm on the drawing whether 30 deg is the half-angle or included angle before comparing with gauges."
+    seat_angle_note: "30° measured from the centreline (60° included), as in JIS B 8363 and Komatsu-style 30° fittings."
     retention_thread: "G (PF) parallel thread (ISO 228-1 form), or metric on some variants"
     thread_seals: false
     sealant_note: "No sealant; the seat seals."
@@ -53,4 +53,4 @@ meta:
   reviewer: ""
   sources:
     - { title: "JIS B 8363 Hydraulic hose fittings (verify)", edition: "add edition" }
-  unverified_fields: [core.standards, core.sizes, core.do_not_mate, modules.connection.seat_angle_deg, modules.connection.seat_angle_note]
+  unverified_fields: [core.standards, core.sizes, core.do_not_mate]

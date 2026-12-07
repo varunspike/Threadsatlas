@@ -74,7 +74,7 @@ export const SEAL_LABELS = {
   copper_washer: "Copper washer",
   gasket: "Gasket",
   cutting_edge: "Cutting edge",
-  other: "Other",
+  other: "Separate seat or gasket",
 };
 
 export const SEAL_LOCATION_LABELS = {

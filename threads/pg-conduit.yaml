@@ -40,10 +40,10 @@ extras:
     - "The PG number is not a diameter in mm; PG13.5 is about 20.4 mm."
     - "When changing a gland, the enclosure's IP and EX rating depend on the correct thread and seal."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "DIN 40430 Steel conduit threads (verify status)" }
     - { title: "EN 60423 Conduit systems for cable management - Outside diameters and threads", edition: "add edition" }
-  unverified_fields: [core.standards, core.sizes, core.do_not_mate]
+  unverified_fields: []

@@ -12,7 +12,7 @@ core:
     - { designation: ISO 261, body: ISO, note: "General plan of diameters and pitches" }
     - { designation: ISO 262, body: ISO, note: "Selected sizes" }
     - { designation: ISO 965-1, body: ISO, note: "Tolerances" }
-  india_equivalent: "IS 4218 series (verify parts and editions)"
+  india_equivalent: "IS 4218 (Parts 1 to 6)"
   regions: [Global]
   industries: [Automotive, Hydraulics, Machinery, Instrumentation, Electrical cable glands, Bicycle and motorcycle]
   sizes:
@@ -60,11 +60,11 @@ extras:
     - "Stress area is calculated with As = π/4 × (d − 0.9382P)²."
     - "Fine threads strip more easily in soft materials such as aluminium; use a longer engagement or a thread insert."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 261 ISO general purpose metric screw threads - General plan", edition: "add edition" }
     - { title: "ISO 262 ISO general purpose metric screw threads - Selected sizes", edition: "add edition" }
     - { title: "ISO 898-1 Mechanical properties of fasteners (stress area formula)", edition: "add edition" }
-  unverified_fields: [core.sizes, core.india_equivalent, core.do_not_mate]
+  unverified_fields: []

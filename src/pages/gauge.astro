@@ -23,6 +23,7 @@ const data = threads
         od: s.major_dia_mm ?? (s.major_dia_in != null ? +(s.major_dia_in * 25.4).toFixed(3) : null),
         p: s.pitch_mm ?? (s.tpi ? +(25.4 / s.tpi).toFixed(4) : null),
         tpi: s.tpi ?? null,
+        a: s.angle_deg ?? null, // this size's own angle, when it differs
       }))
       .filter((s) => s.p),
   }))
@@ -161,7 +162,7 @@ const families = [...new Set(data.map((t) => t.family))];
 <script>
   import { profileEdge } from "../lib/drawing.js";
 
-  type Size = { d: string; od: number | null; p: number; tpi: number | null };
+  type Size = { d: string; od: number | null; p: number; tpi: number | null; a: number | null };
   type T = { slug: string; name: string; family: string; angle: number; rounded: boolean; tapered: boolean; power: boolean; dnm: string[]; sizes: Size[] };
   const DATA: T[] = JSON.parse(document.getElementById("gauge-data")?.textContent ?? "[]");
   const bySlug = new Map(DATA.map((t) => [t.slug, t]));
@@ -261,12 +262,13 @@ const families = [...new Set(data.map((t) => t.family))];
     target.replaceChildren();
     const width = target.parentElement!.clientWidth;
     const P = s.p * k; // px per pitch
-    const half = ((t.angle / 2) * Math.PI) / 180;
+    const ang = s.a ?? t.angle, rnd = s.a != null && s.a !== t.angle ? s.a === 55 : t.rounded;
+    const half = ((ang / 2) * Math.PI) / 180;
     const sharpH = P / (2 * Math.tan(half));
     const top = 10;
     const rootY = top + sharpH * (t.power ? 0.75 : 1);
     const flat = t.power ? 0.37 : 1 / 8;
-    const edge = profileEdge({ x0: 0, teeth: Math.ceil(width / P) + 1, pitch: P, angle: t.angle, rootY, rounded: t.rounded, flat });
+    const edge = profileEdge({ x0: 0, teeth: Math.ceil(width / P) + 1, pitch: P, angle: ang, rootY, rounded: rnd, flat });
     const bodyH = opts.ruler ? Math.max(18, Math.min(60, 6 * k)) : 8;
     const baseY = rootY + bodyH;
     let h = baseY;
@@ -339,7 +341,7 @@ const families = [...new Set(data.map((t) => t.family))];
     const foot = $<HTMLElement>("[data-g-foot]");
     foot.replaceChildren();
     const facts = document.createElement("p");
-    facts.textContent = `${t.angle}° thread, ${t.tapered ? "tapered" : "parallel"}, pitch ${fmt(s.p)} mm${s.tpi ? ` (${s.tpi} per inch)` : ""}${s.od ? `, outside diameter about ${fmt(s.od, 2)} mm` : ""}. Ticks mark every crest; numbers count crests.`;
+    facts.textContent = `${s.a ?? t.angle}° thread, ${t.tapered ? "tapered" : "parallel"}, pitch ${fmt(s.p)} mm${s.tpi ? ` (${s.tpi} per inch)` : ""}${s.od ? `, outside diameter about ${fmt(s.od, 2)} mm` : ""}. Ticks mark every crest; numbers count crests.`;
     const links = document.createElement("p");
     const a1 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/`, textContent: `Open the ${t.name} page` });
     const a2 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/#dnm`, textContent: "what it must not be mated with" });
@@ -361,7 +363,7 @@ const families = [...new Set(data.map((t) => t.family))];
       const meta = document.createElement("span");
       meta.className = "look-meta";
       const dnm = t.dnm.includes(c.t.slug) || c.t.dnm.includes(t.slug) ? " Listed as do not mate." : "";
-      meta.textContent = ` ${c.t.angle}°, ${c.t.tapered ? "tapered" : "parallel"}, ${fmt(c.s.p)} mm pitch. ${c.why}.${dnm}`;
+      meta.textContent = ` ${c.s.a ?? c.t.angle}°, ${c.t.tapered ? "tapered" : "parallel"}, ${fmt(c.s.p)} mm pitch. ${c.why}.${dnm}`;
       head.append(a, meta);
       if (dnm) row.classList.add("look-dnm");
       const box = document.createElement("div");
@@ -434,7 +436,7 @@ const families = [...new Set(data.map((t) => t.family))];
       n.textContent = `${r.t.name} ${r.s.d}`;
       const m = document.createElement("span");
       m.className = "match-meta";
-      m.textContent = `${r.t.family}. ${r.t.angle}°, ${r.t.tapered ? "tapered" : "parallel"}, ${fmt(r.s.p)} mm pitch${r.s.od ? `, OD ${fmt(r.s.od, 2)} mm` : ""}`;
+      m.textContent = `${r.t.family}. ${r.s.a ?? r.t.angle}°, ${r.t.tapered ? "tapered" : "parallel"}, ${fmt(r.s.p)} mm pitch${r.s.od ? `, OD ${fmt(r.s.od, 2)} mm` : ""}`;
       b.append(n, m);
       b.addEventListener("click", () => {
         selT.value = r.t.slug;

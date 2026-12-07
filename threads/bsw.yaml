@@ -8,8 +8,8 @@ core:
   angle_deg: 55
   crest_root: Rounded crests and roots
   standards:
-    - { designation: BS 84, body: BSI, note: "Parallel screw threads of Whitworth form (withdrawn; verify status)" }
-  india_equivalent: "Older Indian drawings may refer to IS 1368 or BS 84 for Whitworth threads (verify)"
+    - { designation: BS 84, body: BSI, edition: "1956", note: "Parallel screw threads of Whitworth form (withdrawn, obsolescent)" }
+  india_equivalent: "No current Indian standard for BSW fasteners. IS 1368 covers screw-thread dimensions in general, not BSW specifically; older Indian Whitworth fastener standards (IS 1363 / IS 1364, earlier editions) may appear on legacy drawings"
   regions: [UK, India, Commonwealth countries, legacy equipment]
   industries: [Legacy machinery, Older pumps and motors, Railways (legacy), Restoration]
   sizes:
@@ -46,9 +46,9 @@ extras:
   notes:
     - "BSF is the fine Whitworth series (e.g. 1/4-26 BSF). Add a separate page when needed."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
-    - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "add edition" }
-  unverified_fields: [core.standards, core.india_equivalent, core.do_not_mate]
+    - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "1956" }
+  unverified_fields: []

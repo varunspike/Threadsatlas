@@ -53,10 +53,10 @@ extras:
     - "Stress area is calculated with As = 0.7854 × (d − 0.9743/n)², converted to mm²."
     - "Numbered sizes (#4, #6, #8, #10) are small screw sizes; #10 is 0.190 in (4.83 mm)."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form)", edition: "add edition" }
     - { title: "SAE J429 Mechanical and Material Requirements for Externally Threaded Fasteners", edition: "add edition" }
-  unverified_fields: [core.do_not_mate, modules.fastener.property_classes]
+  unverified_fields: []

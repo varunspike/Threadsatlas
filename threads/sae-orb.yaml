@@ -52,10 +52,10 @@ extras:
     - "Male end: look for the O-ring under the thread; straight thread, no taper."
     - "Port: flat spot-face with a small chamfer at the thread start."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "SAE J1926 Connections for General Use and Fluid Power - Ports and Stud Ends with ASME B1.1 Threads and O-Ring Sealing", edition: "add edition" }
     - { title: "ISO 11926", edition: "add edition" }
-  unverified_fields: [core.sizes, core.do_not_mate]
+  unverified_fields: []

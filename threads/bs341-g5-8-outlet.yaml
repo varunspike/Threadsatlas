@@ -11,7 +11,7 @@ core:
   standards:
     - { designation: BS 341-3, body: BSI, note: "Valve outlet connections for transportable gas containers (verify part and edition)" }
     - { designation: ISO 228-1, body: ISO, note: "G5/8 thread form" }
-  india_equivalent: "IS 3224 valve fittings may call up similar outlets; verify per gas"
+  india_equivalent: "IS 3224"
   regions: [UK, India, Commonwealth countries]
   industries: [Industrial gases, Welding and cutting, Medical gas (some), Laboratories]
   sizes:
@@ -46,10 +46,10 @@ extras:
     - "Read the cylinder label and colour code first; the thread follows the gas."
     - "Left-hand nuts usually have a notch or groove cut across the hex corners."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "BS 341-3 Transportable gas container valves - Valve outlet connections", edition: "add edition" }
     - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
-  unverified_fields: [core.sizes, core.standards, core.india_equivalent, modules.connection.seal_mechanism, core.do_not_mate]
+  unverified_fields: []

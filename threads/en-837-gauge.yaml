@@ -6,6 +6,7 @@ core:
   family: gauge_connection
   geometry: parallel
   angle_deg: 55
+  angle_note: "55° for G sizes, 60° for metric sizes"
   standards:
     - { designation: EN 837-1, body: CEN, note: "Bourdon tube pressure gauges, including connection dimensions" }
     - { designation: EN 837-3, body: CEN, note: "Diaphragm and capsule gauges" }
@@ -14,8 +15,8 @@ core:
   sizes:
     - { designation: G1/4 B, major_dia_mm: 13.157, tpi: 19 }
     - { designation: G1/2 B, major_dia_mm: 20.955, tpi: 14 }
-    - { designation: M12x1.5, major_dia_mm: 12, pitch_mm: 1.5 }
-    - { designation: M20x1.5, major_dia_mm: 20, pitch_mm: 1.5 }
+    - { designation: M12x1.5, major_dia_mm: 12, pitch_mm: 1.5, angle_deg: 60 }
+    - { designation: M20x1.5, major_dia_mm: 20, pitch_mm: 1.5, angle_deg: 60 }
   mates_with:
     - { thread: en-837-gauge, fit_note: "Gauge stem into a gauge port, gauge adapter or valve with the matching thread and a flat seal face." }
   do_not_mate:

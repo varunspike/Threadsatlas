@@ -25,6 +25,7 @@ const data = threads
         od: s.major_dia_mm ?? (s.major_dia_in != null ? +(s.major_dia_in * 25.4).toFixed(3) : null),
         p: s.pitch_mm ?? (s.tpi ? +(25.4 / s.tpi).toFixed(4) : null),
         tpi: s.tpi ?? null,
+        a: s.angle_deg ?? null, // this size's own angle, when it differs
       }))
       .filter((s) => s.p),
   }))
@@ -88,7 +89,7 @@ const families = [...new Set(data.map((t) => t.family))];
 
 <script>
   import { profileEdge } from "../lib/drawing.js";
-  type Size = { d: string; od: number | null; p: number; tpi: number | null };
+  type Size = { d: string; od: number | null; p: number; tpi: number | null; a: number | null };
   type T = { slug: string; name: string; full: string; family: string; angle: number; rounded: boolean; tapered: boolean; power: boolean; seals: string; std: string; dnm: { t: string; sev: string; why: string }[]; sizes: Size[] };
   const DATA: T[] = JSON.parse(document.getElementById("cmpt-data")!.textContent!);
   const by = new Map(DATA.map((t) => [t.slug, t]));
@@ -110,9 +111,19 @@ const families = [...new Set(data.map((t) => t.family))];
     const listed = A.th.dnm.find((d) => d.t === B.th.slug) ?? B.th.dnm.find((d) => d.t === A.th.slug);
     const dp = Math.abs(A.z.p - B.z.p) / A.z.p;
     const dd = A.z.od && B.z.od ? Math.abs(A.z.od - B.z.od) / A.z.od : null;
+    const angA = A.z.a ?? A.th.angle, angB = B.z.a ?? B.th.angle;
+    const sameForm = angA === angB && A.th.tapered === B.th.tapered;
     let cls = "ok", head = "", body = "";
     if (A.th.slug === B.th.slug && A.z.d === B.z.d) { head = "Same thread and size: these mate."; body = "Male and female of the same thread and size. Still check the seal type on the thread's page."; }
     else if (listed) { cls = listed.sev === "critical" ? "bad" : "warn"; head = listed.sev === "critical" ? "Do not mate these." : "Avoid mating these."; body = listed.why; }
+    else if (sameForm && dp < 0.01 && dd != null && dd < 0.01) {
+      const sealsDiffer = A.th.seals !== B.th.seals;
+      cls = sealsDiffer ? "warn" : "ok";
+      head = "Same thread form: they screw together.";
+      body = sealsDiffer
+        ? `The thread is identical, but they seal differently. ${A.th.name} seals on: ${A.th.seals.toLowerCase()}. ${B.th.name} seals on: ${B.th.seals.toLowerCase()}. Check the seal faces before fitting.`
+        : "Same angle, pitch, diameter and form. Still check the seal type on each page.";
+    }
     else if (dp < 0.01 && dd != null && dd < 0.04) { cls = "warn"; head = "Close enough to start by hand. Do not mix them."; body = `Same pitch and a diameter within ${fmt(dd * 100, 1)}%. They may screw together, but they are different threads and will not seal or hold as designed.`; }
     else if (dp < 0.01) { cls = "info"; head = "Same pitch, different size."; body = "They will not fit each other, but a pitch gauge alone cannot tell them apart. Measure the diameter."; }
     else { cls = "info"; head = "These will not engage."; body = `The pitch differs by ${fmt(dp * 100, 1)}%${dd != null ? ` and the diameter by ${fmt(dd * 100, 1)}%` : ""}. Easy to tell apart with a pitch gauge.`; }
@@ -132,12 +143,13 @@ const families = [...new Set(data.map((t) => t.family))];
     const k = Math.min(70, 120 / Math.max(A.z.p, B.z.p)); // px per mm, so the coarser pitch is ~120 px
     el("line", { x1: 0, y1: mid, x2: W, y2: mid, class: "dw-axis" }, svg);
     for (const [S, cls] of [[B, "dw-line dw-alt"], [A, "dw-line"]] as const) {
-      const P = S.z.p * k, half = (S.th.angle / 2) * Math.PI / 180, sharp = P / (2 * Math.tan(half));
-      const e = profileEdge({ x0: 12, teeth: Math.ceil(W / P) + 1, pitch: P, angle: S.th.angle, rootY: mid + sharp / 2, rounded: S.th.rounded, taper: S.th.tapered ? -0.035 : 0, flat: S.th.power ? 0.37 : 1 / 8 });
+      const ang = S.z.a ?? S.th.angle, rnd = S.z.a != null && S.z.a !== S.th.angle ? S.z.a === 55 : S.th.rounded;
+      const P = S.z.p * k, half = (ang / 2) * Math.PI / 180, sharp = P / (2 * Math.tan(half));
+      const e = profileEdge({ x0: 12, teeth: Math.ceil(W / P) + 1, pitch: P, angle: ang, rootY: mid + sharp / 2, rounded: rnd, taper: S.th.tapered ? -0.035 : 0, flat: S.th.power ? 0.37 : 1 / 8 });
       el("path", { d: e.d, class: cls }, svg);
     }
-    $("[data-k=a]").textContent = `A: ${A.th.name} ${A.z.d}, ${A.th.angle}°, ${fmt(A.z.p)} mm pitch`;
-    $("[data-k=b]").textContent = `B: ${B.th.name} ${B.z.d}, ${B.th.angle}°, ${fmt(B.z.p)} mm pitch`;
+    $("[data-k=a]").textContent = `A: ${A.th.name} ${A.z.d}, ${A.z.a ?? A.th.angle}°, ${fmt(A.z.p)} mm pitch`;
+    $("[data-k=b]").textContent = `B: ${B.th.name} ${B.z.d}, ${B.z.a ?? B.th.angle}°, ${fmt(B.z.p)} mm pitch`;
   }
 
   function rows(A: ReturnType<typeof pick>, B: ReturnType<typeof pick>) {
@@ -145,8 +157,8 @@ const families = [...new Set(data.map((t) => t.family))];
       ["Thread", A.th.full, B.th.full],
       ["Size", A.z.d, B.z.d],
       ["Family", A.th.family, B.th.family],
-      ["Thread angle", `${A.th.angle}°`, `${B.th.angle}°`],
-      ["Crests", A.th.rounded ? "Rounded" : "Flat", B.th.rounded ? "Rounded" : "Flat"],
+      ["Thread angle", `${A.z.a ?? A.th.angle}°`, `${B.z.a ?? B.th.angle}°`],
+      ["Crests", (A.z.a != null && A.z.a !== A.th.angle ? A.z.a === 55 : A.th.rounded) ? "Rounded" : "Flat", (B.z.a != null && B.z.a !== B.th.angle ? B.z.a === 55 : B.th.rounded) ? "Rounded" : "Flat"],
       ["Form", A.th.tapered ? "Tapered" : "Parallel", B.th.tapered ? "Tapered" : "Parallel"],
       ["Pitch, mm", fmt(A.z.p), fmt(B.z.p)],
       ["Threads per inch", A.z.tpi ? String(A.z.tpi) : fmt(25.4 / A.z.p, 2), B.z.tpi ? String(B.z.tpi) : fmt(25.4 / B.z.p, 2)],

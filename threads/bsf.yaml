@@ -8,7 +8,7 @@ core:
   angle_deg: 55
   crest_root: Rounded crests and roots
   standards:
-    - { designation: BS 84, body: BSI, note: "Parallel screw threads of Whitworth form (withdrawn; verify status)" }
+    - { designation: BS 84, body: BSI, edition: "1956", note: "Parallel screw threads of Whitworth form (withdrawn, obsolescent)" }
   regions: [UK, India, Commonwealth countries, legacy equipment]
   industries: [Legacy machinery, Classic vehicles and motorcycles, Older pumps and motors, Restoration]
   sizes:
@@ -43,9 +43,9 @@ extras:
     - "Use a Whitworth (55°) pitch gauge. If the pitch is finer than the BSW value for that diameter, it is BSF."
     - "Spanner sizes on Whitworth-era parts do not match AF or metric spanners."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
-    - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "add edition" }
-  unverified_fields: [core.standards, core.sizes, core.do_not_mate]
+    - { title: "BS 84 Specification for parallel screw threads of Whitworth form", edition: "1956" }
+  unverified_fields: []

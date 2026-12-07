@@ -49,9 +49,9 @@ extras:
     - "Measure OD and pitch with a metric pitch gauge."
     - "Look at the port face: an ISO 6149 port has an O-ring cone at the mouth, not a flat spot-face only."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 6149-1/-2/-3 Connections for hydraulic fluid power and general use - Ports and stud ends with ISO 261 metric threads and O-ring sealing", edition: "add edition" }
-  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.check_before_use]
+  unverified_fields: []

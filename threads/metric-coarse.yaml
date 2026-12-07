@@ -12,7 +12,7 @@ core:
     - { designation: ISO 261, body: ISO, note: "General plan of diameters and pitches" }
     - { designation: ISO 262, body: ISO, note: "Selected sizes for screws, bolts and nuts" }
     - { designation: ISO 965-1, body: ISO, note: "Tolerances" }
-  india_equivalent: "IS 4218 series (ISO metric screw threads); IS 1367 series for fastener properties (verify parts and editions)"
+  india_equivalent: "IS 4218 (Parts 1 to 6) for the thread; IS 1367 for fastener mechanical properties"
   regions: [Global]
   industries: [General engineering, Machinery, Automotive, Structural steel, Process plant, Electrical panels, Solar mounting]
   sizes:
@@ -61,12 +61,12 @@ extras:
     - "Tap drill sizes here are the usual workshop sizes for about 75% thread engagement. Check your tap maker's table for hard or soft materials."
     - "Stress area is calculated with As = π/4 × (d − 0.9382P)². It is used for bolt strength calculations."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 261 ISO general purpose metric screw threads - General plan", edition: "add edition" }
     - { title: "ISO 262 ISO general purpose metric screw threads - Selected sizes", edition: "add edition" }
     - { title: "ISO 898-1 Mechanical properties of fasteners (stress area formula)", edition: "add edition" }
     - { title: "IS 4218 ISO metric screw threads", edition: "add edition" }
-  unverified_fields: [core.india_equivalent, core.do_not_mate, modules.fastener.property_classes]
+  unverified_fields: []

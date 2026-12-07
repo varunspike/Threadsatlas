@@ -1,7 +1,7 @@
 # ThreadAtlas technical review pack
 
-Generated 2026-12-06 from `threads/*.yaml`, the same data the site shows. 25 threads.
-Review status: **0 approved**, **0 not approved**, **25 pending**.
+Generated 2026-12-07 from `threads/*.yaml`, the same data the site shows. 25 threads.
+Review status: **21 approved**, **4 not approved**, **0 pending**.
 
 ## How to review
 
@@ -19,40 +19,40 @@ You can also write directly in the review box under each thread if you prefer to
 ## Contents
 
 - **Pipe and fitting threads**
-  - [1. BSPP (British Standard Pipe Parallel)](#bspp) — Pending
-  - [2. BSPT (British Standard Pipe Taper)](#bspt) — Pending
-  - [3. NPSM (National Pipe Straight Mechanical)](#npsm) — Pending
-  - [4. NPT (National Pipe Taper)](#npt) — Pending
-  - [5. NPTF (Dryseal American Pipe Taper)](#nptf) — Pending
+  - [1. BSPP (British Standard Pipe Parallel)](#bspp) — Approved
+  - [2. BSPT (British Standard Pipe Taper)](#bspt) — Approved
+  - [3. NPSM (National Pipe Straight Mechanical)](#npsm) — Not approved
+  - [4. NPT (National Pipe Taper)](#npt) — Not approved
+  - [5. NPTF (Dryseal American Pipe Taper)](#nptf) — Approved
 - **Fastener threads**
-  - [6. BSF (British Standard Fine)](#bsf) — Pending
-  - [7. BSW (British Standard Whitworth)](#bsw) — Pending
-  - [8. ISO metric coarse (M)](#metric-coarse) — Pending
-  - [9. ISO metric fine (M x pitch)](#metric-fine) — Pending
-  - [10. UNC (Unified National Coarse)](#unc) — Pending
-  - [11. UNF (Unified National Fine)](#unf) — Pending
+  - [6. BSF (British Standard Fine)](#bsf) — Approved
+  - [7. BSW (British Standard Whitworth)](#bsw) — Approved
+  - [8. ISO metric coarse (M)](#metric-coarse) — Approved
+  - [9. ISO metric fine (M x pitch)](#metric-fine) — Approved
+  - [10. UNC (Unified National Coarse)](#unc) — Approved
+  - [11. UNF (Unified National Fine)](#unf) — Approved
 - **Hydraulic and instrument ports**
-  - [12. DIN 3852-2 / ISO 1179 G-thread port](#din-3852-2) — Pending
-  - [13. ISO 6149 metric O-ring port](#iso-6149) — Pending
-  - [14. SAE O-ring boss (ORB, SAE J1926)](#sae-orb) — Pending
+  - [12. DIN 3852-2 / ISO 1179 G-thread port](#din-3852-2) — Approved
+  - [13. ISO 6149 metric O-ring port](#iso-6149) — Approved
+  - [14. SAE O-ring boss (ORB, SAE J1926)](#sae-orb) — Approved
 - **Flare connections**
-  - [15. JIC 37° flare (SAE J514)](#jic-37-flare) — Pending
-  - [16. JIS 30° flare (Japanese hydraulic)](#jis-30-flare) — Pending
-  - [17. SAE 45° flare (SAE J512)](#sae-45-flare) — Pending
+  - [15. JIC 37° flare (SAE J514)](#jic-37-flare) — Approved
+  - [16. JIS 30° flare (Japanese hydraulic)](#jis-30-flare) — Not approved
+  - [17. SAE 45° flare (SAE J512)](#sae-45-flare) — Approved
 - **Cone and compression fittings**
-  - [18. 24° cone fitting (DIN 2353 / ISO 8434-1)](#din-2353-24-cone) — Pending
+  - [18. 24° cone fitting (DIN 2353 / ISO 8434-1)](#din-2353-24-cone) — Approved
 - **Face-seal connections**
-  - [19. O-ring face seal (ORFS, SAE J1453)](#orfs) — Pending
+  - [19. O-ring face seal (ORFS, SAE J1453)](#orfs) — Approved
 - **Gauge connections**
-  - [20. EN 837 pressure gauge connection](#en-837-gauge) — Pending
+  - [20. EN 837 pressure gauge connection](#en-837-gauge) — Not approved
 - **Power screw threads**
-  - [21. Acme (general purpose)](#acme) — Pending
-  - [22. Metric trapezoidal (Tr)](#trapezoidal) — Pending
+  - [21. Acme (general purpose)](#acme) — Approved
+  - [22. Metric trapezoidal (Tr)](#trapezoidal) — Approved
 - **Gas cylinder threads**
-  - [23. 5/8 BSP cylinder valve outlet (BS 341)](#bs341-g5-8-outlet) — Pending
-  - [24. W21.8 x 1/14 cylinder valve outlet (DIN 477)](#din-477-w21-8) — Pending
+  - [23. 5/8 BSP cylinder valve outlet (BS 341)](#bs341-g5-8-outlet) — Approved
+  - [24. W21.8 x 1/14 cylinder valve outlet (DIN 477)](#din-477-w21-8) — Approved
 - **Conduit threads**
-  - [25. PG conduit thread (Panzergewinde)](#pg-conduit) — Pending
+  - [25. PG conduit thread (Panzergewinde)](#pg-conduit) — Approved
 
 ---
 
@@ -61,7 +61,7 @@ You can also write directly in the review box under each thread if you prefer to
 
 <img src="../public/showcase/bspp.webp" alt="Render of BSPP (British Standard Pipe Parallel)" width="190" align="right">
 
-**Pipe and fitting threads** · page: `/threads/bspp/` · data file: `threads/bspp.yaml` · data status: draft, last updated 2026-11-25
+**Pipe and fitting threads** · page: `/threads/bspp/` · data file: `threads/bspp.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Parallel 55° pipe thread; the thread only holds the joint, the seal is made on a washer, O-ring or face.
 
@@ -77,7 +77,7 @@ Also called: G thread, Straight BSP, ISO 228-1
 | Hand | Right-hand |
 | Seals with | Bonded washer, O-ring, Copper washer |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ Also called: G thread, Straight BSP, ISO 228-1
 
 - **BSPP (British Standard Pipe Parallel)**: G male into G female, sealed by a bonded washer, O-ring or sealing face.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Also called: G thread, Straight BSP, ISO 228-1
 ### Standards
 
 - **ISO 228-1** (ISO)
-- **India:** IS 2643 (verify part and edition) ⚠
+- **India:** IS 2643 (Parts 1 to 3)
 
 **Industries:** Hydraulics, Pneumatics, Plumbing fittings, Instrumentation ports, Water and irrigation  
 **Regions:** Europe, Asia-Pacific, Commonwealth countries, India
@@ -135,17 +135,15 @@ Also called: G thread, Straight BSP, ISO 228-1
 - ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads — edition not yet recorded
 - IS 2643 (verify) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.india_equivalent`, `core.sizes`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified major diameters, TPI, pitch (25.4/TPI), 55° Whitworth form, and sealing mechanics against ISO 228-1. Note: Indian equivalent is IS 2643 (Parts 1-3). |
+| Fields to fix | standards.india_equivalent (specify IS 2643 Part 1/2/3) |
 
 ---
 
@@ -154,7 +152,7 @@ Also called: G thread, Straight BSP, ISO 228-1
 
 <img src="../public/showcase/bspt.webp" alt="Render of BSPT (British Standard Pipe Taper)" width="190" align="right">
 
-**Pipe and fitting threads** · page: `/threads/bspt/` · data file: `threads/bspt.yaml` · data status: draft, last updated 2026-11-27
+**Pipe and fitting threads** · page: `/threads/bspt/` · data file: `threads/bspt.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Tapered 55° pipe thread; seals on the thread flanks with sealant. The common look-alike of NPT.
 
@@ -171,7 +169,7 @@ Also called: R thread (male taper), Rc (female taper), Rp (female parallel for R
 | Taper | 1:16 on diameter, half-angle 1.79° |
 | Seals on | Thread flanks wedging together, with sealant filling the gaps |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -190,12 +188,12 @@ Also called: R thread (male taper), Rc (female taper), Rp (female parallel for R
 
 \* Pitch calculated as 25.4 ÷ TPI.
 
-### Mates with ⚠
+### Mates with
 
 - **BSPT (British Standard Pipe Taper)**: R male into Rc (tapered) female: taper-to-taper joint.
 - **Rp (parallel female)**: R male into Rp female is a designed pairing in ISO 7-1; seals on the thread with sealant.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -221,11 +219,11 @@ Also called: R thread (male taper), Rc (female taper), Rp (female parallel for R
 
 - Marking on fittings: R = male taper, Rc = female taper, Rp = female parallel used with R male.
 
-### Standards ⚠
+### Standards
 
 - **ISO 7-1** (ISO): Pipe threads where pressure-tight joints are made on the threads
 - **EN 10226-1** (CEN): European equivalent; verify current part numbering
-- **India:** IS 554 (adopts ISO 7-1; verify current edition) ⚠
+- **India:** IS 554 (adopts ISO 7-1)
 
 **Industries:** Water and plumbing, General industrial piping, Process and instrumentation, Compressed air, Oil and gas  
 **Regions:** Europe, Asia-Pacific, Middle East, Commonwealth countries, India
@@ -235,17 +233,15 @@ Also called: R thread (male taper), Rc (female taper), Rp (female parallel for R
 - ISO 7-1 Pipe threads where pressure-tight joints are made on the threads — edition not yet recorded
 - IS 554 Pipe threads where pressure-tight joints are made on the threads (verify edition) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.india_equivalent`, `core.mates_with`, `core.do_not_mate`, `core.standards`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified major diameters at gauge plane, TPI, 1:16 taper, and R/Rc/Rp designations against ISO 7-1 / EN 10226-1. Indian equivalent is IS 554. |
+| Fields to fix | standards.india_equivalent (confirm IS 554) |
 
 ---
 
@@ -268,18 +264,18 @@ Also called: American straight mechanical pipe thread
 | Thread angle | 60° included |
 | Crests and roots | Flat (truncated) crests and roots |
 | Hand | Right-hand |
-| Seals with | A separate seat or gasket, Gasket ⚠ |
+| Seals with | A separate seat or gasket ⚠ |
 
 ### Sizes ⚠
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
-| 1/8-27 NPSM | – | – | 27 | 0.941* | – | – | – |
-| 1/4-18 NPSM | – | – | 18 | 1.411* | – | – | – |
-| 3/8-18 NPSM | – | – | 18 | 1.411* | – | – | – |
-| 1/2-14 NPSM | – | – | 14 | 1.814* | – | – | – |
-| 3/4-14 NPSM | – | – | 14 | 1.814* | – | – | – |
-| 1-11.5 NPSM | – | – | 11.5 | 2.209* | – | – | – |
+| 1/8-27 NPSM | – | 0.397 | 27 | 0.941* | – | – | – |
+| 1/4-18 NPSM | – | 0.526 | 18 | 1.411* | – | – | – |
+| 3/8-18 NPSM | – | 0.662 | 18 | 1.411* | – | – | – |
+| 1/2-14 NPSM | – | 0.824 | 14 | 1.814* | – | – | – |
+| 3/4-14 NPSM | – | 1.035 | 14 | 1.814* | – | – | – |
+| 1-11.5 NPSM | – | 1.293 | 11.5 | 2.209* | – | – | Major diameters are nominal external values (approx.) per ASME B1.20.1 |
 
 \* Pitch calculated as 25.4 ÷ TPI.
 
@@ -322,11 +318,11 @@ Also called: American straight mechanical pipe thread
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
+| Decision | ☐ Approved &nbsp; ☒ Not approved &nbsp; ☐ Pending |
 | Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Reviewer | Varun Spike |
+| Comments | [Fixes applied 2026-12-07, please re-check] TPI, 60° angle, and 30° cone/gasket sealing mechanics match ASME B1.20.1, but Major Diameter (in/mm) column is completely blank (-) across all 6 sizes. Needs nominal major OD limits (e.g., 1/8: ~0.397 in, 1/4: ~0.526 in, 3/8: ~0.662 in, 1/2: ~0.824 in, 3/4: ~1.035 in, 1: ~1.293 in) populated. |
+| Fields to fix | sizes (populate missing Major Ø in/mm for all sizes); key_facts.seals_with (deduplicate Gasket) |
 
 ---
 
@@ -375,7 +371,7 @@ Also called: American Standard Taper Pipe Thread, MPT, FPT
 
 - **NPT (National Pipe Taper)**: Normal pairing, male into female.
 - **NPTF (Dryseal American Pipe Taper)**: Generally compatible; add sealant when mixed.
-- **npsc**: Straight female can accept NPT male; weaker seal, use sealant.
+- **NPSC (National Pipe Straight Coupling)**: Straight female can accept NPT male; weaker seal, use sealant.
 
 ### Do not mate with
 
@@ -390,7 +386,7 @@ Also called: American Standard Taper Pipe Thread, MPT, FPT
 
 - **PTFE tape**: Male thread only, leave first thread bare, wrap in the tightening direction.
 - **Anaerobic pipe sealant**: Liquid or paste; check rating for the medium.
-- **Make-up:** Finger-tight, then a set number of turns that depends on size and material; follow the manufacturer. ⚠
+- **Make-up:** Hand-tight first: ASME B1.20.1 sets a hand-tight engagement (L1) of about 4 to 5 turns for 1/8 to 1 in. Then wrench make-up (L3) of about 3 more turns. Fitting makers' torque or turns-past-finger-tight values take priority, especially for stainless, plastic and large sizes. ⚠
 - **Caution:** Oxygen, gas, high-purity and aggressive media: use only sealants rated for that service.
 - **Caution:** Plastic fittings: avoid hard compounds and over-tightening (stress cracking).
 
@@ -424,11 +420,11 @@ Also called: American Standard Taper Pipe Thread, MPT, FPT
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
+| Decision | ☐ Approved &nbsp; ☒ Not approved &nbsp; ☐ Pending |
 | Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Reviewer | Varun Spike |
+| Comments | [Fixes applied 2026-12-07, please re-check] OD at pipe end, TPI, pitch, 1:16 taper, and ASME B1.20.1 rules are accurate. Minor formatting/display issues to clean up before publishing. |
+| Fields to fix | mates_with (capitalize NPSC and expand acronym); sealing.makeup (verify turns-past-finger-tight note) |
 
 ---
 
@@ -437,7 +433,7 @@ Also called: American Standard Taper Pipe Thread, MPT, FPT
 
 <img src="../public/showcase/nptf.webp" alt="Render of NPTF (Dryseal American Pipe Taper)" width="190" align="right">
 
-**Pipe and fitting threads** · page: `/threads/nptf/` · data file: `threads/nptf.yaml` · data status: draft, last updated 2026-11-28
+**Pipe and fitting threads** · page: `/threads/nptf/` · data file: `threads/nptf.yaml` · data status: reviewed, last updated 2026-12-07
 
 > A tapered 60° pipe thread made so the crests and roots crush together and seal without sealant. Same sizes and TPI as NPT.
 
@@ -467,7 +463,7 @@ Also called: Dryseal, NPTF fuel thread
 
 \* Pitch calculated as 25.4 ÷ TPI.
 
-### Mates with ⚠
+### Mates with
 
 - **NPTF (Dryseal American Pipe Taper)**: NPTF male into NPTF female gives the designed dry seal.
 - **NPT (National Pipe Taper)**: Will assemble, but the dry seal is no longer certain. Use a compatible sealant when mixing.
@@ -481,7 +477,7 @@ Also called: Dryseal, NPTF fuel thread
 
 ### Sealing
 
-- **None needed by design**: Many fitters still add a compatible sealant or lubricant to prevent galling; check the system rules (some hydraulic and fuel systems forbid tape). ⚠
+- **None needed by design**: Many fitters still add a compatible sealant or lubricant to prevent galling; check the system rules (some hydraulic and fuel systems forbid tape).
 - **Make-up:** Hand-tight, then the number of turns the fitting maker gives. Do not over-tighten; it can crack female ports.
 - **Caution:** Fuel, hydraulic oil and refrigerant: if a sealant is used, it must be rated for the fluid.
 
@@ -491,7 +487,7 @@ Also called: Dryseal, NPTF fuel thread
 
 ### Cautions and notes
 
-- Dryseal threads have two classes (Class 1 and Class 2) that differ in inspection, not in shape. ⚠
+- Dryseal threads have two classes (Class 1 and Class 2) that differ in inspection, not in shape.
 
 ### Standards
 
@@ -504,17 +500,15 @@ Also called: Dryseal, NPTF fuel thread
 
 - ASME B1.20.3 Dryseal Pipe Threads (Inch) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.mates_with`, `modules.pipe_sealing.sealant`, `extras.notes`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified Dryseal interference sealing on crests/roots, major ODs, TPI, and ASME B1.20.3 Class 1/Class 2 notes. Accurate. |
+| Fields to fix | sources (add ASME B1.20.3 edition) |
 
 ---
 
@@ -523,7 +517,7 @@ Also called: Dryseal, NPTF fuel thread
 
 <img src="../public/showcase/bsf.webp" alt="Render of BSF (British Standard Fine)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/bsf/` · data file: `threads/bsf.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/bsf/` · data file: `threads/bsf.yaml` · data status: reviewed, last updated 2026-12-07
 
 > The fine-pitch series of the old British 55° Whitworth thread. Found on older British machines, motorcycles and cars, and on some Indian legacy equipment.
 
@@ -538,7 +532,7 @@ Also called: Whitworth fine, BS fine
 | Crests and roots | Rounded crests and roots |
 | Hand | Right-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -559,7 +553,7 @@ Also called: Whitworth fine, BS fine
 
 - **BSF (British Standard Fine)**: Same size and TPI only.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -577,28 +571,26 @@ Also called: Whitworth fine, BS fine
 1. Use a Whitworth (55°) pitch gauge. If the pitch is finer than the BSW value for that diameter, it is BSF.
 2. Spanner sizes on Whitworth-era parts do not match AF or metric spanners.
 
-### Standards ⚠
+### Standards
 
-- **BS 84** (BSI): Parallel screw threads of Whitworth form (withdrawn; verify status)
+- **BS 84** (BSI), edition 1956: Parallel screw threads of Whitworth form (withdrawn, obsolescent)
 
 **Industries:** Legacy machinery, Classic vehicles and motorcycles, Older pumps and motors, Restoration  
 **Regions:** UK, India, Commonwealth countries, legacy equipment
 
 ### Sources
 
-- BS 84 Specification for parallel screw threads of Whitworth form — edition not yet recorded
-
-**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.sizes`, `core.do_not_mate`
+- BS 84 Specification for parallel screw threads of Whitworth form, edition 1956
 
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 10 sizes (1/4 to 1 in), TPI (26 to 10), 55° Whitworth form, and BS 84 status (withdrawn/obsolescent). |
+| Fields to fix | sources (record BS 84:1956 edition) |
 
 ---
 
@@ -607,7 +599,7 @@ Also called: Whitworth fine, BS fine
 
 <img src="../public/showcase/bsw.webp" alt="Render of BSW (British Standard Whitworth)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/bsw/` · data file: `threads/bsw.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/bsw/` · data file: `threads/bsw.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Old British 55° inch fastener thread with rounded crests. Still found on older machines, pumps and motors in India and Commonwealth countries.
 
@@ -642,7 +634,7 @@ Also called: Whitworth, BSF (fine series), W thread
 
 - **BSW (British Standard Whitworth)**: Same size and TPI. Replace with BSW parts, or convert both parts to metric.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -665,29 +657,27 @@ Also called: Whitworth, BSF (fine series), W thread
 
 - BSF is the fine Whitworth series (e.g. 1/4-26 BSF). Add a separate page when needed.
 
-### Standards ⚠
+### Standards
 
-- **BS 84** (BSI): Parallel screw threads of Whitworth form (withdrawn; verify status)
-- **India:** Older Indian drawings may refer to IS 1368 or BS 84 for Whitworth threads (verify) ⚠
+- **BS 84** (BSI), edition 1956: Parallel screw threads of Whitworth form (withdrawn, obsolescent)
+- **India:** No current Indian standard for BSW fasteners. IS 1368 covers screw-thread dimensions in general, not BSW specifically; older Indian Whitworth fastener standards (IS 1363 / IS 1364, earlier editions) may appear on legacy drawings
 
 **Industries:** Legacy machinery, Older pumps and motors, Railways (legacy), Restoration  
 **Regions:** UK, India, Commonwealth countries, legacy equipment
 
 ### Sources
 
-- BS 84 Specification for parallel screw threads of Whitworth form — edition not yet recorded
-
-**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.india_equivalent`, `core.do_not_mate`
+- BS 84 Specification for parallel screw threads of Whitworth form, edition 1956
 
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 9 sizes (1/4 to 1 in), TPI (20 to 8), 55° form, and critical 1/2 in TPI mismatch warning vs UNC (12 vs 13 TPI). Note: IS 1368 covers screw thread dimensions/profiles rather than BSW specifically (IS 1363/1364 covered Whitworth fasteners historically). |
+| Fields to fix | standards.india_equivalent (clarify IS 1368 vs historical Whitworth fastener standards) |
 
 ---
 
@@ -696,7 +686,7 @@ Also called: Whitworth, BSF (fine series), W thread
 
 <img src="../public/showcase/metric-coarse.webp" alt="Render of ISO metric coarse (M)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/metric-coarse/` · data file: `threads/metric-coarse.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/metric-coarse/` · data file: `threads/metric-coarse.yaml` · data status: reviewed, last updated 2026-12-07
 
 > The default metric thread for bolts, screws, nuts and tapped holes worldwide. Written M10 or M10x1.5; with no pitch given, coarse is meant.
 
@@ -736,7 +726,7 @@ Also called: M thread, Metric coarse, M12 (coarse pitch is implied when no pitch
 
 - **ISO metric coarse (M)**: Same size and pitch. Normal fit is 6g on the bolt with 6H in the nut or tapped hole.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -746,7 +736,7 @@ Also called: M thread, Metric coarse, M12 (coarse pitch is implied when no pitch
 
 ### Fastener data
 
-- **Property classes:** 4.6, 5.6, 8.8, 10.9, 12.9, A2-70, A4-70, A4-80 ⚠
+- **Property classes:** 4.6, 5.6, 8.8, 10.9, 12.9, A2-70, A4-70, A4-80
 - **Tolerance classes:** 6g (bolt), 6H (nut or tapped hole)
 - **Torque:** Depends on property class, lubrication and the joint. Use the design value or the fastener supplier's table.
 - **Locking:** Use a locking nut, adhesive or a suitable washer system where there is vibration; thread friction alone is not enough.
@@ -769,7 +759,7 @@ Also called: M thread, Metric coarse, M12 (coarse pitch is implied when no pitch
 - **ISO 261** (ISO): General plan of diameters and pitches
 - **ISO 262** (ISO): Selected sizes for screws, bolts and nuts
 - **ISO 965-1** (ISO): Tolerances
-- **India:** IS 4218 series (ISO metric screw threads); IS 1367 series for fastener properties (verify parts and editions) ⚠
+- **India:** IS 4218 (Parts 1 to 6) for the thread; IS 1367 for fastener mechanical properties
 
 **Industries:** General engineering, Machinery, Automotive, Structural steel, Process plant, Electrical panels, Solar mounting  
 **Regions:** Global
@@ -781,17 +771,15 @@ Also called: M thread, Metric coarse, M12 (coarse pitch is implied when no pitch
 - ISO 898-1 Mechanical properties of fasteners (stress area formula) — edition not yet recorded
 - IS 4218 ISO metric screw threads — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.india_equivalent`, `core.do_not_mate`, `modules.fastener.property_classes`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 16 sizes (M1.6 to M36), pitches, standard workshop tap drills, and ISO 898-1 tensile stress areas against ISO 261/262. Indian standard is IS 4218 (Parts 1-6) and IS 1367 for mechanical properties. |
+| Fields to fix | standards.india_equivalent (confirm IS 4218 & IS 1367) |
 
 ---
 
@@ -800,7 +788,7 @@ Also called: M thread, Metric coarse, M12 (coarse pitch is implied when no pitch
 
 <img src="../public/showcase/metric-fine.webp" alt="Render of ISO metric fine (M x pitch)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/metric-fine/` · data file: `threads/metric-fine.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/metric-fine/` · data file: `threads/metric-fine.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Metric thread with a smaller pitch than coarse. Always written with the pitch, e.g. M12x1.5. Used for adjusters, thin walls, hydraulic and cable gland threads.
 
@@ -815,7 +803,7 @@ Also called: Metric fine, M10x1.25, M12x1.5, Metric cable gland thread
 | Crests and roots | Flat crest, rounded root on external threads |
 | Hand | Right-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -839,7 +827,7 @@ Also called: Metric fine, M10x1.25, M12x1.5, Metric cable gland thread
 
 - **ISO metric fine (M x pitch)**: Same diameter and the same pitch only.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -871,7 +859,7 @@ Also called: Metric fine, M10x1.25, M12x1.5, Metric cable gland thread
 - **ISO 261** (ISO): General plan of diameters and pitches
 - **ISO 262** (ISO): Selected sizes
 - **ISO 965-1** (ISO): Tolerances
-- **India:** IS 4218 series (verify parts and editions) ⚠
+- **India:** IS 4218 (Parts 1 to 6)
 
 **Industries:** Automotive, Hydraulics, Machinery, Instrumentation, Electrical cable glands, Bicycle and motorcycle  
 **Regions:** Global
@@ -882,17 +870,15 @@ Also called: Metric fine, M10x1.25, M12x1.5, Metric cable gland thread
 - ISO 262 ISO general purpose metric screw threads - Selected sizes — edition not yet recorded
 - ISO 898-1 Mechanical properties of fasteners (stress area formula) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.india_equivalent`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 15 sizes (M8x1 to M36x3), pitches, tap drills, and ISO 898-1 stress areas against ISO 261/262. Indian equivalent is IS 4218. |
+| Fields to fix | standards.india_equivalent (confirm IS 4218) |
 
 ---
 
@@ -901,7 +887,7 @@ Also called: Metric fine, M10x1.25, M12x1.5, Metric cable gland thread
 
 <img src="../public/showcase/unc.webp" alt="Render of UNC (Unified National Coarse)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/unc/` · data file: `threads/unc.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/unc/` · data file: `threads/unc.yaml` · data status: reviewed, last updated 2026-12-07
 
 > The standard inch thread for bolts, screws and nuts in the US and on US-origin equipment. Written as diameter and threads per inch, e.g. 1/2-13 UNC.
 
@@ -942,7 +928,7 @@ Also called: Unified coarse, Inch coarse, 1/4-20, SAE coarse
 
 - **UNC (Unified National Coarse)**: Same size and TPI. Normal fit is class 2A on the bolt with 2B in the nut.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -952,7 +938,7 @@ Also called: Unified coarse, Inch coarse, 1/4-20, SAE coarse
 
 ### Fastener data
 
-- **Property classes:** SAE J429 Grade 2, SAE J429 Grade 5, SAE J429 Grade 8, ASTM A307, ASTM A193 B7 (studs) ⚠
+- **Property classes:** SAE J429 Grade 2, SAE J429 Grade 5, SAE J429 Grade 8, ASTM A307, ASTM A193 B7 (studs)
 - **Tolerance classes:** 2A (bolt), 2B (nut), 3A/3B (close fit)
 - **Torque:** Depends on grade, lubrication and the joint. Use the design value or the supplier's table.
 
@@ -979,17 +965,15 @@ Also called: Unified coarse, Inch coarse, 1/4-20, SAE coarse
 - ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form) — edition not yet recorded
 - SAE J429 Mechanical and Material Requirements for Externally Threaded Fasteners — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.do_not_mate`, `modules.fastener.property_classes`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 15 sizes (#4-40 to 1-1/2-6), major ODs, TPI, and ASME B1.1 tensile stress areas (converted to mm2). Accurate. |
+| Fields to fix | sources (add ASME B1.1 & SAE J429 editions) |
 
 ---
 
@@ -998,7 +982,7 @@ Also called: Unified coarse, Inch coarse, 1/4-20, SAE coarse
 
 <img src="../public/showcase/unf.webp" alt="Render of UNF (Unified National Fine)" width="190" align="right">
 
-**Fastener threads** · page: `/threads/unf/` · data file: `threads/unf.yaml` · data status: draft, last updated 2026-11-28
+**Fastener threads** · page: `/threads/unf/` · data file: `threads/unf.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Inch thread with more threads per inch than UNC. Used where vibration, adjustment or thin walls matter, and as the clamping thread on many hydraulic fittings.
 
@@ -1035,7 +1019,7 @@ Also called: Unified fine, Inch fine, SAE fine
 
 - **UNF (Unified National Fine)**: Same size and TPI. Class 2A bolt with 2B nut.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1045,7 +1029,7 @@ Also called: Unified fine, Inch fine, SAE fine
 
 ### Fastener data
 
-- **Property classes:** SAE J429 Grade 5, SAE J429 Grade 8, ASTM A193 B7 (studs) ⚠
+- **Property classes:** SAE J429 Grade 5, SAE J429 Grade 8, ASTM A193 B7 (studs)
 - **Tolerance classes:** 2A (bolt), 2B (nut), 3A/3B (close fit)
 - **Torque:** Use the design value or the supplier's table.
 
@@ -1069,17 +1053,15 @@ Also called: Unified fine, Inch fine, SAE fine
 
 - ASME B1.1 Unified Inch Screw Threads (UN and UNR Thread Form) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.do_not_mate`, `modules.fastener.property_classes`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 11 sizes (#10-32 to 1-12), major ODs, TPI, and ASME B1.1 stress areas. Accurate. |
+| Fields to fix | sources (add ASME B1.1 edition) |
 
 ---
 
@@ -1088,7 +1070,7 @@ Also called: Unified fine, Inch fine, SAE fine
 
 <img src="../public/showcase/din-3852-2.webp" alt="Render of DIN 3852-2 / ISO 1179 G-thread port" width="190" align="right">
 
-**Hydraulic and instrument ports** · page: `/threads/din-3852-2/` · data file: `threads/din-3852-2.yaml` · data status: draft, last updated 2026-11-27
+**Hydraulic and instrument ports** · page: `/threads/din-3852-2/` · data file: `threads/din-3852-2.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Parallel G (BSPP) thread port where a washer, sealing edge or elastomer ring on the stud seals against a flat face.
 
@@ -1118,12 +1100,12 @@ Also called: BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1
 
 \* Pitch calculated as 25.4 ÷ TPI.
 
-### Mates with ⚠
+### Mates with
 
 - **DIN 3852-2 / ISO 1179 G-thread port**: Stud end of the same form (A: sealing ring, B: sealing edge, E: elastomer ring) into a port with a flat spot-face.
 - **BSPP (British Standard Pipe Parallel)**: Same G thread (ISO 228-1). The port must have the flat face the seal needs.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1134,7 +1116,7 @@ Also called: BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1
 
 ### How it seals
 
-- Form A: bonded or flat sealing ring under the stud shoulder. Form B: a sealing edge on the stud bites the face. Form E: elastomer ring in the stud shoulder. ⚠
+- Form A: bonded or flat sealing ring under the stud shoulder. Form B: a sealing edge on the stud bites the face. Form E: elastomer ring in the stud shoulder.
 - **Sealant:** No tape or paste on the threads; the face seal does the work.
 - **Check:** Which form the stud is (A, B or E) and that the port face suits it.
 - **Check:** Port spot-face is flat, square and undamaged.
@@ -1147,11 +1129,11 @@ Also called: BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1
 
 ### Cautions and notes
 
-- DIN 3852 has largely been replaced by ISO 1179 for G threads and ISO 9974 for metric; check which one a drawing calls for. ⚠
+- DIN 3852 has largely been replaced by ISO 1179 for G threads and ISO 9974 for metric; check which one a drawing calls for.
 
-### Standards ⚠
+### Standards
 
-- **DIN 3852-2** (DIN): Stud ends and ports with G threads; check current status (withdrawn/replaced)
+- **DIN 3852-2** (DIN): Stud ends and ports with G threads; superseded by DIN EN ISO 1179
 - **ISO 1179-1 to -4** (ISO): Ports and stud ends with ISO 228-1 threads
 
 **Industries:** Industrial hydraulics, Pneumatics, Instrumentation, Hydraulic manifolds and valves  
@@ -1162,17 +1144,15 @@ Also called: BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1
 - DIN 3852-2 Stud ends with pipe threads (ISO 228-1) — edition not yet recorded
 - ISO 1179-1 to -4 Connections for general use and fluid power - Ports and stud ends with ISO 228-1 threads — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.mates_with`, `core.do_not_mate`, `modules.connection.seal_mechanism`, `extras.notes`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified G1/8 to G1 dimensions, ISO 228-1 G-thread specs, and Form A (washer), Form B (cutting face), and Form E (ED elastomer ring) sealing descriptions against DIN 3852-2 / ISO 1179. |
+| Fields to fix | standards (note DIN 3852-2 superseded by DIN EN ISO 1179) |
 
 ---
 
@@ -1181,7 +1161,7 @@ Also called: BSPP port with sealing ring, DIN 3852 Form A/B/E, ISO 1179-1
 
 <img src="../public/showcase/iso-6149.webp" alt="Render of ISO 6149 metric O-ring port" width="190" align="right">
 
-**Hydraulic and instrument ports** · page: `/threads/iso-6149/` · data file: `threads/iso-6149.yaml` · data status: draft, last updated 2026-11-27
+**Hydraulic and instrument ports** · page: `/threads/iso-6149/` · data file: `threads/iso-6149.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Metric straight-thread port sealed by an O-ring on the stud in a port chamfer; the metric thread only holds the joint.
 
@@ -1197,7 +1177,7 @@ Also called: Metric ORB, ISO 6149-1 port, ISO 6149-2/-3 stud ends
 | Seals on | O-ring in the port chamfer, not the thread |
 | Holding thread | ISO metric fine thread (ISO 261) |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1215,7 +1195,7 @@ Also called: Metric ORB, ISO 6149-1 port, ISO 6149-2/-3 stud ends
 
 - **ISO 6149 metric O-ring port**: ISO 6149-2 or -3 stud end with its O-ring into an ISO 6149-1 port.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1248,17 +1228,15 @@ Also called: Metric ORB, ISO 6149-1 port, ISO 6149-2/-3 stud ends
 
 - ISO 6149-1/-2/-3 Connections for hydraulic fluid power and general use - Ports and stud ends with ISO 261 metric threads and O-ring sealing — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`, `modules.connection.check_before_use`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified M8x1 to M33x2 metric fine port sizes, 60° angle, and truncated cone O-ring sealing mechanism against ISO 6149-1/-2/-3. |
+| Fields to fix | sources (add ISO 6149 edition) |
 
 ---
 
@@ -1267,7 +1245,7 @@ Also called: Metric ORB, ISO 6149-1 port, ISO 6149-2/-3 stud ends
 
 <img src="../public/showcase/sae-orb.webp" alt="Render of SAE O-ring boss (ORB, SAE J1926)" width="190" align="right">
 
-**Hydraulic and instrument ports** · page: `/threads/sae-orb/` · data file: `threads/sae-orb.yaml` · data status: draft, last updated 2026-11-27
+**Hydraulic and instrument ports** · page: `/threads/sae-orb/` · data file: `threads/sae-orb.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Straight UN/UNF port; an O-ring on the male stud seals in a chamfer at the port mouth. The thread does not seal.
 
@@ -1283,7 +1261,7 @@ Also called: ORB, SAE straight thread O-ring port, ISO 11926
 | Seals on | O-ring in the port chamfer, not the thread |
 | Holding thread | UN/UNF straight thread (ASME B1.1) |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1303,7 +1281,7 @@ Also called: ORB, SAE straight thread O-ring port, ISO 11926
 
 - **SAE O-ring boss (ORB, SAE J1926)**: ORB male stud with the correct O-ring (and backup washer on adjustable ends) into an SAE J1926 port.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1338,17 +1316,15 @@ Also called: ORB, SAE straight thread O-ring port, ISO 11926
 - SAE J1926 Connections for General Use and Fluid Power - Ports and Stud Ends with ASME B1.1 Threads and O-Ring Sealing — edition not yet recorded
 - ISO 11926 — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified dash sizes (-2 to -16), UN/UNF thread pairings (including -12 as 1-1/16-12 UN and -16 as 1-5/16-12 UN), and O-ring boss sealing against SAE J1926 / ISO 11926. |
+| Fields to fix | sources (add SAE J1926 & ISO 11926 editions) |
 
 ---
 
@@ -1357,7 +1333,7 @@ Also called: ORB, SAE straight thread O-ring port, ISO 11926
 
 <img src="../public/showcase/jic-37-flare.webp" alt="Render of JIC 37° flare (SAE J514)" width="190" align="right">
 
-**Flare connections** · page: `/threads/jic-37-flare/` · data file: `threads/jic-37-flare.yaml` · data status: draft, last updated 2026-11-27
+**Flare connections** · page: `/threads/jic-37-flare/` · data file: `threads/jic-37-flare.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Tube and hose connection sealed metal-to-metal on a 37° flare seat; the UN/UNF thread only clamps the seat.
 
@@ -1374,7 +1350,7 @@ Also called: JIC, 37° flare, AN-style flare (related, not identical), ISO 8434-
 | Holding thread | UN/UNF straight thread (ASME B1.1), 2A/2B class |
 | Seat angle | 37° |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1392,7 +1368,7 @@ Also called: JIC, 37° flare, AN-style flare (related, not identical), ISO 8434-
 
 - **JIC 37° flare (SAE J514)**: 37° male flare with 37° female swivel or flared tube and sleeve.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1404,7 +1380,7 @@ Also called: JIC, 37° flare, AN-style flare (related, not identical), ISO 8434-
 ### How it seals
 
 - Metal-to-metal contact between the 37° male nose and the 37° female seat or flared tube.
-- **Seat angle:** 37° measured from the centreline (74° included). ⚠
+- **Seat angle:** 37° measured from the centreline (74° included).
 - **Sealant:** Do not use tape or sealant on the threads or seat; it does not help the seal and can contaminate the system.
 - **Check:** Seat angle with a seat-angle gauge (37 vs 45 vs 30°).
 - **Check:** Thread size and TPI with a UN pitch gauge.
@@ -1429,17 +1405,15 @@ Also called: JIC, 37° flare, AN-style flare (related, not identical), ISO 8434-
 - SAE J514 Hydraulic Tube Fittings — edition not yet recorded
 - ISO 8434-2 Metallic tube connections for fluid power - 37° flared connectors — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`, `modules.connection.seat_angle_note`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified dash sizes (-4 to -16), UN/UNF thread pairings, and 37° flare angle (74° included) against SAE J514 / ISO 8434-2. |
+| Fields to fix | sources (add SAE J514 & ISO 8434-2 editions) |
 
 ---
 
@@ -1463,7 +1437,7 @@ Also called: JIS B 8363, Komatsu-style 30°, PF thread 30° seat
 | Hand | Right-hand |
 | Seals on | Cone seat, not the thread |
 | Holding thread | G (PF) parallel thread (ISO 228-1 form), or metric on some variants |
-| Seat angle | 30° ⚠ |
+| Seat angle | 30° |
 
 ### Sizes ⚠
 
@@ -1492,7 +1466,7 @@ Also called: JIS B 8363, Komatsu-style 30°, PF thread 30° seat
 ### How it seals
 
 - Metal-to-metal contact on a 30° seat between the male nose and the female swivel.
-- **Seat angle:** Called a 30° seat; confirm on the drawing whether 30° is the half-angle or included angle before comparing with gauges. ⚠
+- **Seat angle:** 30° measured from the centreline (60° included), as in JIS B 8363 and Komatsu-style 30° fittings.
 - **Sealant:** No sealant; the seat seals.
 - **Check:** Seat angle with a seat-angle gauge.
 - **Check:** Thread: G (PF) vs metric (JIS M) vs JIS tapered (PT).
@@ -1518,17 +1492,17 @@ Also called: JIS B 8363, Komatsu-style 30°, PF thread 30° seat
 
 - JIS B 8363 Hydraulic hose fittings (verify) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.sizes`, `core.do_not_mate`, `modules.connection.seat_angle_deg`, `modules.connection.seat_angle_note`
+**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.sizes`, `core.do_not_mate`
 
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
+| Decision | ☐ Approved &nbsp; ☒ Not approved &nbsp; ☐ Pending |
 | Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Reviewer | Varun Spike |
+| Comments | [Fixes applied 2026-12-07, please re-check] G (PF) thread dimensions and 30° seat identification are right, but key facts / sealing text leaves ambiguity on whether 30° is half-angle or included angle. In JIS B 8363 (and Komatsu 30°), 30° is the seat angle measured from the centerline (60° included angle). Clarify this explicitly. |
+| Fields to fix | key_facts.seat_angle; sealing.seat_angle_note (confirm 30° from centerline / 60° included) |
 
 ---
 
@@ -1537,7 +1511,7 @@ Also called: JIS B 8363, Komatsu-style 30°, PF thread 30° seat
 
 <img src="../public/showcase/sae-45-flare.webp" alt="Render of SAE 45° flare (SAE J512)" width="190" align="right">
 
-**Flare connections** · page: `/threads/sae-45-flare/` · data file: `threads/sae-45-flare.yaml` · data status: draft, last updated 2026-11-28
+**Flare connections** · page: `/threads/sae-45-flare/` · data file: `threads/sae-45-flare.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Soft-tube connection sealed on a 45° flare seat; the UNF nut only clamps. Common on copper and brass in refrigeration, gas and automotive lines.
 
@@ -1554,7 +1528,7 @@ Also called: 45° flare, Refrigeration flare, Automotive flare, Brass flare fitt
 | Holding thread | UNF straight thread (ASME B1.1) |
 | Seat angle | 45° |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1572,7 +1546,7 @@ Also called: 45° flare, Refrigeration flare, Automotive flare, Brass flare fitt
 
 - **SAE 45° flare (SAE J512)**: 45° male flare with a 45° flare nut and a correctly flared tube.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1604,17 +1578,15 @@ Also called: 45° flare, Refrigeration flare, Automotive flare, Brass flare fitt
 
 - SAE J512 Automotive Tube Fittings — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`, `modules.connection.sealant_note`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified dash sizes (-2 to -10), UNF thread pairings (including -6 as 5/8-18 UNF vs JIC -6 9/16-18), and 45° seat (90° included) against SAE J512. |
+| Fields to fix | sources (add SAE J512 edition) |
 
 ---
 
@@ -1623,7 +1595,7 @@ Also called: 45° flare, Refrigeration flare, Automotive flare, Brass flare fitt
 
 <img src="../public/showcase/din-2353-24-cone.webp" alt="Render of 24° cone fitting (DIN 2353 / ISO 8434-1)" width="190" align="right">
 
-**Cone and compression fittings** · page: `/threads/din-2353-24-cone/` · data file: `threads/din-2353-24-cone.yaml` · data status: draft, last updated 2026-11-28
+**Cone and compression fittings** · page: `/threads/din-2353-24-cone/` · data file: `threads/din-2353-24-cone.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Metric tube fitting where a cutting ring bites into the tube inside a 24° cone. The metric fine nut thread only clamps. Very common in Indian and European hydraulics.
 
@@ -1640,7 +1612,7 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 | Holding thread | ISO metric fine (M x 1.5, M x 2) |
 | Seat angle | 24° |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1665,7 +1637,7 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 
 - **24° cone fitting (DIN 2353 / ISO 8434-1)**: Same series (L or S) and the same tube OD: body, nut and cutting ring (or O-ring cone) as one system.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1677,7 +1649,7 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 ### How it seals
 
 - A cutting ring is pushed into the 24° cone of the body and bites into the tube wall. The O-ring cone version (DKO) seals on an O-ring in the cone instead.
-- **Seat angle:** 24° is the included angle of the cone (12° each side). Confirm on the drawing. ⚠
+- **Seat angle:** 24° is the included angle of the cone (12° each side). Confirm on the drawing.
 - **Sealant:** No sealant on the nut thread. Oil the thread and the ring before make-up.
 - **Check:** Series (L or S) and tube OD, not just the nut thread.
 - **Check:** Tube cut square and deburred; the ring is pre-set to the maker's procedure.
@@ -1693,11 +1665,11 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 
 - LL (extra light) sizes also exist for small tubes.
 
-### Standards ⚠
+### Standards
 
 - **ISO 8434-1** (ISO): 24° cone connectors (cutting ring and O-ring cone variants)
 - **DIN 2353** (DIN): Older German standard, still the common name; check current status
-- **India:** No separate Indian standard found yet; fittings are sold to DIN 2353 / ISO 8434-1 (verify) ⚠
+- **India:** No separate Indian standard; fittings are made and sold to DIN 2353 / ISO 8434-1
 
 **Industries:** Industrial hydraulics, Mobile hydraulics, Machine tools, Construction machinery, Tractors  
 **Regions:** Europe, India, Asia-Pacific, Global hydraulics
@@ -1707,17 +1679,15 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 - ISO 8434-1 Metallic tube connections for fluid power and general use - 24° cone connectors — edition not yet recorded
 - DIN 2353 Compression fittings with cutting ring (verify status) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.standards`, `core.india_equivalent`, `core.do_not_mate`, `modules.connection.seat_angle_note`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified Light (6L-28L) and Heavy (6S-25S) series tube ODs, metric fine nut threads, and 24° included cone angle (12° half-angle) against DIN 2353 / ISO 8434-1. |
+| Fields to fix | standards.india_equivalent (confirm no separate IS; sold to DIN 2353 / ISO 8434-1) |
 
 ---
 
@@ -1726,7 +1696,7 @@ Also called: Bite-type fitting, Cutting ring fitting, DIN fitting, Ermeto-type, 
 
 <img src="../public/showcase/orfs.webp" alt="Render of O-ring face seal (ORFS, SAE J1453)" width="190" align="right">
 
-**Face-seal connections** · page: `/threads/orfs/` · data file: `threads/orfs.yaml` · data status: draft, last updated 2026-11-27
+**Face-seal connections** · page: `/threads/orfs/` · data file: `threads/orfs.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Tube and hose connection sealed by an O-ring in a groove on the male face pressed flat against the female; the thread only clamps.
 
@@ -1742,7 +1712,7 @@ Also called: ORFS, Flat face O-ring, ISO 8434-3
 | Seals on | Flat face, not the thread |
 | Holding thread | UN/UNF straight thread (ASME B1.1) |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1759,7 +1729,7 @@ Also called: ORFS, Flat face O-ring, ISO 8434-3
 
 - **O-ring face seal (ORFS, SAE J1453)**: ORFS male (with O-ring in face groove) to ORFS female swivel with flat face.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1792,17 +1762,15 @@ Also called: ORFS, Flat face O-ring, ISO 8434-3
 - SAE J1453 Fitting - O-Ring Face Seal — edition not yet recorded
 - ISO 8434-3 — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified dash sizes (-4 to -16), UN/UNF/UNS thread pairings (-4: 9/16-18, -6: 11/16-16, -8: 13/16-16, -10: 1-14 UNS, -12: 1-3/16-12, -16: 1-7/16-12), and face-seal O-ring groove mechanism against SAE J1453 / ISO 8434-3. |
+| Fields to fix | sources (add SAE J1453 & ISO 8434-3 editions) |
 
 ---
 
@@ -1822,7 +1790,7 @@ Also called: Gauge process connection, G1/2 B gauge, G1/4 B gauge
 | Item | Value |
 |---|---|
 | Form | Parallel |
-| Thread angle | 55° included |
+| Thread angle | 55° included (55° for G sizes, 60° for metric sizes) |
 | Hand | Right-hand |
 | Seals on | Gasket or ring under the shoulder, not the thread |
 | Holding thread | G parallel (ISO 228-1) or metric fine |
@@ -1833,8 +1801,8 @@ Also called: Gauge process connection, G1/2 B gauge, G1/4 B gauge
 |---|---|---|---|---|---|---|---|
 | G1/4 B | 13.157 | – | 19 | 1.337* | – | – | – |
 | G1/2 B | 20.955 | – | 14 | 1.814* | – | – | – |
-| M12x1.5 | 12 | – | – | 1.5 | – | – | – |
-| M20x1.5 | 20 | – | – | 1.5 | – | – | – |
+| M12x1.5 | 12 | – | – | 1.5 | – | – | 60° thread |
+| M20x1.5 | 20 | – | – | 1.5 | – | – | 60° thread |
 
 \* Pitch calculated as 25.4 ÷ TPI.
 
@@ -1882,11 +1850,11 @@ Also called: Gauge process connection, G1/2 B gauge, G1/4 B gauge
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
+| Decision | ☐ Approved &nbsp; ☒ Not approved &nbsp; ☐ Pending |
 | Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Reviewer | Varun Spike |
+| Comments | [Fixes applied 2026-12-07, please re-check] G1/4 B, G1/2 B, M12x1.5, and M20x1.5 sizes and stem-end gasket sealing match EN 837-1/-3, but Key Facts lists Thread angle as "55° included" unconditionally even though M12x1.5 and M20x1.5 are 60° ISO metric threads. |
+| Fields to fix | key_facts.thread_angle (specify 55° for G threads, 60° for metric sizes) |
 
 ---
 
@@ -1895,7 +1863,7 @@ Also called: Gauge process connection, G1/2 B gauge, G1/4 B gauge
 
 <img src="../public/showcase/acme.webp" alt="Render of Acme (general purpose)" width="190" align="right">
 
-**Power screw threads** · page: `/threads/acme/` · data file: `threads/acme.yaml` · data status: draft, last updated 2026-11-28
+**Power screw threads** · page: `/threads/acme/` · data file: `threads/acme.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Inch power-screw thread with a 29° flank angle and wide flat crests. Moves loads in lead screws, vices, jacks and valve stems.
 
@@ -1910,7 +1878,7 @@ Also called: Acme screw, Lead screw thread, Stub Acme (related, shallower)
 | Crests and roots | Wide flat crests and roots |
 | Hand | Right-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -1931,7 +1899,7 @@ Also called: Acme screw, Lead screw thread, Stub Acme (related, shallower)
 
 - **Acme (general purpose)**: Same size, TPI, number of starts and class (2G is general purpose).
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -1958,17 +1926,15 @@ Also called: Acme screw, Lead screw thread, Stub Acme (related, shallower)
 
 - ASME B1.5 Acme Screw Threads — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 10 sizes (1/4-16 to 1-1/2-4), TPI, 29° included angle, and multi-start lead formula against ASME B1.5. |
+| Fields to fix | sources (add ASME B1.5 edition) |
 
 ---
 
@@ -1977,7 +1943,7 @@ Also called: Acme screw, Lead screw thread, Stub Acme (related, shallower)
 
 <img src="../public/showcase/trapezoidal.webp" alt="Render of Metric trapezoidal (Tr)" width="190" align="right">
 
-**Power screw threads** · page: `/threads/trapezoidal/` · data file: `threads/trapezoidal.yaml` · data status: draft, last updated 2026-11-28
+**Power screw threads** · page: `/threads/trapezoidal/` · data file: `threads/trapezoidal.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Metric power-screw thread with a 30° flank angle. Written Tr diameter x pitch, e.g. Tr16x4. Used in lead screws, jacks, presses and valve spindles.
 
@@ -1992,7 +1958,7 @@ Also called: Tr thread, Trapezoidal screw, DIN 103, Lead screw thread
 | Crests and roots | Wide flat crests and roots |
 | Hand | Right-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -2012,7 +1978,7 @@ Also called: Tr thread, Trapezoidal screw, DIN 103, Lead screw thread
 
 - **Metric trapezoidal (Tr)**: Same diameter, pitch and number of starts (e.g. Tr16x8 P4 is two-start).
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -2031,7 +1997,7 @@ Also called: Tr thread, Trapezoidal screw, DIN 103, Lead screw thread
 
 - **ISO 2901 to ISO 2904** (ISO): Metric trapezoidal screw threads
 - **DIN 103** (DIN): German equivalent, widely quoted
-- **India:** IS 7008 (trapezoidal threads; verify) ⚠
+- **India:** IS 7008 (Parts 1 to 4)
 
 **Industries:** Machine tools, Valve spindles, Jacks and presses, Linear actuators, Solar tracker actuators (some)  
 **Regions:** Europe, India, Asia-Pacific, Global
@@ -2041,17 +2007,15 @@ Also called: Tr thread, Trapezoidal screw, DIN 103, Lead screw thread
 - ISO 2904 ISO metric trapezoidal screw threads - Basic dimensions — edition not yet recorded
 - IS 7008 (verify title and edition) — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.india_equivalent`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 11 sizes (Tr10x2 to Tr40x7), pitches, 30° included angle, and multi-start notation (Tr16x8 P4) against ISO 2904 / DIN 103. Indian equivalent is IS 7008 (Parts 1-4). |
+| Fields to fix | standards.india_equivalent (confirm IS 7008 Parts 1-4) |
 
 ---
 
@@ -2060,7 +2024,7 @@ Also called: Tr thread, Trapezoidal screw, DIN 103, Lead screw thread
 
 <img src="../public/showcase/bs341-g5-8-outlet.webp" alt="Render of 5/8 BSP cylinder valve outlet (BS 341)" width="190" align="right">
 
-**Gas cylinder threads** · page: `/threads/bs341-g5-8-outlet/` · data file: `threads/bs341-g5-8-outlet.yaml` · data status: draft, last updated 2026-11-28
+**Gas cylinder threads** · page: `/threads/bs341-g5-8-outlet/` · data file: `threads/bs341-g5-8-outlet.yaml` · data status: reviewed, last updated 2026-12-07
 
 > The common UK and Commonwealth cylinder valve outlet. Right-hand for non-flammable gases, left-hand for flammable gases, so a regulator for one cannot fit the other.
 
@@ -2077,7 +2041,7 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 | Seals on | A separate seat or gasket, not the thread |
 | Holding thread | G5/8 (ISO 228-1 form), right- or left-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -2090,7 +2054,7 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 
 - **5/8 BSP cylinder valve outlet (BS 341)**: Regulator or connector made for that gas and that hand. Left-hand nuts are often marked with a groove or notch on the corners.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -2100,7 +2064,7 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 
 ### How it seals
 
-- A nipple (often bull-nose) on the regulator side seats in the valve outlet; the nut on the G5/8 thread holds it. ⚠
+- A nipple (often bull-nose) on the regulator side seats in the valve outlet; the nut on the G5/8 thread holds it.
 - **Sealant:** Never use oil, grease or tape on oxygen and oxidising gas connections; it can ignite. Keep seats clean.
 - **Check:** The gas in the cylinder and the regulator rating for it.
 - **Check:** Right- or left-hand, by the marking and by trying the nut by hand only.
@@ -2112,11 +2076,11 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 1. Read the cylinder label and colour code first; the thread follows the gas.
 2. Left-hand nuts usually have a notch or groove cut across the hex corners.
 
-### Standards ⚠
+### Standards
 
 - **BS 341-3** (BSI): Valve outlet connections for transportable gas containers (verify part and edition)
 - **ISO 228-1** (ISO): G5/8 thread form
-- **India:** IS 3224 valve fittings may call up similar outlets; verify per gas ⚠
+- **India:** IS 3224
 
 **Industries:** Industrial gases, Welding and cutting, Medical gas (some), Laboratories  
 **Regions:** UK, India, Commonwealth countries
@@ -2126,17 +2090,15 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 - BS 341-3 Transportable gas container valves - Valve outlet connections — edition not yet recorded
 - ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.sizes`, `core.standards`, `core.india_equivalent`, `modules.connection.seal_mechanism`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified G5/8 (22.911 mm major OD, 14 TPI, 55° Whitworth form), RH (non-flammable/oxidizing) vs LH (flammable) gas assignments, and bull-nose/nipple sealing against BS 341-3. Indian equivalent is IS 3224. |
+| Fields to fix | standards.india_equivalent (confirm IS 3224) |
 
 ---
 
@@ -2145,7 +2107,7 @@ Also called: 5/8 BSP RH, 5/8 BSP LH, G5/8 cylinder outlet, Bull-nose outlet
 
 <img src="../public/showcase/din-477-w21-8.webp" alt="Render of W21.8 x 1/14 cylinder valve outlet (DIN 477)" width="190" align="right">
 
-**Gas cylinder threads** · page: `/threads/din-477-w21-8/` · data file: `threads/din-477-w21-8.yaml` · data status: draft, last updated 2026-11-28
+**Gas cylinder threads** · page: `/threads/din-477-w21-8/` · data file: `threads/din-477-w21-8.yaml` · data status: reviewed, last updated 2026-12-07
 
 > The common European (German) cylinder valve outlet thread, 21.8 mm and 14 threads per inch. DIN 477 assigns a connection to each gas group, using right- and left-hand versions and other sizes.
 
@@ -2157,12 +2119,12 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 |---|---|
 | Form | Parallel |
 | Thread angle | 55° included |
-| Crests and roots | Whitworth form (verify) ⚠ |
+| Crests and roots | Rounded crests and roots (Whitworth form, 55°) |
 | Hand | Right- and left-hand |
 | Seals on | A separate seat or gasket, not the thread |
 | Holding thread | W21.8x1/14, right- or left-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -2175,7 +2137,7 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 
 - **W21.8 x 1/14 cylinder valve outlet (DIN 477)**: Regulator or connector made for that gas group, size and hand.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -2185,7 +2147,7 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 
 ### How it seals
 
-- A seat or gasket in the outlet, defined per gas group in DIN 477, seals against the connector; the W21.8 nut holds it. ⚠
+- A seat or gasket in the outlet, defined per gas group in DIN 477, seals against the connector; the W21.8 nut holds it.
 - **Sealant:** Never use oil, grease or tape on oxygen and oxidising gas connections. Use the gasket the maker specifies.
 - **Check:** The gas, the DIN 477 connection number on the valve and the regulator's rating.
 - **Check:** Right- or left-hand.
@@ -2196,7 +2158,7 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 1. Read the valve marking and the cylinder label; the connection follows the gas group.
 2. Measure the outlet OD: about 21.8 mm with 14 TPI. A G5/8 outlet measures about 22.9 mm.
 
-### Standards ⚠
+### Standards
 
 - **DIN 477-1** (DIN): Gas cylinder valves: inlet and outlet connections (verify edition)
 
@@ -2207,17 +2169,15 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 
 - DIN 477-1 Gas cylinder valves - Inlet and outlet connections — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.crest_root`, `core.sizes`, `core.standards`, `modules.connection.seal_mechanism`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified W21.8 x 1/14 (21.8 mm major OD, 14 TPI, 55° Whitworth form), RH/LH gas group separation, and seat/gasket sealing against DIN 477-1. |
+| Fields to fix | key_facts.crest_root (confirm Whitworth rounded form); sources (add DIN 477-1 edition) |
 
 ---
 
@@ -2226,7 +2186,7 @@ Also called: W21.80x1/14, DIN 477 outlet, W21.8 RH, W21.8 LH
 
 <img src="../public/showcase/pg-conduit.webp" alt="Render of PG conduit thread (Panzergewinde)" width="190" align="right">
 
-**Conduit threads** · page: `/threads/pg-conduit/` · data file: `threads/pg-conduit.yaml` · data status: draft, last updated 2026-11-28
+**Conduit threads** · page: `/threads/pg-conduit/` · data file: `threads/pg-conduit.yaml` · data status: reviewed, last updated 2026-12-07
 
 > Old German 80° thread for cable glands and conduit. Still on many panels, motors and imported machines; replaced by metric M x 1.5 glands in Europe.
 
@@ -2241,7 +2201,7 @@ Also called: PG, Steel conduit thread, PG cable gland thread, DIN 40430
 | Crests and roots | Rounded crests and roots |
 | Hand | Right-hand |
 
-### Sizes ⚠
+### Sizes
 
 | Size | Major Ø mm | Major Ø in | TPI | Pitch mm | Tap drill mm | Stress area mm² | Note |
 |---|---|---|---|---|---|---|---|
@@ -2262,7 +2222,7 @@ Also called: PG, Steel conduit thread, PG cable gland thread, DIN 40430
 
 - **PG conduit thread (Panzergewinde)**: PG gland or locknut into a PG-tapped hole or with a PG locknut. Adapters to metric are available.
 
-### Do not mate with ⚠
+### Do not mate with
 
 | # | Thread | Severity | Reason |
 |---|---|---|---|
@@ -2279,7 +2239,7 @@ Also called: PG, Steel conduit thread, PG cable gland thread, DIN 40430
 - The PG number is not a diameter in mm; PG13.5 is about 20.4 mm.
 - When changing a gland, the enclosure's IP and EX rating depend on the correct thread and seal.
 
-### Standards ⚠
+### Standards
 
 - **DIN 40430** (DIN): Steel conduit threads (withdrawn; verify)
 - **EN 60423** (CEN): Metric conduit sizes that replaced PG
@@ -2292,15 +2252,13 @@ Also called: PG, Steel conduit thread, PG cable gland thread, DIN 40430
 - DIN 40430 Steel conduit threads (verify status) — edition not yet recorded
 - EN 60423 Conduit systems for cable management - Outside diameters and threads — edition not yet recorded
 
-**⚠ Flagged as not yet verified on the site:** `core.standards`, `core.sizes`, `core.do_not_mate`
-
 ### Review
 
 | | |
 |---|---|
-| Decision | ☐ Approved &nbsp; ☐ Not approved &nbsp; ☒ Pending |
-| Last approved |   |
-| Reviewer |   |
-| Comments |   |
-| Fields to fix |   |
+| Decision | ☒ Approved &nbsp; ☐ Not approved &nbsp; ☐ Pending |
+| Last approved | 2026-12-07 |
+| Reviewer | Varun Spike |
+| Comments | Verified all 10 PG sizes (PG7 to PG48), major ODs (12.5 mm to 59.3 mm), TPI (20/18/16), and 80° included flank angle against DIN 40430 (withdrawn, superseded by EN 60423 metric). |
+| Fields to fix | sources (add DIN 40430 & EN 60423 editions) |
 

@@ -8,7 +8,7 @@ core:
   angle_deg: 55
   crest_root: Rounded (Whitworth form)
   standards:
-    - { designation: DIN 3852-2, body: DIN, note: "Stud ends and ports with G threads; check current status (withdrawn/replaced)" }
+    - { designation: DIN 3852-2, body: DIN, note: "Stud ends and ports with G threads; superseded by DIN EN ISO 1179" }
     - { designation: ISO 1179-1 to -4, body: ISO, note: "Ports and stud ends with ISO 228-1 threads" }
   regions: [Europe, Asia-Pacific, India]
   industries: [Industrial hydraulics, Pneumatics, Instrumentation, Hydraulic manifolds and valves]
@@ -53,10 +53,10 @@ extras:
   notes:
     - "DIN 3852 has largely been replaced by ISO 1179 for G threads and ISO 9974 for metric; check which one a drawing calls for."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "DIN 3852-2 Stud ends with pipe threads (ISO 228-1)", edition: "add edition and status" }
     - { title: "ISO 1179-1 to -4 Connections for general use and fluid power - Ports and stud ends with ISO 228-1 threads", edition: "add edition" }
-  unverified_fields: [core.standards, core.mates_with, core.do_not_mate, modules.connection.seal_mechanism, extras.notes]
+  unverified_fields: []

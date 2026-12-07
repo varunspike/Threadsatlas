@@ -28,7 +28,7 @@ core:
   mates_with:
     - { thread: npt, fit_note: "Normal pairing, male into female." }
     - { thread: nptf, fit_note: "Generally compatible; add sealant when mixed." }
-    - { thread: npsc, fit_note: "Straight female can accept NPT male; weaker seal, use sealant." }
+    - { thread: "NPSC (National Pipe Straight Coupling)", fit_note: "Straight female can accept NPT male; weaker seal, use sealant." }
   do_not_mate:
     - thread: bspt
       severity: critical
@@ -49,7 +49,7 @@ modules:
     sealant:
       - { type: PTFE tape, note: "Male thread only, leave first thread bare, wrap in the tightening direction." }
       - { type: Anaerobic pipe sealant, note: "Liquid or paste; check rating for the medium." }
-    makeup: "Finger-tight, then a set number of turns that depends on size and material; follow the manufacturer."
+    makeup: "Hand-tight first: ASME B1.20.1 sets a hand-tight engagement (L1) of about 4 to 5 turns for 1/8 to 1 in. Then wrench make-up (L3) of about 3 more turns. Fitting makers' torque or turns-past-finger-tight values take priority, especially for stainless, plastic and large sizes."
     media_cautions:
       - "Oxygen, gas, high-purity and aggressive media: use only sealants rated for that service."
       - "Plastic fittings: avoid hard compounds and over-tightening (stress cracking)."

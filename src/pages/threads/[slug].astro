@@ -61,7 +61,7 @@ const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
 const pr = pitchRange(thread);
 const tpis = sizes.map((s) => s.tpi).filter(Boolean);
 const figures = [
-  { k: "Thread angle", v: `${core.angle_deg}°`, sub: "included" },
+  { k: "Thread angle", v: `${core.angle_deg}°`, sub: core.angle_note ?? "included" },
   {
     k: "Form",
     v: core.geometry === "tapered" ? "Tapered" : "Parallel",
@@ -156,7 +156,7 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
           <dt>Form</dt>
           <dd>{core.geometry === "tapered" ? "Tapered" : "Parallel (straight)"} <Unverified thread={thread} path="core.geometry" /></dd>
           <dt>Thread angle</dt>
-          <dd>{core.angle_deg}° included <Unverified thread={thread} path="core.angle_deg" /></dd>
+          <dd>{core.angle_deg}° included{core.angle_note && ` (${core.angle_note})`} <Unverified thread={thread} path="core.angle_deg" /></dd>
           {core.crest_root && (<><dt>Crests and roots</dt><dd>{core.crest_root}</dd></>)}
           <dt>Hand</dt>
           <dd>{{ right: "Right-hand", left: "Left-hand", both: "Right- and left-hand versions" }[core.handedness ?? "right"]}</dd>

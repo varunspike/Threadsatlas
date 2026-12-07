@@ -9,7 +9,7 @@ core:
   crest_root: Rounded (Whitworth form)
   standards:
     - { designation: ISO 228-1, body: ISO }
-  india_equivalent: "IS 2643 (verify part and edition)"
+  india_equivalent: "IS 2643 (Parts 1 to 3)"
   regions: [Europe, Asia-Pacific, Commonwealth countries, India]
   industries: [Hydraulics, Pneumatics, Plumbing fittings, Instrumentation ports, Water and irrigation]
   sizes:
@@ -49,10 +49,10 @@ extras:
   identification:
     - "Measure TPI with a pitch gauge. Parallel threads show no change in diameter along their length."
 meta:
-  status: draft
-  last_verified: "2026-11-25"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
     - { title: "IS 2643 (verify)" }
-  unverified_fields: [core.india_equivalent, core.sizes, core.do_not_mate]
+  unverified_fields: []

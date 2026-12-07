@@ -6,7 +6,7 @@ core:
   family: gas_cylinder
   geometry: parallel
   angle_deg: 55
-  crest_root: Whitworth form (verify)
+  crest_root: Rounded crests and roots (Whitworth form, 55°)
   handedness: both
   standards:
     - { designation: DIN 477-1, body: DIN, note: "Gas cylinder valves: inlet and outlet connections (verify edition)" }
@@ -43,9 +43,9 @@ extras:
     - "Read the valve marking and the cylinder label; the connection follows the gas group."
     - "Measure the outlet OD: about 21.8 mm with 14 TPI. A G5/8 outlet measures about 22.9 mm."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "DIN 477-1 Gas cylinder valves - Inlet and outlet connections", edition: "add edition" }
-  unverified_fields: [core.crest_root, core.sizes, core.standards, modules.connection.seal_mechanism, core.do_not_mate]
+  unverified_fields: []

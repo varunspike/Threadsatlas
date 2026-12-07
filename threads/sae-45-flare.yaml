@@ -45,9 +45,9 @@ extras:
     - "Measure nut thread OD and TPI; then check the seat angle. Thread alone cannot tell 45° from JIC at most sizes."
     - "Brass fittings on copper tube are usually 45° flare; steel hydraulic fittings are usually JIC 37°."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "SAE J512 Automotive Tube Fittings", edition: "add edition" }
-  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.sealant_note]
+  unverified_fields: []

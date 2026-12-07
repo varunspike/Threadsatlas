@@ -43,9 +43,9 @@ extras:
   notes:
     - "Dryseal threads have two classes (Class 1 and Class 2) that differ in inspection, not in shape."
 meta:
-  status: draft
-  last_verified: "2026-11-28"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ASME B1.20.3 Dryseal Pipe Threads (Inch)", edition: "add edition" }
-  unverified_fields: [core.mates_with, modules.pipe_sealing.sealant, extras.notes]
+  unverified_fields: []

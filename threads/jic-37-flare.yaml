@@ -53,10 +53,10 @@ extras:
     - "Measure thread OD and TPI; compare with the table above."
     - "Check the seat with a flare-angle gauge. A 37 deg seat looks very like 45 deg by eye."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "SAE J514 Hydraulic Tube Fittings", edition: "add edition" }
     - { title: "ISO 8434-2 Metallic tube connections for fluid power - 37 deg flared connectors", edition: "add edition" }
-  unverified_fields: [core.sizes, core.do_not_mate, modules.connection.seat_angle_note]
+  unverified_fields: []

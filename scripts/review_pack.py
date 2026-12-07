@@ -125,7 +125,7 @@ def main():
         a("| Item | Value |")
         a("|---|---|")
         a(f"| Form | {'Tapered' if c['geometry'] == 'tapered' else 'Parallel'}{flag('core.geometry')} |")
-        a(f"| Thread angle | {c['angle_deg']}° included{flag('core.angle_deg')} |")
+        a(f"| Thread angle | {c['angle_deg']}° included" + (f" ({deg(c['angle_note'])})" if c.get('angle_note') else "") + f"{flag('core.angle_deg')} |")
         if c.get("crest_root"):
             a(f"| Crests and roots | {cell(c['crest_root'])}{flag('core.crest_root')} |")
         hand = {"right": "Right-hand", "left": "Left-hand", "both": "Right- and left-hand"}[c.get("handedness", "right")]
@@ -152,7 +152,7 @@ def main():
             for s in sizes:
                 p = s.get("pitch_mm")
                 pit = cell(p) if p is not None else (f"{25.4 / s['tpi']:.3f}*" if s.get("tpi") else "–")
-                a(f"| {cell(s['designation'])} | {cell(s.get('major_dia_mm'))} | {cell(s.get('major_dia_in'))} | {cell(s.get('tpi'))} | {pit} | {cell(s.get('tap_drill_mm'))} | {cell(s.get('stress_area_mm2'))} | {cell(s.get('note'))} |")
+                a(f"| {cell(s['designation'])} | {cell(s.get('major_dia_mm'))} | {cell(s.get('major_dia_in'))} | {cell(s.get('tpi'))} | {pit} | {cell(s.get('tap_drill_mm'))} | {cell(s.get('stress_area_mm2'))} | {cell(s.get('note')) if not s.get('angle_deg') else (str(s['angle_deg']) + '° thread' + ('; ' + cell(s.get('note')) if s.get('note') else ''))} |")
             if any(s.get("pitch_mm") is None and s.get("tpi") for s in sizes):
                 a("")
                 a("\\* Pitch calculated as 25.4 ÷ TPI.")

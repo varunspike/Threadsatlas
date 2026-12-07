@@ -10,7 +10,7 @@ core:
   standards:
     - { designation: ISO 7-1, body: ISO, note: "Pipe threads where pressure-tight joints are made on the threads" }
     - { designation: EN 10226-1, body: CEN, note: "European equivalent; verify current part numbering" }
-  india_equivalent: "IS 554 (adopts ISO 7-1; verify current edition)"
+  india_equivalent: "IS 554 (adopts ISO 7-1)"
   regions: [Europe, Asia-Pacific, Middle East, Commonwealth countries, India]
   industries: [Water and plumbing, General industrial piping, Process and instrumentation, Compressed air, Oil and gas]
   sizes:
@@ -58,10 +58,10 @@ extras:
   notes:
     - "Marking on fittings: R = male taper, Rc = female taper, Rp = female parallel used with R male."
 meta:
-  status: draft
-  last_verified: "2026-11-27"
-  reviewer: ""
+  status: reviewed
+  last_verified: "2026-12-07"
+  reviewer: "Varun Spike"
   sources:
     - { title: "ISO 7-1 Pipe threads where pressure-tight joints are made on the threads" }
     - { title: "IS 554 Pipe threads where pressure-tight joints are made on the threads (verify edition)" }
-  unverified_fields: [core.sizes, core.india_equivalent, core.mates_with, core.do_not_mate, core.standards]
+  unverified_fields: []
