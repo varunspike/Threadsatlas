@@ -1,0 +1,23 @@
+/* Showcase in the Open Sheet look: sky gradient, soft pills, rounded card.
+   Uppercase boxed labels are allowed on this page only. */
+html[data-design="sheet"] { --paper: #f5f7f9; --ink: #0f1e38; --muted: #56657c; --cobalt: #1d4ed8; --rule: rgba(15,30,56,.3); }
+html[data-design="sheet"], html[data-design="sheet"] body { background: linear-gradient(180deg, #cfdcf7 0%, #e6edfb 38%, #f5f7f9 70%, #ffffff 100%) fixed; }
+html[data-design="sheet"] .grain { display: none; }
+html[data-design="sheet"] .ledge { height: 18px; border-radius: 999px; left: 4vw; right: 4vw; background: linear-gradient(180deg, #ffffff, #e8eefc); box-shadow: 0 22px 40px -18px rgba(29,78,216,.35); }
+html[data-design="sheet"] .tabs { gap: 6px; }
+html[data-design="sheet"] .tabs button { border-radius: 999px; margin: 0; border-color: rgba(15,30,56,.18); background: none; }
+html[data-design="sheet"] .tabs button:not(.on) { background: rgba(255,255,255,.6); }
+html[data-design="sheet"] .tabs .ind { border-radius: 999px; }
+html[data-design="sheet"] .cap .title { font: 400 38px/1.08 var(--serif); letter-spacing: -.02em; }
+html[data-design="sheet"] .exit { background: #fff; color: var(--ink); box-shadow: 0 6px 20px -8px rgba(15,30,56,.3); }
+html[data-design="sheet"] .exit:hover { background: var(--cobalt); color: #fff; }
+html[data-design="sheet"] .face { border-radius: 6px; }
+html[data-design="sheet"] .cv { background-color: #ffffff; background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, #e8eefc 0%, #ffffff 70%); box-shadow: 0 40px 70px -30px rgba(29,78,216,.45); }
+html[data-design="sheet"] .veil { background: rgba(207,220,247,.55); backdrop-filter: blur(6px); }
+html[data-design="sheet"] .card { border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(29,78,216,.45); }
+html[data-design="sheet"] .box { border-radius: 999px; }
+html[data-design="sheet"] .logo { color: var(--ink); }
+/* targets at least 28px tall (WCAG 2.2 asks for 24px) */
+html[data-design="sheet"] .tabs button, html[data-design="sheet"] .tabs .ind { height: 28px; }
+html[data-design="sheet"] .card .close { min-height: 28px; padding-inline: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

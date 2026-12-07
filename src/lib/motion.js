@@ -1,12 +1,10 @@
-// Client behaviour for the redesign prototypes: header popovers, menu sheet,
+// Client behaviour for every page: header popovers, menu sheet,
 // search palette, display settings, page transitions, smooth scroll and
 // scroll-driven reveals. Everything that moves is skipped under reduced motion.
 import Lenis from "lenis";
 
 const d = document.documentElement;
-const design = d.dataset.design;
 const still = d.classList.contains("rd-still");
-const fine = matchMedia("(pointer: fine)").matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -44,7 +42,7 @@ function syncDisplay() {
   const ts = d.dataset.textsize ?? "0";
   $$("[data-ts]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ts === ts)));
   let th = "system";
-  try { th = localStorage.getItem("ta-theme") ?? (design === "a" ? "dark" : "system"); } catch {}
+  try { th = localStorage.getItem("ta-theme") ?? "system"; } catch {}
   $$("[data-th]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.th === th)));
 }
 $$("[data-ts]").forEach((b) => b.addEventListener("click", () => {
@@ -55,8 +53,7 @@ $$("[data-ts]").forEach((b) => b.addEventListener("click", () => {
 }));
 $$("[data-th]").forEach((b) => b.addEventListener("click", () => {
   const v = b.dataset.th;
-  // "system" is stored too, so a design that starts dark (A) can still follow the system
-  if (v === "system") { delete d.dataset.theme; try { localStorage.setItem("ta-theme", "system"); } catch {} }
+  if (v === "system") { delete d.dataset.theme; try { localStorage.removeItem("ta-theme"); } catch {} }
   else { d.dataset.theme = v; try { localStorage.setItem("ta-theme", v); } catch {} }
   syncDisplay();
 }));
@@ -239,14 +236,14 @@ if (toc.length) {
   secs.forEach((s) => tio.observe(s));
 }
 
-/* ---------- smooth scroll (ad.boutique / busybox use Lenis) ---------- */
+/* ---------- smooth scroll (Lenis) ---------- */
 let lenis = null;
 if (!still) {
-  lenis = new Lenis({ lerp: design === "b" ? 0.12 : 0.09, anchors: { offset: -90 }, autoRaf: true });
+  lenis = new Lenis({ lerp: 0.12, anchors: { offset: -90 }, autoRaf: true });
   window.__lenis = lenis;
 }
 
-/* ---------- page transitions between pages of the same prototype ---------- */
+/* ---------- page transitions between pages of the site ---------- */
 if (!still) {
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
@@ -256,74 +253,17 @@ if (!still) {
     e.preventDefault();
     try { sessionStorage.setItem("rd-nav", "1"); } catch {}
     d.classList.add("rd-leave");
-    setTimeout(() => (location.href = url.href), design === "b" ? 380 : 560);
+    setTimeout(() => (location.href = url.href), 380);
   });
   addEventListener("pageshow", (e) => { if (e.persisted) d.classList.remove("rd-leave"); });
   requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add("rd-entered")));
 }
 
-/* ---------- custom cursor (desktop only) ---------- */
-if (fine && !still && (design === "a" || design === "c")) {
-  const cur = document.createElement("div");
-  cur.className = "rd-cursor";
-  cur.setAttribute("aria-hidden", "true");
-  cur.innerHTML = design === "a"
-    ? `<span class="rx"></span><span class="ry"></span><span class="rd-cxy"></span><span class="rd-cring"></span>`
-    : `<span class="rd-bub"><span class="rd-bub-t"></span></span>`;
-  document.body.append(cur);
-  const xy = $(".rd-cxy", cur);
-  const bubT = $(".rd-bub-t", cur);
-  let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
-  addEventListener("pointermove", (e) => {
-    tx = e.clientX; ty = e.clientY;
-    d.classList.add("rd-has-cursor");
-    const t = e.target.closest?.("a, button, [data-cursor]");
-    const label = t?.closest("[data-cursor]")?.dataset.cursor;
-    cur.classList.toggle("is-link", !!t && !label);
-    cur.classList.toggle("is-label", !!label);
-    if (bubT && label) bubT.textContent = label;
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => d.classList.remove("rd-has-cursor"));
-  const loop = () => {
-    const k = design === "c" ? 0.16 : 0.35;
-    x += (tx - x) * k; y += (ty - y) * k;
-    cur.style.setProperty("--x", `${x}px`);
-    cur.style.setProperty("--y", `${y}px`);
-    if (xy) xy.textContent = `x ${String(Math.round(tx)).padStart(4, "0")}  y ${String(Math.round(ty)).padStart(4, "0")}`;
-    requestAnimationFrame(loop);
-  };
-  loop();
-}
-
-/* ---------- pointer tilt for hero objects ---------- */
-if (fine && !still) {
-  $$("[data-tilt]").forEach((el) => {
-    addEventListener("pointermove", (e) => {
-      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-      el.style.setProperty("--tx", nx.toFixed(3));
-      el.style.setProperty("--ty", ny.toFixed(3));
-    }, { passive: true });
-  });
-}
-
-/* ---------- intro (preloader / curtain), once per session ---------- */
-// rd-ready starts the hero entrance: at once, or when the intro opens.
-const ready = () => {
+/* ---------- entrance: start the hero, and show what is already on screen ---------- */
+function ready() {
   d.classList.add("rd-ready");
-  // everything already on screen enters with the hero, not on the first scroll
   $$("[data-reveal]").forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) { el.classList.add("is-in"); io.unobserve(el); }
   });
-};
-if (!d.classList.contains("rd-intro")) requestAnimationFrame(() => requestAnimationFrame(ready));
-else lenis?.stop();
-export function finishIntro(ms) {
-  if (!d.classList.contains("rd-intro")) return;
-  setTimeout(() => {
-    d.classList.add("rd-intro-out");
-    ready();
-    try { sessionStorage.setItem("rd-intro-" + design, "1"); } catch {}
-    setTimeout(() => { d.classList.remove("rd-intro", "rd-intro-out"); lenis?.start(); }, 1100);
-  }, ms);
 }
-window.__finishIntro = finishIntro;
+requestAnimationFrame(() => requestAnimationFrame(ready));

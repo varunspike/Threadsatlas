@@ -96,9 +96,6 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 .w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .w > span { display: inline-block; }
 
-/* ---------- cursor ---------- */
-.rd-cursor { position: fixed; inset: 0; pointer-events: none; z-index: 300; opacity: 0; transition: opacity .3s; }
-.rd-has-cursor .rd-cursor { opacity: 1; }
 
 /* ---------- size picker profile ---------- */
 .lp { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
@@ -137,3 +134,7 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 :root { --fill: var(--line); --on-fill: #ffffff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fill: #2f5fd0; } }
 :root[data-theme="dark"] { --fill: #2f5fd0; }
+.lp-guide { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .7; }
+.lp-arc { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.lp-ang { font: 600 24px/1 var(--serif); fill: var(--ink); }
+.lp-crest { font: 500 18px/1 var(--sans); fill: var(--muted); }

@@ -49,6 +49,10 @@ const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Referen
       </defs>
       <path d={g.body} fill={`url(#${id}-h)`} class="lp-body" data-body />
       <path d={g.d} class="lp-line" pathLength="1" data-line />
+      <path d={g.guides} class="lp-guide" data-guides />
+      <path d={g.arc} class="lp-arc" data-arc />
+      <text x={g.ang[0]} y={g.ang[1]} text-anchor="middle" class="lp-ang" data-ang>{s0.a}°</text>
+      <text x={g.crest[0]} y={g.crest[1]} text-anchor="middle" class="lp-crest" data-crest>{opts.rounded ? "Rounded crest" : "Flat crest"}</text>
       <g class="lp-dim" data-dim>
         <line x1={g.c1[0]} y1={g.c1[1] - 6} x2={g.c1[0]} y2={g.dimY - 8} />
         <line x1={g.c2[0]} y1={g.c2[1] - 6} x2={g.c2[0]} y2={g.dimY - 8} />
@@ -64,7 +68,7 @@ const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Referen
     <div><dt>Pitch</dt><dd data-r="p">{fmt(s0.p)} mm{s0.pd ? "*" : ""}</dd></div>
     {maxA !== core.angle_deg || sizes.some((s) => s.a !== core.angle_deg) ? <div><dt>Thread angle</dt><dd data-r="a">{s0.a}°</dd></div> : null}
   </dl>
-  <p class="lp-note">Schematic, not life size.{opts.tapered && " Taper exaggerated."}{sizes.some((s) => s.pd) && " * Pitch calculated as 25.4 ÷ threads per inch."}</p>
+  <p class="lp-note">Schematic profile drawn from this page's data, not life size.{opts.tapered && " Taper exaggerated."}{sizes.some((s) => s.pd) && " * Pitch calculated as 25.4 ÷ threads per inch."}</p>
   <script type="application/json" data-lp-data set:html={JSON.stringify({ sizes, opts })} />
 </div>}
 
@@ -89,6 +93,10 @@ const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Referen
         e2.setAttribute("x1", String(g.c2[0])); e2.setAttribute("x2", String(g.c2[0])); e2.setAttribute("y1", String(g.c2[1] - 6)); e2.setAttribute("y2", String(g.dimY - 8));
         dl.setAttribute("x1", String(g.c1[0])); dl.setAttribute("x2", String(g.c2[0])); dl.setAttribute("y1", String(g.dimY)); dl.setAttribute("y2", String(g.dimY));
         const t = dim.querySelector("text")!; t.setAttribute("x", String((g.c1[0] + g.c2[0]) / 2)); t.setAttribute("y", String(g.dimY - 12));
+        root.querySelector("[data-guides]")!.setAttribute("d", g.guides);
+        root.querySelector("[data-arc]")!.setAttribute("d", g.arc);
+        const ang = root.querySelector("[data-ang]")!; ang.setAttribute("x", String(g.ang[0])); ang.setAttribute("y", String(g.ang[1])); ang.textContent = `${s.a}°`;
+        const cr = root.querySelector("[data-crest]")!; cr.setAttribute("x", String(g.crest[0])); cr.setAttribute("y", String(g.crest[1]));
         line.classList.remove("lp-redraw"); void line.getBoundingClientRect(); line.classList.add("lp-redraw");
         set("n", s.n); set("od", s.od); set("tpi", s.tpi ?? "–"); set("p", `${fmt(s.p)} mm${s.pd ? "*" : ""}`); set("a", `${s.a}°`);
       }),

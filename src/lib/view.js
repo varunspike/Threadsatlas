@@ -1,12 +1,6 @@
-// Helpers for the redesign prototypes (/redesign/a|b|c/). Same data, same copy
-// as the live pages; only the arrangement differs.
-import { pitchRange, sealsOn, PRESSURE_FAMILIES } from "./threads.js";
-
-export const DESIGNS = {
-  a: { name: "Blueprint Night", ref: "busybox.io" },
-  b: { name: "Open Sheet", ref: "primero.com" },
-  c: { name: "Specimen Catalogue", ref: "ad.boutique" },
-};
+// View helpers shared by the home and thread pages (figures, section index,
+// card lines, the three home doors).
+import { pitchRange, sealsOn } from "./threads.js";
 
 const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
 
@@ -48,11 +42,6 @@ export function tocFor(thread) {
     ["tb-title", "Sources"],
   ].filter(Boolean);
 }
-
-export const isPressure = (thread) => PRESSURE_FAMILIES.has(thread.core.family);
-
-/** Thread link inside a prototype: NPT opens the prototype's own page. */
-export const hrefFor = (slug, base) => (slug === "npt" ? `${base}npt/` : `/threads/${slug}/`);
 
 /** Short data line for cards, e.g. "60° · 0.941–3.175 mm". */
 export function cardLine(thread) {

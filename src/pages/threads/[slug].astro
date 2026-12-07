@@ -1,125 +1,71 @@
 ---
-// One page per thread, laid out like a drawing sheet. The section order is
-// fixed for every thread; a section is hidden only when there is no data.
-//  1. Header: name, summary, key figures, profile drawing
-//  2. Do NOT mate with
-//  3. Safety note
-//  4. At a glance
-//  5. Sizes
-//  6. Mates with
-//  7. Sealing (pipe_sealing / parallel_seal / connection) or Fastener data
-//  8. How to identify
-//  9. Standards and India equivalent
-// 10. Where it is used
-// 11. Cautions and notes
-// 12. Title block: status, sources, verification
+// One page per thread (Open Sheet). Centred title and key figures, the size
+// picker profile as a full-width horizon, then a section index (a row of
+// pills on narrow screens, a numbered column on wide ones) beside the
+// sections. The section order is fixed for every thread; see ThreadSections.
 import Base from "../../layouts/Base.astro";
-import Unverified from "../../components/Unverified.astro";
-import ProfileDrawing from "../../components/ProfileDrawing.astro";
 import ThreadSections from "../../components/ThreadSections.astro";
-import {
-  threads, threadRef, pitchRange, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS, SEAL_LOCATION_LABELS, sealsOn,
-} from "../../lib/threads.js";
+import LiveProfile from "../../components/LiveProfile.astro";
+import { threads, FAMILY_LABELS } from "../../lib/threads.js";
+import { figuresFor, tocFor } from "../../lib/view.js";
 
 export function getStaticPaths() {
   return threads.map((t) => ({ params: { slug: t.core.slug }, props: { thread: t } }));
 }
 
 const { thread } = Astro.props;
-const { core, modules = {}, extras = {}, meta } = thread;
-const pressure = PRESSURE_FAMILIES.has(core.family);
-
-const sizes = core.sizes ?? [];
-const has = (k) => sizes.some((s) => s[k] !== undefined);
-const sizeCols = {
-  major_mm: has("major_dia_mm"),
-  major_in: has("major_dia_in"),
-  tpi: has("tpi"),
-  pitch: has("pitch_mm") || has("tpi"),
-  stress: has("stress_area_mm2"),
-  tap: has("tap_drill_mm"),
-  note: has("note"),
-};
-// Pitch in mm from TPI is exact arithmetic (25.4 / TPI); marked as derived.
-const pitchOf = (s) =>
-  s.pitch_mm !== undefined
-    ? { value: s.pitch_mm, derived: false }
-    : s.tpi !== undefined
-      ? { value: +(25.4 / s.tpi).toFixed(3), derived: true }
-      : null;
-const majorLabel = core.geometry === "tapered" && core.family === "pipe" ? "Reference OD" : "Major diameter";
-
-const ps = modules.pipe_sealing;
-const pl = modules.parallel_seal;
-const fa = modules.fastener;
-const cn = modules.connection;
-const cautions = [...(extras.material_cautions ?? [])];
-const notes = [...(extras.notes ?? []), ...(extras.legacy_notes ?? [])];
-const severityLabel = { critical: "Critical", caution: "Caution" };
-const isPlaceholder = (e) => !e || /^add\b/i.test(e);
-
+const { core, meta } = thread;
 // dates are stored as YYYY-MM-DD and shown as DD/MM/YYYY
 const dmy = (iso) => String(iso).split("-").reverse().join("/");
-const fmt = (n) => (Math.round(n * 1000) / 1000).toString();
-const pr = pitchRange(thread);
-const tpis = sizes.map((s) => s.tpi).filter(Boolean);
-const figures = [
-  { k: "Thread angle", v: `${core.angle_deg}°`, sub: core.angle_note ?? "included" },
-  {
-    k: "Form",
-    v: core.geometry === "tapered" ? "Tapered" : "Parallel",
-    sub: ps?.taper?.ratio ?? (core.geometry === "parallel" ? "no change in diameter" : ""),
-  },
-  pr && {
-    k: "Pitch",
-    v: pr[0] === pr[1] ? `${fmt(pr[0])}` : `${fmt(pr[0])}–${fmt(pr[1])}`,
-    sub: tpis.length ? `mm, ${Math.min(...tpis) === Math.max(...tpis) ? Math.min(...tpis) : `${Math.max(...tpis)} to ${Math.min(...tpis)}`} per inch` : "mm",
-  },
-  sealsOn(thread) && { k: "Seals on", v: sealsOn(thread), sub: cn || pl ? "not the thread" : "", text: true },
-].filter(Boolean);
+const figs = figuresFor(thread);
+const toc = tocFor(thread);
 const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.some((t) => t.core.slug === d.thread && (t.core.sizes ?? []).length))?.thread;
-const siblings = threads.filter((t) => t.core.family === core.family && t.core.slug !== core.slug);
-const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P") : "Pitch P";
 ---
-<Base title={core.name} description={core.summary}>
-  <article class="thread">
-    <!-- 1. Header -->
-    <header class="sheet-head">
+<Base title={core.name} description={core.summary} page="thread">
+  <div class="b-bar" aria-hidden="true"><span></span></div>
+  <article class="rd-thread b-thread">
+    <header class="rd-wrap b-th-head">
       <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/threads/">All threads</a>
-        <span aria-hidden="true">/</span>
-        <a href={`/threads/#fam-${core.family}`}>{FAMILY_LABELS[core.family]}</a>
+        <a href="/threads/">All threads</a><span aria-hidden="true">/</span><a href={`/threads/#fam-${core.family}`}>{FAMILY_LABELS[core.family]}</a>
       </nav>
-      <h1 class="display thread-title">{core.name}</h1>
-      {core.aliases?.length > 0 && <p class="aliases">Also called {core.aliases.join(", ")}</p>}
-      <p class="lead">{core.summary}</p>
-      <p class={`status status-${meta.status}`}>
+      <h1 class="b-th-title" data-split>{core.name}</h1>
+      {core.aliases?.length > 0 && <p class="aliases" data-reveal>Also called {core.aliases.join(", ")}</p>}
+      <p class="b-th-sum" data-reveal>{core.summary}</p>
+      <p class={`status status-${meta.status}`} data-reveal>
         {meta.status === "draft" ? "Draft. Not yet reviewed." : `Last reviewed ${dmy(meta.last_verified)}`}
       </p>
-    </header>
-
-    <div class="sheet-figures">
-      <dl class="figures">
-        {figures.map((f) => (
-          <div class="figure">
+      <dl class="b-figs" data-reveal>
+        {figs.map((f) => (
+          <div class="b-fig">
             <dt>{f.k}</dt>
-            <dd class:list={["figure-v", { "figure-text": f.text }]}>{f.v}</dd>
-            {f.sub && <dd class="figure-sub">{f.sub}</dd>}
+            <dd class:list={["b-fig-v", { "b-fig-text": f.text }]}>{f.v}</dd>
+            {f.sub && <dd class="b-fig-s">{f.sub}</dd>}
           </div>
         ))}
       </dl>
-      <div class="drawing-col">
-        <ProfileDrawing core={core} id={`pd-${core.slug}`} pitchLabel={drawingPitch} />
-        {sizes.length > 0 && <a class="gauge-link" href={`/gauge/?t=${core.slug}`}>Hold your part to this thread at life size</a>}
-        {lookalike && <a class="gauge-link" href={`/compare/?a=${core.slug}&b=${lookalike}`}>Compare with its look-alike</a>}
+    </header>
+
+    <section class="b-th-profile" aria-label="Profile at size" data-reveal>
+      <LiveProfile thread={thread} id={`lp-${core.slug}`} />
+      <p class="b-links">
+        <a href={`/gauge/?t=${core.slug}`}>Hold your part to this thread at life size</a>
+        {lookalike && <a href={`/compare/?a=${core.slug}&b=${lookalike}`}>Compare with its look-alike</a>}
+      </p>
+    </section>
+
+    <div class="b-body">
+      <nav class="b-toc" aria-label="On this page" data-toc>
+        <p class="b-toc-h">On this page</p>
+        <ol>{toc.map(([id, label], i) => <li><a href={`#${id}`}><span class="b-toc-n">{String(i + 1).padStart(2, "0")}</span>{label}</a></li>)}</ol>
+      </nav>
+      <div class="b-sections thread">
+        <ThreadSections thread={thread} />
       </div>
     </div>
-
-    <ThreadSections thread={thread} />
   </article>
 </Base>
 
-<script is:inline define:vars={{ slug: thread.core.slug, name: thread.core.name.split(" (")[0] }}>
+<script is:inline define:vars={{ slug: core.slug, name: core.name.split(" (")[0] }}>
   // Remember this page for the "Pick up where you left off" row on the home page.
   try {
     const list = JSON.parse(localStorage.getItem("ta-recent") || "[]").filter((r) => r.s !== slug);

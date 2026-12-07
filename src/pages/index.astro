@@ -1,102 +1,94 @@
 ---
-// Home: the entrance. One statement, one action (find a thread), one thing only
-// this site can show (look-alikes drawn to scale). Then three doors.
+// Home: the entrance (Open Sheet). One statement, the search box, a horizon of
+// real thread profiles in parallax, a marquee of every thread, the NPT/BSPT
+// warning lighting up word by word, the look-alike comparator, then three doors.
 import Base from "../layouts/Base.astro";
 import Search from "../components/Search.astro";
 import Comparator from "../components/Comparator.astro";
-import { threads, FAMILY_LABELS } from "../lib/threads.js";
+import DoorGlyph from "../components/DoorGlyph.astro";
+import RecentRow from "../components/RecentRow.astro";
+import { threads, getThread, shortName } from "../lib/threads.js";
 import { industries } from "../lib/catalog.js";
+import { doors } from "../lib/view.js";
+import { profileEdge, isRounded } from "../lib/drawing.js";
+import { PAIRS } from "../lib/pairs.js";
 
-const familyCount = new Set(threads.map((t) => t.core.family)).size;
-const doors = [
-  {
-    href: "/identify/",
-    title: "Identify a thread",
-    line: "Holding a fitting and not sure what it is? Four quick checks, then an on-screen gauge at life size.",
-    glyph: "caliper",
-  },
-  {
-    href: "/industries/",
-    title: "Threads by industry",
-    line: `${industries.length} industries on one map, from refineries to solar plants.`,
-    glyph: "map",
-  },
-  {
-    href: "/threads/",
-    title: "All threads",
-    line: `${threads.length} threads in ${familyCount} families, each with a drawing and a do-not-mate list.`,
-    glyph: "profile",
-  },
-];
+const D = doors(threads, industries);
+// horizon: three real profiles, drawn huge and repeated (one period = one pitch)
+const W = 9600; // wide enough that the drift never shows an edge on a 4K screen
+const layer = (slug, pitch, rootY, flat = 1 / 8) => {
+  const c = getThread(slug).core;
+  const half = ((c.angle_deg / 2) * Math.PI) / 180;
+  const e = profileEdge({ x0: 0, teeth: Math.ceil(W / pitch) + 1, pitch, angle: c.angle_deg, rootY: rootY + (flat * pitch) / (2 * Math.tan(half)), rounded: isRounded(c), flat });
+  return { d: `${e.d} L ${W + pitch} 400 L 0 400 Z`, pitch, label: `${shortName(getThread(slug))} ${c.angle_deg}°` };
+};
+const hills = [layer("acme", 400, 210, 0.37), layer("bspt", 260, 290), layer("npt", 180, 340)];
+// marquee: every thread with a tiny profile of its own form
+const tiny = (t) => {
+  const c = t.core;
+  const half = ((c.angle_deg / 2) * Math.PI) / 180;
+  const flat = c.family === "power_screw" ? 0.37 : 1 / 8;
+  return profileEdge({ x0: 2, teeth: 3, pitch: 14, angle: c.angle_deg, rootY: 22 + (flat * 14) / (2 * Math.tan(half)), rounded: isRounded(c), flat, taper: c.geometry === "tapered" ? -0.08 : 0 }).d;
+};
+const strip = threads.map((t) => ({ n: shortName(t), d: tiny(t), h: `/threads/${t.core.slug}/` }));
+const statement = PAIRS[0].caption;
 ---
-<Base title="ThreadAtlas">
-  <section class="entrance" aria-labelledby="hero-title">
-    <h1 id="hero-title" class="display entrance-title">Know the thread before it meets the fitting.</h1>
-    <p class="lead entrance-lead">A free reference for pipe, fitting and fastener threads, and the look-alikes that cause leaks.</p>
-    <div class="entrance-search"><Search /></div>
+<Base title="ThreadAtlas" page="home">
+  <div class="b-bar" aria-hidden="true"><span></span></div>
+
+  <section class="b-hero" aria-labelledby="hero-title">
+    <div class="rd-wrap b-hero-in">
+      <h1 id="hero-title" class="b-title" data-split>Know the thread before it meets the fitting.</h1>
+      <p class="b-lead" data-reveal>A free reference for pipe, fitting and fastener threads, and the look-alikes that cause leaks.</p>
+      <div class="b-search" data-reveal><Search /></div>
+    </div>
+    <div class="b-horizon" aria-hidden="true">
+      {hills.map((h, i) => (
+        <div class={`b-hill b-hill-${i}`} data-parallax style={`--pw:${(h.pitch / W) * 100}%`}>
+          <svg viewBox={`0 0 ${W} 400`} preserveAspectRatio="xMidYMax slice"><path d={h.d} /></svg>
+          <span class="b-hill-l">{h.label}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="b-marquee" aria-label="Every thread in the atlas">
+    <p class="b-mq-h">{D[2].line}</p>
+    <div class="b-mq">
+      <ul class="b-mq-track">
+        {[0, 1].map((k) => strip.map((s) => (
+          <li aria-hidden={k === 1 ? "true" : undefined}>
+            <a href={s.h} tabindex={k === 1 ? "-1" : undefined}>
+              <svg viewBox="0 0 48 30" aria-hidden="true"><path d={s.d} /></svg>{s.n}
+            </a>
+          </li>
+        )))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="rd-wrap b-statement" aria-label="Why look-alikes matter">
+    <p class="b-lit" data-split data-lit>{statement}</p>
+  </section>
+
+  <section class="rd-wrap b-cmp" data-reveal>
     <Comparator />
   </section>
 
-  <section class="recent" data-recent hidden aria-labelledby="recent-title">
-    <h2 id="recent-title" class="recent-title">Pick up where you left off</h2>
-    <ul class="recent-list" data-recent-list></ul>
-  </section>
+  <div class="rd-wrap"><RecentRow /></div>
 
-  <section class="register" aria-labelledby="register-title">
-    <h2 id="register-title" class="section-title">Where would you like to start?</h2>
-    <ul class="doors">
-      {doors.map((d) => (
-        <li>
-          <a class="door" href={d.href}>
-            <svg class="door-glyph" viewBox="0 0 120 64" aria-hidden="true">
-              {d.glyph === "caliper" && (
-                <g>
-                  <path d="M8 14 H112 V24 H8 Z" />
-                  <path d="M16 24 V50 L26 50 V24" />
-                  <path d="M70 24 V50 L80 50 V24" />
-                  <path d="M20 14 V8 M30 14 V10 M40 14 V8 M50 14 V10 M60 14 V8 M70 14 V10 M80 14 V8 M90 14 V10 M100 14 V8" class="thin" />
-                </g>
-              )}
-              {d.glyph === "map" && (
-                <g>
-                  <circle cx="14" cy="14" r="5" /><circle cx="14" cy="32" r="5" /><circle cx="14" cy="50" r="5" />
-                  <rect x="82" y="8" width="30" height="12" rx="2" /><rect x="82" y="26" width="30" height="12" rx="2" /><rect x="82" y="44" width="30" height="12" rx="2" />
-                  <path d="M19 14 C50 14 50 14 82 14 M19 14 C50 14 50 32 82 32 M19 32 C50 32 50 50 82 50 M19 50 C50 50 50 14 82 14" class="thin" />
-                </g>
-              )}
-              {d.glyph === "profile" && (
-                <g>
-                  <path d="M4 44 L14 20 L24 44 L34 20 L44 44 L54 20 L64 44 L74 20 L84 44 L94 20 L104 44 L114 20" />
-                  <path d="M4 54 H116" class="thin dash" />
-                </g>
-              )}
-            </svg>
-            <span class="door-title">{d.title}</span>
-            <span class="door-line">{d.line}</span>
+  <section class="rd-wrap b-doors" aria-labelledby="register-title">
+    <h2 id="register-title" class="b-h2" data-reveal>Where would you like to start?</h2>
+    <ul class="b-door-list">
+      {D.map((d, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class="b-door" href={d.href}>
+            <DoorGlyph glyph={d.glyph} cls="b-door-glyph" />
+            <span class="b-door-t">{d.title}</span>
+            <span class="b-door-l">{d.line}</span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 </Base>
-
-<script>
-  // Returning visitors: show the threads they opened last time (stored on thread pages).
-  try {
-    const list = JSON.parse(localStorage.getItem("ta-recent") ?? "[]") as { s: string; n: string }[];
-    const wrap = document.querySelector<HTMLElement>("[data-recent]");
-    const ul = document.querySelector<HTMLUListElement>("[data-recent-list]");
-    if (wrap && ul && list.length) {
-      for (const r of list.slice(0, 6)) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.className = "leaf leaf-done";
-        a.href = `/threads/${r.s}/`;
-        a.textContent = r.n;
-        li.append(a);
-        ul.append(li);
-      }
-      wrap.hidden = false;
-    }
-  } catch {}
-</script>

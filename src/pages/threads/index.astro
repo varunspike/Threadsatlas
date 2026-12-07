@@ -1,7 +1,15 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PairItem from "../../components/PairItem.astro";
-import { threads, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs } from "../../lib/threads.js";
+import { threads, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs, shortName } from "../../lib/threads.js";
+import { profileEdge, isRounded } from "../../lib/drawing.js";
+
+// a small profile of each thread's own form, drawn from its data
+const mini = (c) => {
+  const half = ((c.angle_deg / 2) * Math.PI) / 180;
+  const flat = c.family === "power_screw" ? 0.37 : 1 / 8;
+  return profileEdge({ x0: 0, teeth: 6, pitch: 20, angle: c.angle_deg, rootY: 30 + (flat * 20) / (2 * Math.tan(half)), rounded: isRounded(c), flat, taper: c.geometry === "tapered" ? -0.05 : 0 }).d;
+};
 
 const groups = Object.keys(FAMILY_LABELS)
   .map((f) => ({ family: f, items: threads.filter((t) => t.core.family === f) }))
@@ -22,7 +30,7 @@ const sorted = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a))
 const firstOfFamily = sorted.filter((p, i) => sorted.findIndex((q) => q.a.core.family === p.a.core.family) === i);
 const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes(p))];
 ---
-<Base title="All threads" description="Every thread type on ThreadAtlas, grouped by family, with the look-alike pairs that cause failures.">
+<Base wide title="All threads" description="Every thread type on ThreadAtlas, grouped by family, with the look-alike pairs that cause failures.">
   <header class="sheet-head">
     <h1 class="display thread-title">All threads</h1>
     <p class="lead">{threads.length} thread types in {groups.length} families. Each page has a drawing, sizes and a do-not-mate list.</p>
@@ -40,12 +48,18 @@ const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes
             <h3 id={`fam-${g.family}`} class="family-name">{FAMILY_LABELS[g.family]}</h3>
             <p class="family-note">{FAMILY_NOTES[g.family]}</p>
           </div>
-          <ul class="family-list">
+          <ul class="spec-grid">
             {g.items.map((t) => (
-              <li>
-                <a href={`/threads/${t.core.slug}/`} class="thread-link">
-                  <span class="thread-link-name">{t.core.name}</span>
-                  <span class="thread-link-meta">{metaLine(t)}</span>
+              <li class="spec-card" data-reveal>
+                <a href={`/threads/${t.core.slug}/`}>
+                  <span class="spec-plate">
+                    <img src={`/showcase/${t.core.slug}.webp`} alt="" width="461" height="705" loading="lazy" decoding="async" />
+                    <span class="spec-ang" aria-hidden="true">{t.core.angle_deg}°</span>
+                    <svg class="spec-mini" viewBox="0 0 120 34" aria-hidden="true"><path d={mini(t.core)} /></svg>
+                  </span>
+                  <span class="spec-name">{shortName(t)}</span>
+                  {t.core.name.includes("(") && <span class="spec-full">{t.core.name.match(/\((.*)\)/)?.[1]}</span>}
+                  <span class="spec-meta">{metaLine(t)}</span>
                 </a>
               </li>
             ))}

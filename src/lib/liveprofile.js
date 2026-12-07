@@ -1,7 +1,7 @@
 // Geometry for the size picker profile (redesign prototypes). Used at build
 // time for the first size and in the browser when the reader picks another.
 // One scale per thread (px per mm), so a finer pitch shows more teeth.
-import { profileEdge } from "./drawing.js";
+import { profileEdge, angleArc, flankLines } from "./drawing.js";
 
 export const LP = { W: 1200, H: 320, root: 246, floor: 300 };
 
@@ -25,5 +25,14 @@ export function lpGeometry({ pitch, angle, rounded, tapered, power, scale }) {
   const k = Math.max(1, Math.floor(e.apexes.crest.length / 2) - 1);
   const [c1, c2] = [e.apexes.crest[k], e.apexes.crest[k + 1]];
   const dimY = Math.min(c1[1], c2[1]) - 26;
-  return { d: e.d, body, c1, c2, dimY };
+  // included angle, marked at a root to the right of the pitch dimension
+  const H = p / (2 * Math.tan(half));
+  const ra = e.apexes.sharpRoot[Math.min(k + 3, e.apexes.sharpRoot.length - 2)];
+  const arcR = Math.max(34, H * 0.55);
+  const arc = angleArc(ra[0], ra[1], angle, arcR);
+  const guides = flankLines(ra[0], ra[1], angle, H + 16);
+  const angY = ra[1] - arcR * Math.cos(half) - 12;
+  // crest label over a crest to the left
+  const cl = e.apexes.crest[Math.max(0, k - 2)];
+  return { d: e.d, body, c1, c2, dimY, arc, guides, ang: [ra[0], angY], crest: [cl[0], cl[1] - 16] };
 }
