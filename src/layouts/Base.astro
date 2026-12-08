@@ -20,6 +20,7 @@ const {
   page = "other", // "home" and "thread" pages run full width; others sit in the frame
   noindex = false,
   wide = false,
+  image = "/og/default.jpg", // link-preview card, made by scripts/render-og.mjs
 } = Astro.props;
 const path = Astro.url.pathname;
 const index = searchIndex().map((e) => ({ ...e, h: `/threads/${e.s}/` }));
@@ -42,14 +43,18 @@ const bleed = page === "home" || page === "thread";
     <meta name="theme-color" content="#0B1A33" media="(prefers-color-scheme: dark)" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <!-- Link previews when a page is shared. og:url and the canonical link appear once `site` is set in astro.config.mjs. -->
+    <!-- Link previews when a page is shared. og:url, og:image and the canonical link need absolute URLs, so they appear once `site` is set in astro.config.mjs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ThreadAtlas" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={Astro.site ? "summary_large_image" : "summary"} />
     {Astro.site && <link rel="canonical" href={new URL(path, Astro.site).href} />}
     {Astro.site && <meta property="og:url" content={new URL(path, Astro.site).href} />}
+    {Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {Astro.site && <meta property="og:image:width" content="1200" />}
+    {Astro.site && <meta property="og:image:height" content="630" />}
+    {Astro.site && <meta property="og:image:alt" content={`${title === "ThreadAtlas" ? "ThreadAtlas" : title}: ThreadAtlas link preview`} />}
     <script is:inline>
       // Before first paint: text size, theme, motion and the page-transition state.
       const d = document.documentElement;

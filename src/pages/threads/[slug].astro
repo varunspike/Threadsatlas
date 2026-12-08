@@ -22,7 +22,7 @@ const figs = figuresFor(thread);
 const toc = tocFor(thread);
 const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.some((t) => t.core.slug === d.thread && (t.core.sizes ?? []).length))?.thread;
 ---
-<Base title={core.name} description={core.summary} page="thread">
+<Base title={core.name} description={core.summary} page="thread" image={`/og/${core.slug}.jpg`}>
   <div class="b-bar" aria-hidden="true"><span></span></div>
   <article class="rd-thread b-thread">
     <header class="rd-wrap b-th-head">
