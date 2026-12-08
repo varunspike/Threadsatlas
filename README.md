@@ -1,0 +1,56 @@
+# ThreadAtlas
+
+A free, open reference for industrial threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.
+
+Website: [threadatlas.com](https://threadatlas.com) (launching soon)
+
+## What is in it
+
+- **One page per thread** (25 so far): pipe and fitting threads (NPT, BSPT, BSPP and more), fasteners (ISO metric, UNC, UNF, BSW), hydraulic ports, flare and compression fittings, gauge and gas cylinder connections, power screws and conduit threads. Every page has a red "Do not mate with" box, sizes, sealing guidance, standards (with the Indian equivalent) and sources.
+- **On-screen gauge**: calibrate your screen with a bank card, then hold a part up to a life-size drawing of the thread.
+- **Compare**: put two threads side by side and see whether they will mate.
+- **Identify**: four checks with a caliper and a pitch gauge.
+- **Industries**: which threads you are likely to meet in each industry.
+
+Always confirm a thread with a pitch gauge and caliper before you buy or fit a part, and follow the component maker's instructions for pressure, gas and oxygen service.
+
+## Contributing
+
+Anyone can help, with or without code:
+
+- **Found a wrong value?** Open a [data correction issue](https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md) with the right value and its source.
+- **Missing a thread?** Open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md).
+- **Want to edit a page?** Each thread is one YAML file in `threads/`. Change it and open a pull request.
+
+The key rules: every number needs a cited standard (with its edition), write in your own words (never paste from standards or catalogues), and mark anything you have not checked as unverified.
+
+Read the full guide in [CONTRIBUTING.md](CONTRIBUTING.md), or the short version at [threadatlas.com/contribute](https://threadatlas.com/contribute/).
+
+## Run it locally
+
+You need Python 3 and Node (version in `.node-version`).
+
+```bash
+pip install -r requirements.txt
+python -I validate.py
+npm install
+npm run dev
+```
+
+`npm run build` writes the static site to `dist/`.
+
+## Project layout
+
+| Path | What it holds |
+| --- | --- |
+| `threads/` | One YAML file per thread: the data behind every page |
+| `schema/thread.schema.yaml` | The rules each thread file must follow |
+| `roadmap.yaml` | Threads planned but not yet written |
+| `industries.yaml` | Which threads each industry uses |
+| `validate.py` | Checks every data file against the schema |
+| `src/` | The Astro site: pages, components, styles and drawing code |
+| `scripts/` | Render scripts for specimen images and link-preview cards |
+
+## Licence
+
+Code: [MIT](LICENSE). Thread data: Creative Commons licence to be confirmed (CC BY 4.0 or CC BY-SA 4.0).

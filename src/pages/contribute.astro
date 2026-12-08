@@ -1,0 +1,91 @@
+---
+// How to contribute: the short, readable version of CONTRIBUTING.md.
+// Keep the two in step when the rules change.
+import Base from "../layouts/Base.astro";
+import Share from "../components/Share.astro";
+
+const REPO = "https://github.com/varunspike/Threadatlas";
+const ways = [
+  { t: "Report a wrong or missing value", d: "Tell us the page, the right value and its source. No code needed.", href: `${REPO}/issues/new?template=data-correction.md`, cta: "Report a correction" },
+  { t: "Ask for a new thread", d: "Check the coverage page first, then tell us the thread, its standard and its look-alikes.", href: `${REPO}/issues/new?template=new-thread.md`, cta: "Suggest a thread" },
+  { t: "Edit a page yourself", d: "Each thread is one YAML file in the repository. Change it and open a pull request.", href: `${REPO}/blob/main/CONTRIBUTING.md`, cta: "Read the full guide" },
+];
+const rules = [
+  { t: "Every number needs a source", d: "Name the standard, its edition (year) and, where you can, the table or clause." },
+  { t: "Write in your own words", d: "Standards, catalogues and supplier guides are copyrighted. Do not paste their text, tables or drawings. Cite the standard, give the values and explain them yourself." },
+  { t: "Standards are sources; supplier material is not", d: "Catalogues and supplier thread guides are good for cross-checking a value, but not as the source for it." },
+  { t: "Say what you have not checked", d: "Mark any value you are unsure of as unverified. The page then shows “Not yet verified” beside it. Never guess." },
+  { t: "Threads only", d: "Connection systems without a thread, such as metal face-seal fittings, PFA flare systems and sanitary clamps, are out of scope." },
+  { t: "Explain anything that changes mating or sealing", d: "If a change touches what a thread mates with, what it must not be mated with or how it seals, explain why, with the source." },
+];
+const steps = [
+  { t: "You open an issue or a pull request", d: "Say what changed and list your sources. Mention anything you could not verify." },
+  { t: "Automatic checks run", d: "Every thread file is checked against the schema, and the whole site is built." },
+  { t: "A named reviewer checks it", d: "One or two reviewers compare the change with the standard before it goes live." },
+  { t: "The page shows who and when", d: "Reviewed pages show “Last reviewed” with the date. New threads stay marked “Draft” until they are reviewed." },
+];
+---
+<Base title="Contribute" description="How to help ThreadAtlas: report a wrong value, ask for a thread or edit a page. Every number needs a cited standard.">
+  <header class="sheet-head">
+    <h1 class="display thread-title">Contribute</h1>
+    <p class="lead">ThreadAtlas is free and open. Anyone can help, and you do not need to write code. Thread data ends up in real pipework and machines, so every change needs a source.</p>
+    <div class="share-row"><Share text={"Help build ThreadAtlas, the open reference for industrial threads"} /></div>
+  </header>
+
+  <section class="band ct" aria-labelledby="ct-ways">
+    <h2 id="ct-ways">Three ways to help</h2>
+    <ul class="ct-ways">
+      {ways.map((w) => (
+        <li>
+          <h3>{w.t}</h3>
+          <p>{w.d}</p>
+          <a class="gauge-cta" href={w.href} rel="noopener">{w.cta}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="ct-note">Issues and pull requests use GitHub, which needs a free account. See also <a href="/coverage/">what is covered so far</a>.</p>
+  </section>
+
+  <section class="band ct" aria-labelledby="ct-rules">
+    <h2 id="ct-rules">The rules for data</h2>
+    <ol class="steps">
+      {rules.map((r) => (
+        <li>
+          <h3>{r.t}</h3>
+          <p>{r.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band ct" aria-labelledby="ct-review">
+    <h2 id="ct-review">What happens next</h2>
+    <ol class="steps">
+      {steps.map((r) => (
+        <li>
+          <h3>{r.t}</h3>
+          <p>{r.d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band ct" aria-labelledby="ct-more">
+    <h2 id="ct-more">For people who edit files</h2>
+    <p>Each thread is one YAML file in <code>threads/</code>, named after the page address (for example <code>threads/npt.yaml</code> for <a href="/threads/npt/">NPT</a>). Start from a file in the same family. The <a href={`${REPO}/blob/main/CONTRIBUTING.md`} rel="noopener">full guide on GitHub</a> explains every part of the file, how to check your change on your own computer, and the design rules for the site code.</p>
+    <p>Paid placements never change the data. Ads, sponsorships and affiliate links, where the site has them, are labelled and kept apart from the thread pages' data.</p>
+    <p class="ct-legal">The code is under the MIT licence. The licence for the thread data is being chosen (Creative Commons CC BY 4.0 or CC BY-SA 4.0). By contributing you agree your work may be published under those licences.</p>
+  </section>
+</Base>
+
+<style>
+  .ct h2 { margin: 0 0 1.2rem; font-family: var(--serif); font-weight: 500; font-size: 1.9rem; letter-spacing: -0.015em; }
+  .ct > p { max-width: 44rem; color: var(--ink-2); }
+  .ct-ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .ct-ways li { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; padding: 1.3rem; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0.9rem; }
+  .ct-ways h3 { margin: 0; font-size: 1.15rem; }
+  .ct-ways p { margin: 0 0 0.4rem; color: var(--ink-2); flex: 1; }
+  .ct-note { margin-top: 1rem; font-size: 0.95rem; }
+  .ct-legal { font-size: 0.95rem; }
+  .ct code { font-size: 0.92em; background: var(--line-wash); padding: 0.05em 0.3em; border-radius: 0.25em; }
+</style>

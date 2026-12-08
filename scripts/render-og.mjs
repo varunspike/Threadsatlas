@@ -12,6 +12,7 @@ import { profileEdge } from "../src/lib/drawing.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const W = 1200, H = 630;
+const SITE = "threadatlas.com"; // printed on every card; the preview itself links to the page
 
 const FAMILY = {
   pipe: "Pipe and fitting threads", fastener: "Fastener threads", hydraulic_port: "Hydraulic and instrument ports",
@@ -61,6 +62,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
   .warn i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #B42318; transform: translateY(-2px); }
   .spec { position: absolute; right: 40px; top: 96px; width: 400px; height: 400px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(15,30,56,.22)); }
   .hz { position: absolute; left: 0; bottom: 0; width: ${W}px; height: 150px; }
+  .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1D4ED8; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
   </style></head><body>
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 40"><path d="M4 27 L10 13 L16 27 L22 13 L28 27 L34 13"/><line x1="2" y1="32" x2="38" y2="32"/></svg>ThreadAtlas</div>
@@ -73,6 +75,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
     ${warn ? `<p class="warn"><i></i><span>${esc(warn)}</span></p>` : ""}
   </div>
   ${horizon(profile)}
+  <div class="url">${esc(SITE)}</div>
   </body></html>`;
 }
 
