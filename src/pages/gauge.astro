@@ -2,6 +2,7 @@
 // On-screen thread gauge. Calibrate with a bank card, then compare a part
 // against a life-size profile and pitch ruler. A guide only, never proof.
 import Base from "../layouts/Base.astro";
+import GaugeExplainer from "../components/GaugeExplainer.astro";
 import { threads, FAMILY_LABELS, shortName } from "../lib/threads.js";
 import { isRounded } from "../lib/drawing.js";
 
@@ -34,8 +35,10 @@ const families = [...new Set(data.map((t) => t.family))];
 <Base title="On-screen thread gauge" description="Calibrate your screen with a bank card, then compare a thread against a life-size profile and pitch ruler.">
   <header class="sheet-head">
     <h1 class="display thread-title">On-screen thread gauge</h1>
-    <p class="lead">Hold your part up to a life-size profile and pitch ruler. Calibrate once with a bank card so the sizes on screen are true.</p>
+    <p class="lead">Not sure which thread you have? Hold the part up to your screen. This page draws each thread at its true size, with a ruler that marks every crest, so you can see whether yours matches.</p>
   </header>
+
+  <GaugeExplainer />
 
   <aside class="safety safety-strong gauge-warning" aria-label="Before you start">
     <p>

@@ -1,0 +1,260 @@
+---
+// "How it works" for the on-screen gauge: a short looping drawing in four
+// scenes (calibrate with a card, hold the part over the profile, read the
+// pitch on the ruler, drift means a different pitch), with the four steps
+// written out beside it. Plays only while on screen; pause button; under
+// reduced motion it never plays and each scene shows its finished state.
+import { profileEdge } from "../lib/drawing.js";
+
+const W = 640;
+const H = 300;
+const clip = { x: 36, y: 32, w: 568, h: 236 };
+// card outline: ID-1 proportions (85.60 x 53.98 mm)
+const card = { w: 214, h: Math.round((214 * 53.98) / 85.6) };
+card.x = W / 2 - card.w / 2;
+card.y = 140 - card.h / 2;
+
+// profile on the "screen": a 60° thread, drawn large so the teeth read
+const P = 40;
+const x0 = 60;
+const rootY = 206;
+const screen = profileEdge({ x0, teeth: 13, pitch: P, angle: 60, rootY });
+const body = (e, xEnd) => `${e.d} L ${xEnd} 300 L ${x0 - 4} 300 Z`;
+const match = { d: screen.d, body: body(screen, x0 + 13 * P), crests: screen.apexes.crest };
+// a part with a slightly longer pitch: its crests walk off the ticks
+const P2 = 43;
+const driftE = profileEdge({ x0, teeth: 12, pitch: P2, angle: 60, rootY });
+const drift = {
+  d: driftE.d,
+  body: body(driftE, x0 + 12 * P2),
+  crests: driftE.apexes.crest.map(([x, y], i) => ({ x, y, off: Math.abs(i * (P2 - P)) > 5 })),
+};
+const ticks = screen.apexes.crest.map(([x], i) => ({ x, n: i + 1, major: (i + 1) % 5 === 0 }));
+
+const steps = [
+  { t: "Calibrate once", d: "Hold a bank card to the screen and move the slider until the outline matches its edges. Everything after that is drawn at true size." },
+  { t: "Hold your part over the profile", d: "Pick a thread and size, then hold the part just above the screen, lined up with the drawn edge. Never press it on the glass." },
+  { t: "Read the pitch", d: "If every crest sits on a ruler tick all the way along, the pitch matches." },
+  { t: "No match? Narrow it down", d: "If the crests drift off the ticks after a few turns, it is a different pitch. Try the look-alikes, or type in what you measured." },
+];
+---
+<section class="sheet gauge-step gx-section" aria-labelledby="g-how">
+  <h2 id="g-how" class="sheet-title">How it works</h2>
+  <div class="sheet-body gx-wrap">
+    <div class="gx" data-gx>
+      <figure class="gx-fig">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Animation: a bank card is matched to an outline on the screen, then a threaded part is held over a life-size thread profile. Its crests line up with the ruler ticks. A part with a different pitch drifts off the ticks.">
+          <defs>
+            <clipPath id="gx-clip"><rect x={clip.x} y={clip.y} width={clip.w} height={clip.h} rx="10" /></clipPath>
+          </defs>
+          <!-- the screen -->
+          <rect x="20" y="16" width="600" height="268" rx="22" class="gx-device" />
+          <rect x={clip.x} y={clip.y} width={clip.w} height={clip.h} rx="10" class="gx-glass" />
+          <circle cx="320" cy="24" r="2.5" class="gx-cam" />
+
+          <g clip-path="url(#gx-clip)">
+            <!-- 1: calibrate -->
+            <g class="gx-scene is-on" data-scene="0">
+              <g class="gx-card">
+                <rect x={card.x} y={card.y} width={card.w} height={card.h} rx="10" class="gx-cardface" />
+                <rect x={card.x + 20} y={card.y + 40} width="30" height="23" rx="4" class="gx-chip" />
+                <line x1={card.x + 20} y1={card.y + 92} x2={card.x + 130} y2={card.y + 92} class="gx-cardline" />
+                <line x1={card.x + 20} y1={card.y + 108} x2={card.x + 90} y2={card.y + 108} class="gx-cardline" />
+              </g>
+              <rect x={card.x} y={card.y} width={card.w} height={card.h} rx="10" class="gx-outline" />
+              <line x1="220" y1="238" x2="420" y2="238" class="gx-track" />
+              <circle cx="320" cy="238" r="9" class="gx-thumb" />
+              <text x="436" y="243" class="gx-ok">Lined up</text>
+            </g>
+
+            <!-- shared by 2-4: the life-size profile and its pitch ruler -->
+            <g class="gx-scene gx-ruler" data-ruler>
+              {ticks.map((k) => (
+                <>
+                  <line x1={k.x} y1={k.major ? 118 : 126} x2={k.x} y2="140" class="gx-tick" />
+                  {k.major && <text x={k.x} y="110" text-anchor="middle" class="gx-num">{k.n}</text>}
+                </>
+              ))}
+            </g>
+
+            <!-- 2: hold the part over the profile -->
+            <g class="gx-scene" data-scene="1">
+              <g class="gx-part gx-rise"><path d={match.body} class="gx-partbody" /><path d={match.d} class="gx-partedge" /><text x="320" y="252" text-anchor="middle" class="gx-note">Held just above the glass</text></g>
+            </g>
+
+            <!-- 3: every crest on a tick -->
+            <g class="gx-scene" data-scene="2">
+              <g class="gx-part"><path d={match.body} class="gx-partbody" /><path d={match.d} class="gx-partedge" /></g>
+              {match.crests.map(([x, y], i) => <circle cx={x} cy={y - 12} r="5" class="gx-dot" style={`--i:${i}`} />)}
+              <text x="320" y="252" text-anchor="middle" class="gx-note gx-note-ok">Every crest on a tick: same pitch</text>
+            </g>
+
+            <!-- 4: a different pitch drifts -->
+            <g class="gx-scene" data-scene="3">
+              <g class="gx-part"><path d={drift.body} class="gx-partbody" /><path d={drift.d} class="gx-partedge" /></g>
+              {drift.crests.map((c, i) => <circle cx={c.x} cy={c.y - 12} r="5" class:list={["gx-dot", { "gx-dot-off": c.off }]} style={`--i:${i}`} />)}
+              <text x="320" y="252" text-anchor="middle" class="gx-note gx-note-off">Crests drift off the ticks: different pitch</text>
+            </g>
+
+            <!-- the drawn edge stays on top, as it shows through a clear sheet -->
+            <g class="gx-scene gx-line" data-line><path d={screen.d} class="gx-screenline" /></g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="gx-side">
+        <ol class="gx-steps">
+          {steps.map((s, i) => (
+            <li>
+              <button type="button" class="gx-step" data-step={i} aria-current={i === 0 ? "step" : undefined}>
+                <span class="gx-n" aria-hidden="true">{i + 1}</span>
+                <span class="gx-t">{s.t}</span>
+                <span class="gx-d">{s.d}</span>
+                <span class="gx-bar" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" class="gx-ctl" data-gx-toggle hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="gx-i-pause" d="M4 3 V13 M12 3 V13" /><path class="gx-i-play" d="M4 2.5 L13 8 L4 13.5 Z" /></svg>
+          <span data-gx-label>Pause</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-gx]");
+  if (root) {
+    const DUR = 5000;
+    const scenes = [...root.querySelectorAll<SVGGElement>("[data-scene]")];
+    const shared = [...root.querySelectorAll<SVGGElement>("[data-ruler], [data-line]")];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
+    const toggle = root.querySelector<HTMLButtonElement>("[data-gx-toggle]")!;
+    const label = root.querySelector<HTMLElement>("[data-gx-label]")!;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let i = 0;
+    let playing = !reduce;
+    let inView = false;
+    let timer = 0;
+
+    const show = (n: number) => {
+      i = n;
+      scenes.forEach((s, k) => s.classList.toggle("is-on", k === n));
+      shared.forEach((s) => s.classList.toggle("is-on", n > 0));
+      buttons.forEach((b, k) => (k === n ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      root.classList.toggle("gx-playing", playing && inView);
+      if (playing && inView) timer = window.setTimeout(() => { show((i + 1) % scenes.length); schedule(); }, DUR);
+    };
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      label.textContent = on ? "Pause" : "Play";
+      root.classList.toggle("gx-paused", !on);
+      schedule();
+    };
+
+    root.style.setProperty("--gx-dur", `${DUR}ms`);
+    buttons.forEach((b) => b.addEventListener("click", () => { show(+b.dataset.step!); if (!reduce) setPlaying(false); }));
+    toggle.addEventListener("click", () => { if (!playing) show(i); setPlaying(!playing); });
+
+    if (!reduce) {
+      toggle.hidden = false;
+      new IntersectionObserver((entries) => {
+        const was = inView;
+        inView = entries.some((e) => e.isIntersecting);
+        if (inView && !was) show(i); // restart the scene's motion when it comes back into view
+        schedule();
+      }, { threshold: 0.35 }).observe(root);
+    } else {
+      root.classList.add("gx-paused");
+    }
+    show(0);
+  }
+</script>
+
+<style>
+  .gx-section { display: block; }
+  .gx-section .sheet-title { margin: 0 0 1rem; }
+  .gx-wrap { container-type: inline-size; }
+  .gx { display: grid; gap: 1.25rem; }
+  @container (min-width: 46rem) { .gx { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 2rem; } }
+  .gx-fig { margin: 0; }
+  .gx-fig svg { display: block; width: 100%; height: auto; }
+
+  /* drawing */
+  .gx-device { fill: var(--sheet); stroke: var(--rule-strong); stroke-width: 1.5; }
+  .gx-glass { fill: color-mix(in srgb, var(--line) 5%, var(--paper)); }
+  .gx-cam { fill: var(--rule-strong); }
+  .gx-cardface { fill: color-mix(in srgb, var(--line) 16%, var(--sheet)); stroke: color-mix(in srgb, var(--line) 45%, transparent); stroke-width: 1.2; }
+  .gx-chip { fill: color-mix(in srgb, var(--warn) 30%, var(--sheet)); }
+  .gx-cardline { stroke: color-mix(in srgb, var(--line) 40%, transparent); stroke-width: 6; stroke-linecap: round; }
+  .gx-outline { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-dasharray: 9 6; }
+  .gx-track { stroke: var(--rule-strong); stroke-width: 4; stroke-linecap: round; }
+  .gx-thumb { fill: var(--line); }
+  .gx-ok { font: 600 15px var(--sans); fill: var(--line); }
+  .gx-tick { stroke: var(--ink-2); stroke-width: 1.4; }
+  .gx-num { font: 500 14px var(--sans); fill: var(--muted); }
+  .gx-note { font: 600 15px var(--sans); fill: var(--ink); }
+  .gx-note-ok { fill: var(--line); }
+  .gx-note-off { fill: var(--warn); }
+  .is-on .gx-note-ok, .is-on .gx-note-off { animation: gx-fade 0.4s ease 1.8s both; }
+  .gx-partbody { fill: color-mix(in srgb, var(--ink-2) 20%, var(--sheet)); opacity: 0.9; }
+  .gx-partedge { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
+  .gx-part { filter: drop-shadow(0 8px 6px var(--shadow-color)); }
+  .gx-screenline { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 8 5; }
+  .gx-dot { fill: var(--line); }
+  .gx-dot-off { fill: var(--warn); }
+
+  /* scenes: only the current one shows; its motion replays each time it comes on */
+  .gx-scene { opacity: 0; transition: opacity 0.45s ease; }
+  .gx-scene.is-on { opacity: 1; }
+  .gx-card, .gx-outline, .gx-thumb, .gx-dot { transform-box: fill-box; transform-origin: center; }
+  .is-on .gx-card { animation: gx-card 1.1s cubic-bezier(.2, .8, .2, 1) 0.2s both; }
+  .is-on .gx-outline { animation: gx-grow 1.4s ease-in-out 1.1s both; }
+  .is-on .gx-thumb { animation: gx-thumb 1.4s ease-in-out 1.1s both; }
+  .is-on .gx-ok { animation: gx-fade 0.4s ease 2.6s both; }
+  .is-on .gx-rise { animation: gx-rise 1.8s cubic-bezier(.2, .8, .2, 1) 0.3s both; }
+  .is-on .gx-dot { animation: gx-pop 0.3s ease calc(var(--i) * 110ms + 0.3s) both; }
+  @keyframes gx-card { from { transform: translate(240px, 40px) rotate(14deg); opacity: 0; } }
+  @keyframes gx-grow { from { transform: scale(0.78); } }
+  @keyframes gx-thumb { from { transform: translateX(-70px); } }
+  @keyframes gx-fade { from { opacity: 0; } }
+  @keyframes gx-rise { 0% { transform: translateY(120px); opacity: 0; } 30% { opacity: 1; } 70% { transform: translateY(-10px); } }
+  @keyframes gx-pop { from { transform: scale(0); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .gx-scene { transition: none; }
+    .gx [class] { animation: none !important; }
+  }
+
+  /* steps */
+  .gx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .gx-step {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: 2.1rem minmax(0, 1fr); gap: 0.15rem 0.8rem;
+    width: 100%; padding: 0.75rem 0.9rem; text-align: left; font: inherit; color: var(--ink-2); cursor: pointer;
+    background: none; border: 1px solid transparent; border-radius: 0.8rem;
+  }
+  .gx-step:hover { background: color-mix(in srgb, var(--sheet) 60%, transparent); }
+  .gx-step[aria-current="step"] { background: var(--sheet); border-color: var(--rule); box-shadow: 0 0.6rem 1.6rem -1rem var(--shadow-color); }
+  .gx-n { grid-row: 1 / 3; width: 2.1rem; height: 2.1rem; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--rule-strong); font-weight: 600; color: var(--ink); }
+  .gx-step[aria-current="step"] .gx-n { background: var(--fill); border-color: var(--fill); color: var(--on-fill); }
+  .gx-t { font-weight: 600; color: var(--ink); }
+  .gx-d { font-size: 0.95rem; line-height: 1.45; }
+  .gx-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line); transform: scaleX(0); transform-origin: left; }
+  .gx-playing .gx-step[aria-current="step"] .gx-bar { animation: gx-progress var(--gx-dur, 5s) linear both; }
+  @keyframes gx-progress { to { transform: scaleX(1); } }
+  .gx-ctl {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.6rem; min-height: 2.75rem; padding: 0 1rem;
+    font: inherit; font-weight: 600; color: var(--ink); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer;
+  }
+  .gx-ctl svg { width: 1rem; height: 1rem; }
+  .gx-i-pause { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .gx-i-play { fill: currentColor; display: none; }
+  .gx-paused .gx-i-pause { display: none; }
+  .gx-paused .gx-i-play { display: inline; }
+  /* the drawing shrinks on phones: keep its words readable */
+  @container (max-width: 34rem) { .gx-note, .gx-ok { font-size: 23px; } .gx-num { font-size: 24px; } }
+</style>
