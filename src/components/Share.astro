@@ -1,0 +1,80 @@
+---
+// Share button. On phones and most browsers it opens the system share sheet
+// (Web Share API). Elsewhere it opens a small menu: copy link, WhatsApp,
+// LinkedIn, X and email. Always shares the address as it is at the moment
+// of the click, so deep links (compare pairs, gauge sizes) come along.
+// No third-party scripts: the menu items are plain links.
+const { text = "", label = "Share" } = Astro.props;
+---
+<div class="share" data-share data-share-text={text}>
+  <button type="button" class="share-btn" aria-expanded="false" data-share-btn>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.2 10.8 L15.8 6.7 M8.2 13.2 L15.8 17.3" /></svg>
+    <span>{label}</span>
+  </button>
+  <div class="share-pop" hidden data-share-pop>
+    <button type="button" data-share-copy>Copy link</button>
+    <a data-share-to="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    <a data-share-to="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a data-share-to="x" target="_blank" rel="noopener">X</a>
+    <a data-share-to="email">Email</a>
+    <p class="share-status" aria-live="polite" data-share-status></p>
+  </div>
+</div>
+
+<style is:global>
+  .share { position: relative; display: inline-block; }
+  .share-btn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--sheet); color: var(--ink); font: 500 0.95rem/1 var(--sans); cursor: pointer; }
+  .share-btn:hover, .share-btn[aria-expanded="true"] { border-color: var(--line); color: var(--line); }
+  .share-btn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; flex: none; }
+  .share-pop { position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); min-width: 12rem; max-width: calc(100vw - 2rem); display: grid; padding: 0.4rem; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0.8rem; box-shadow: 0 12px 32px -12px var(--shadow-color); text-align: left; }
+  .share-pop[hidden] { display: none; }
+  .share-pop a, .share-pop button { display: block; width: 100%; padding: 0.65rem 0.8rem; border: 0; border-radius: 0.55rem; background: none; color: var(--ink); font: 500 0.95rem/1.2 var(--sans); text-align: left; text-decoration: none; cursor: pointer; }
+  .share-pop a:hover, .share-pop button:hover, .share-pop a:focus-visible, .share-pop button:focus-visible { background: var(--line-wash); color: var(--line-deep); }
+  .share-status { margin: 0; padding: 0 0.8rem; font-size: 0.85rem; color: var(--ink-2); }
+  .share-status:empty { display: none; }
+</style>
+
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>("[data-share]")) {
+    const btn = box.querySelector<HTMLButtonElement>("[data-share-btn]")!;
+    const pop = box.querySelector<HTMLElement>("[data-share-pop]")!;
+    const status = box.querySelector<HTMLElement>("[data-share-status]")!;
+    const text = () => box.dataset.shareText || document.title;
+    const close = () => { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    const open = () => {
+      const url = location.href, t = text();
+      const e = encodeURIComponent;
+      const links: Record<string, string> = {
+        whatsapp: `https://wa.me/?text=${e(`${t} ${url}`)}`,
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`,
+        x: `https://x.com/intent/post?text=${e(t)}&url=${e(url)}`,
+        email: `mailto:?subject=${e(t)}&body=${e(url)}`,
+      };
+      pop.querySelectorAll<HTMLAnchorElement>("[data-share-to]").forEach((a) => (a.href = links[a.dataset.shareTo!]));
+      status.textContent = "";
+      pop.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      pop.querySelector<HTMLElement>("button, a")?.focus();
+    };
+    btn.addEventListener("click", async () => {
+      if (!pop.hidden) return close();
+      // Phones (and some desktops): the system share sheet.
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+        try { await navigator.share({ title: text(), url: location.href }); return; }
+        catch (err) { if ((err as Error).name === "AbortError") return; }
+      }
+      open();
+    });
+    box.querySelector<HTMLButtonElement>("[data-share-copy]")!.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = "Link copied.";
+      } catch {
+        status.textContent = location.href;
+      }
+    });
+    pop.addEventListener("click", (e) => { if ((e.target as Element).closest("a")) close(); });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target as Node)) close(); });
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) { close(); btn.focus(); } });
+  }
+</script>

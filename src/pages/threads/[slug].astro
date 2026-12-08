@@ -6,6 +6,7 @@
 import Base from "../../layouts/Base.astro";
 import ThreadSections from "../../components/ThreadSections.astro";
 import LiveProfile from "../../components/LiveProfile.astro";
+import Share from "../../components/Share.astro";
 import { threads, FAMILY_LABELS } from "../../lib/threads.js";
 import { figuresFor, tocFor } from "../../lib/view.js";
 
@@ -34,6 +35,7 @@ const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.s
       <p class={`status status-${meta.status}`} data-reveal>
         {meta.status === "draft" ? "Draft. Not yet reviewed." : `Last reviewed ${dmy(meta.last_verified)}`}
       </p>
+      <div class="share-row" data-reveal><Share text={`${core.name}: sizes, sealing and what it must never be mated with`} /></div>
       <dl class="b-figs" data-reveal>
         {figs.map((f) => (
           <div class="b-fig">

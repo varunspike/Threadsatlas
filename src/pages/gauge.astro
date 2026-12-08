@@ -2,6 +2,7 @@
 // On-screen thread gauge. Calibrate with a bank card, then compare a part
 // against a life-size profile and pitch ruler. A guide only, never proof.
 import Base from "../layouts/Base.astro";
+import Share from "../components/Share.astro";
 import GaugeExplainer from "../components/GaugeExplainer.astro";
 import { threads, FAMILY_LABELS, shortName } from "../lib/threads.js";
 import { isRounded } from "../lib/drawing.js";
@@ -36,6 +37,7 @@ const families = [...new Set(data.map((t) => t.family))];
   <header class="sheet-head">
     <h1 class="display thread-title">On-screen thread gauge</h1>
     <p class="lead">Not sure which thread you have? Hold the part up to your screen. This page draws each thread at its true size, with a ruler that marks every crest, so you can see whether yours matches.</p>
+    <div class="share-row"><Share text={"On-screen thread gauge: hold a part to your screen to check its thread"} /></div>
   </header>
 
   <GaugeExplainer />
@@ -106,13 +108,13 @@ const families = [...new Set(data.map((t) => t.family))];
             <p class="gauge-scale" data-g-scale></p>
           </div>
           <div class="gauge-canvas" data-canvas>
-            <svg data-svg role="img" aria-label="Life-size thread profile with a pitch ruler"></svg>
+            <svg data-svg role="img" aria-label="Life-size side view of the thread, with a ruler that marks every crest"></svg>
           </div>
           <figcaption class="gauge-foot" data-g-foot></figcaption>
         </figure>
 
         <div class="gauge-tips">
-          <p><strong>Pitch first.</strong> Lay the part along the ruler. Every crest should sit on a tick, all the way along. If it drifts after a few threads, it is the wrong pitch.</p>
+          <p><strong>Size and pitch first.</strong> Hold the part over the drawing, just above the glass. Both edges should line up with the outline, and every crest should sit under a tick all the way along. If the crests drift off the ticks after a few threads, it is the wrong pitch.</p>
           <p><strong>Then the angle and shape.</strong> 55° and 60° are hard to tell apart by eye, and a taper does not show in a flat outline. Answer the questions below to narrow it down.</p>
         </div>
 
@@ -260,52 +262,99 @@ const families = [...new Set(data.map((t) => t.family))];
     return e;
   }
 
-  /** Draw one strip: profile on top, pitch ruler below, at the given px/mm. */
-  function strip(target: SVGSVGElement, t: T, s: Size, k: number, opts: { ruler: boolean; tenMm?: boolean; color?: string }) {
+  let clipN = 0;
+  /** Draw the part side-on at k px per mm: both edges at the real diameter
+   *  (tapered threads narrow 1:16 on diameter toward the free end), with a
+   *  ruler above that puts a tick on every crest. A part taller than
+   *  opts.maxPart is cut off with a break line. */
+  function strip(target: SVGSVGElement, t: T, s: Size, k: number, opts: { ruler: boolean; tenMm?: boolean; color?: string; maxPart: number }) {
     target.replaceChildren();
-    const width = target.parentElement!.clientWidth;
+    const W = target.parentElement!.clientWidth;
     const P = s.p * k; // px per pitch
     const ang = s.a ?? t.angle, rnd = s.a != null && s.a !== t.angle ? s.a === 55 : t.rounded;
-    const half = ((ang / 2) * Math.PI) / 180;
-    const sharpH = P / (2 * Math.tan(half));
-    const top = 10;
-    const rootY = top + sharpH * (t.power ? 0.75 : 1);
     const flat = t.power ? 0.37 : 1 / 8;
-    const edge = profileEdge({ x0: 0, teeth: Math.ceil(width / P) + 1, pitch: P, angle: ang, rootY, rounded: rnd, flat });
-    const bodyH = opts.ruler ? Math.max(18, Math.min(60, 6 * k)) : 8;
-    const baseY = rootY + bodyH;
-    let h = baseY;
-    el("path", { d: `${edge.d} L ${width + P} ${baseY} L 0 ${baseY} Z`, class: "g-body" }, target);
-    el("path", { d: edge.d, class: "g-edge", style: opts.color ? `stroke:${opts.color}` : "" }, target);
+    const tanH = Math.tan(((ang / 2) * Math.PI) / 180);
+    const H = P / (2 * tanH); // sharp-V height
+    const tr = (flat * P) / (2 * tanH); // truncation at crest and root
+    const depth = H - 2 * tr;
+    const R = ((s.od ?? 10 * s.p) / 2) * k; // outside radius
+    const x0 = 14; // free end of the part
+    const slope = t.tapered ? 1 / 32 : 0; // radius change per unit length (1:16 on diameter)
+    // tapered: thread runs out into the full diameter at xEnd
+    const xEnd = t.tapered ? x0 + Math.min(W - x0 - 24, Math.max(12 * P, 1.1 * 2 * R)) : W;
+    const rulerH = opts.ruler ? 48 : 6;
+    const cy = rulerH + R;
+    const crop = 2 * R > opts.maxPart ? rulerH + opts.maxPart : null;
+    const id = `gclip${++clipN}`;
+
+    const edgeFrom = (xs: number) => {
+      const rootY = cy - R + slope * (xEnd - xs) + H - tr;
+      const teeth = t.tapered ? Math.floor((xEnd - xs) / P) : Math.ceil((W - xs) / P) + 1;
+      const e = profileEdge({ x0: xs, teeth, pitch: P, angle: ang, rootY, rounded: rnd, flat, taper: -slope });
+      const xr = xs + teeth * P; // last root
+      const tail = t.tapered ? ` L ${xr + P / 2} ${cy - R} L ${W + 2} ${cy - R}` : "";
+      const xMax = Math.max(W + 2, xr + P);
+      return { e, line: e.d + tail, fill: `${e.d}${tail} L ${xMax} ${cy + 1} L ${xs} ${cy + 1} Z` };
+    };
+    const top = edgeFrom(x0 - P);
+    const bot = edgeFrom(x0 - 1.5 * P); // the far side is half a pitch along the helix
+
+    const Rl = R - slope * (xEnd - x0); // radius at the free end
+    const Rr = Rl - depth;
+    const c = depth + 4;
+    const defs = el("defs", {}, target);
+    const cp = el("clipPath", { id }, defs);
+    el("polygon", { points: `${x0},${cy - Rr} ${x0 + c},${cy - Rl - 4} ${W + P},${cy - R - 6} ${W + P},${cy + R + 6} ${x0 + c},${cy + Rl + 4} ${x0},${cy + Rr}` }, cp);
+    let host: Element = target;
+    if (crop) {
+      const cp2 = el("clipPath", { id: id + "c" }, defs);
+      el("rect", { x: 0, y: 0, width: W, height: crop }, cp2);
+      host = el("g", { "clip-path": `url(#${id}c)` }, target);
+    }
+    const g = el("g", { "clip-path": `url(#${id})` }, host);
+    const stroke = opts.color ? `stroke:${opts.color}` : "";
+    el("path", { d: top.fill, class: "g-body" }, g);
+    el("path", { d: bot.fill, class: "g-body", transform: `matrix(1 0 0 -1 0 ${2 * cy})` }, g);
+    el("path", { d: top.line, class: "g-edge", style: stroke }, g);
+    el("path", { d: bot.line, class: "g-edge", style: stroke, transform: `matrix(1 0 0 -1 0 ${2 * cy})` }, g);
+    // chamfered free end and the centre line
+    el("path", { d: `M ${x0 + depth} ${cy - Rl} L ${x0} ${cy - Rr} L ${x0} ${cy + Rr} L ${x0 + depth} ${cy + Rl}`, class: "g-edge", style: stroke }, host);
+    el("line", { x1: x0 - 8, y1: cy, x2: W, y2: cy, class: "g-axis" }, host);
+    if (crop) {
+      // break line: the part carries on below
+      let d = `M ${x0 - 6} ${crop}`;
+      for (let x = x0 - 6, up = true; x < W; x += 10, up = !up) d += ` L ${x + 10} ${crop + (up ? -4 : 4)}`;
+      el("path", { d, class: "g-break" }, target);
+    }
+
+    let h = (crop ?? cy + R) + 10;
     if (opts.ruler) {
-      const y = baseY + 10;
-      el("line", { x1: 0, y1: y, x2: width, y2: y, class: "g-rule" }, target);
-      const crests = edge.apexes.crest;
-      crests.forEach(([x], i) => {
-        if (x > width) return;
+      const y = rulerH - 14;
+      const crests = top.e.apexes.crest.filter(([x]) => x > x0 + c && x < W - 2);
+      const ruleEnd = t.tapered && crests.length ? Math.min(W, crests[crests.length - 1][0] + P) : W;
+      el("line", { x1: x0, y1: y, x2: ruleEnd, y2: y, class: "g-rule" }, target);
+      crests.forEach(([x, cyTop], i) => {
         const major = i % 5 === 0;
-        el("line", { x1: x, y1: y, x2: x, y2: y + (major ? 16 : 9), class: major ? "g-tick g-tick-major" : "g-tick" }, target);
-        // guide from the tick up to the crest, so the eye can follow
-        el("line", { x1: x, y1: edge.apexes.crest[i][1] + 2, x2: x, y2: y, class: "g-guide" }, target);
-        if (major && i > 0) {
-          const tt = el("text", { x, y: y + 30, class: "g-label", "text-anchor": "middle" }, target);
+        el("line", { x1: x, y1: y, x2: x, y2: y + (major ? 12 : 7), class: major ? "g-tick g-tick-major" : "g-tick" }, target);
+        el("line", { x1: x, y1: y + (major ? 12 : 7), x2: x, y2: cyTop - 2, class: "g-guide" }, target);
+        if (major) {
+          const tt = el("text", { x, y: y - 8, class: "g-label", "text-anchor": "middle" }, target);
           tt.textContent = String(i);
         }
       });
-      h = y + 36;
     }
     if (opts.tenMm) {
-      const y = h + 10;
+      const y = h + 14;
       const L = 10 * k;
-      el("line", { x1: 0, y1: y, x2: L, y2: y, class: "g-ten" }, target);
-      el("line", { x1: 0, y1: y - 6, x2: 0, y2: y + 6, class: "g-ten" }, target);
-      el("line", { x1: L, y1: y - 6, x2: L, y2: y + 6, class: "g-ten" }, target);
-      const tt = el("text", { x: L + 8, y: y + 5, class: "g-label" }, target);
+      el("line", { x1: x0, y1: y, x2: x0 + L, y2: y, class: "g-ten" }, target);
+      el("line", { x1: x0, y1: y - 6, x2: x0, y2: y + 6, class: "g-ten" }, target);
+      el("line", { x1: x0 + L, y1: y - 6, x2: x0 + L, y2: y + 6, class: "g-ten" }, target);
+      const tt = el("text", { x: x0 + L + 8, y: y + 5, class: "g-label" }, target);
       tt.textContent = "10 mm: check with a ruler";
       h = y + 16;
     }
-    target.setAttribute("viewBox", `0 0 ${width} ${h}`);
-    target.setAttribute("width", String(width));
+    target.setAttribute("viewBox", `0 0 ${W} ${h}`);
+    target.setAttribute("width", String(W));
     target.setAttribute("height", String(h));
   }
 
@@ -340,11 +389,11 @@ const families = [...new Set(data.map((t) => t.family))];
     $<HTMLElement>("[data-g-scale]").textContent =
       zoom === 1 ? (pxmm ? "Life size" : "Approximate size: calibrate for life size") : `Zoomed ${zoom}×, not life size`;
     $<HTMLElement>("[data-g-scale]").classList.toggle("is-zoomed", zoom !== 1 || !pxmm);
-    strip(svg, t, s, k, { ruler: true, tenMm: zoom === 1 });
+    strip(svg, t, s, k, { ruler: true, tenMm: zoom === 1, maxPart: zoom === 1 ? 900 : 480 });
     const foot = $<HTMLElement>("[data-g-foot]");
     foot.replaceChildren();
     const facts = document.createElement("p");
-    facts.textContent = `${s.a ?? t.angle}° thread, ${t.tapered ? "tapered" : "parallel"}, pitch ${fmt(s.p)} mm${s.tpi ? ` (${s.tpi} per inch)` : ""}${s.od ? `, outside diameter about ${fmt(s.od, 2)} mm` : ""}. Ticks mark every crest; numbers count crests.`;
+    facts.textContent = `${s.a ?? t.angle}° thread, ${t.tapered ? "tapered" : "parallel"}, pitch ${fmt(s.p)} mm${s.tpi ? ` (${s.tpi} per inch)` : ""}${s.od ? `, outside diameter about ${fmt(s.od, 2)} mm` : ""}. The drawing is the part seen from the side, at its real diameter. Ticks mark every crest; numbers count pitches.`;
     const links = document.createElement("p");
     const a1 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/`, textContent: `Open the ${t.name} page` });
     const a2 = Object.assign(document.createElement("a"), { href: `/threads/${t.slug}/#dnm`, textContent: "what it must not be mated with" });
@@ -376,7 +425,7 @@ const families = [...new Set(data.map((t) => t.family))];
       box.append(sv);
       row.append(head, box);
       list.append(row);
-      strip(sv, c.t, c.s, k, { ruler: false, color: "var(--danger)" });
+      strip(sv, c.t, c.s, k, { ruler: false, color: dnm ? "var(--danger)" : "var(--ink-2)", maxPart: 150 });
     }
     const url = new URL(location.href);
     url.searchParams.set("t", t.slug);

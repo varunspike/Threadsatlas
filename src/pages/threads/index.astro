@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Share from "../../components/Share.astro";
 import PairItem from "../../components/PairItem.astro";
 import { threads, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs, shortName } from "../../lib/threads.js";
 import { profileEdge, isRounded } from "../../lib/drawing.js";
@@ -34,6 +35,7 @@ const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes
   <header class="sheet-head">
     <h1 class="display thread-title">All threads</h1>
     <p class="lead">{threads.length} thread types in {groups.length} families. Each page has a drawing, sizes and a do-not-mate list.</p>
+    <div class="share-row"><Share text={"Every industrial thread type, with sizes and do-not-mate lists"} /></div>
   </header>
 
   <section id="families" class="band" aria-labelledby="families-title">

@@ -2,6 +2,7 @@
 // Industry map: industries on the left, threads on the right, wired together.
 // Wide containers draw the wiring; narrow ones (or large text) get a list.
 import Base from "../layouts/Base.astro";
+import Share from "../components/Share.astro";
 import { industries, boardGroups } from "../lib/catalog.js";
 
 const groups = boardGroups();
@@ -12,6 +13,7 @@ const pageCount = (i) => i.nodes.filter((n) => !n.planned).length;
   <header class="sheet-head map-head">
     <h1 class="display thread-title">Threads by industry</h1>
     <p class="lead">Pick an industry to see the threads you are likely to meet there. Pick a thread to see where else it turns up.</p>
+    <div class="share-row"><Share text={"Which threads are used in which industry"} /></div>
   </header>
 
   <!-- Wide view: the wired map -->

@@ -2,6 +2,7 @@
 // Thread comparator: pick two threads and sizes; see whether they mate, both
 // profiles overlaid at one scale, and the key numbers side by side.
 import Base from "../layouts/Base.astro";
+import Share from "../components/Share.astro";
 import { threads, FAMILY_LABELS, sealsOn } from "../lib/threads.js";
 import { isRounded } from "../lib/drawing.js";
 
@@ -37,6 +38,7 @@ const families = [...new Set(data.map((t) => t.family))];
   <header class="sheet-head">
     <h1 class="display thread-title">Compare threads</h1>
     <p class="lead">Pick two threads and sizes. See whether they mate, how their profiles line up, and which numbers differ.</p>
+    <div class="share-row"><Share text={"Will these two threads mate? Compare them on ThreadAtlas"} /></div>
   </header>
 
   <div class="cmpt" data-cmpt>

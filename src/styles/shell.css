@@ -29,6 +29,8 @@ body { overflow-x: clip; }
 .rd-iconbtn svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .rd-iconbtn kbd { font: 500 0.75rem/1 var(--sans); border: 1px solid var(--rule-strong); border-radius: 0.3rem; padding: 0.15rem 0.35rem; color: var(--muted); }
 .rd-menubtn { display: none; }
+.rd-gh { padding: 0; }
+.rd-iconbtn.rd-gh svg { fill: currentColor; stroke: none; width: 1.2rem; height: 1.2rem; }
 .rd-pop-wrap { position: relative; }
 .rd-pop { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 60; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0.9rem; box-shadow: 0 1.5rem 3rem -1.5rem var(--shadow-color); padding: 0.6rem; min-width: 17rem; }
 .rd-tools { left: -1rem; right: auto; display: grid; }
@@ -124,6 +126,16 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 
 /* the home search keeps its label for screen readers only, as on the live home page */
 [data-design] .search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* phones: four round buttons beside the brand, a little tighter so they fit at 360 px */
+@media (max-width: 30rem) {
+  .rd-head-in { gap: 0.75rem; }
+  .rd-actions { gap: 0.3rem; }
+  .rd-iconbtn { min-width: 2.5rem; min-height: 2.5rem; }
+}
+/* narrower than that, GitHub moves into the menu sheet */
+@media (max-width: 24rem) { .rd-gh { display: none; } }
+@media (max-width: 21rem) { .rd-head-in { gap: 0.5rem; } .rd-brand .brand-name { font-size: 1.15rem; } .rd-iconbtn { min-width: 2.3rem; min-height: 2.3rem; } }
 
 /* 150% text on a phone: the header wraps to two rows instead of scrolling sideways */
 @media (max-width: 34rem) {
