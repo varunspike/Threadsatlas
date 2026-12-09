@@ -1,0 +1,40 @@
+# Licence for ThreadAtlas data and content
+
+The thread data and written content of ThreadAtlas are licensed under the
+**Creative Commons Attribution 4.0 International licence (CC BY 4.0)**.
+
+- Summary: https://creativecommons.org/licenses/by/4.0/
+- Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## What this covers
+
+- The thread data files: `threads/*.yaml`, `industries.yaml` and `roadmap.yaml`.
+- The written text of the website pages that comes from those files or was written for the site.
+
+The website's source code, the build and render scripts, and the schema are
+under the MIT licence in [LICENSE](LICENSE), not this one.
+
+Not covered by either licence: the name "ThreadAtlas" and its logo. You may say
+your work uses data from ThreadAtlas, but do not present your work as ThreadAtlas
+or as endorsed by it.
+
+## How to give credit
+
+When you reuse or adapt the data, credit it like this, with the links:
+
+> Thread data from ThreadAtlas (https://threadatlas.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes were made.
+
+Leave out "Changes were made" if you did not change it.
+
+## Standards
+
+ThreadAtlas cites published standards (ISO, ASME, BS, DIN, IS and others) as the
+sources for its values. The standards themselves are not part of ThreadAtlas and
+are not covered by this licence; they remain the property of the bodies that
+publish them.
+
+## No warranty
+
+The data is provided as is, without warranty of any kind, as set out in sections
+5 and 6 of the licence. Always confirm a thread with a pitch gauge and caliper,
+and follow the component maker's instructions, before you buy or fit a part.

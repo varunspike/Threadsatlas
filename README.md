@@ -53,4 +53,4 @@ npm run dev
 
 ## Licence
 
-Code: [MIT](LICENSE). Thread data: Creative Commons licence to be confirmed (CC BY 4.0 or CC BY-SA 4.0).
+Code: [MIT](LICENSE). Thread data and written content: [CC BY 4.0](LICENSE-DATA.md). You may reuse the data, including commercially, as long as you credit ThreadAtlas; see [LICENSE-DATA.md](LICENSE-DATA.md) for how.
