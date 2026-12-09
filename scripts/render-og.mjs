@@ -12,7 +12,10 @@ import { profileEdge } from "../src/lib/drawing.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const W = 1200, H = 630;
-const SITE = "threadatlas.com"; // printed on every card; the preview itself links to the page
+const SITE = "threadatlas.com";
+// credit on every card: the images are CC BY 4.0 (LICENSE-DATA.md)
+const MARK = "© 2026 ThreadAtlas · CC BY 4.0";
+const NOTICE = "Copyright 2026 ThreadAtlas, threadatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/"; // printed on every card; the preview itself links to the page
 
 const FAMILY = {
   pipe: "Pipe and fitting threads", fastener: "Fastener threads", hydraulic_port: "Hydraulic and instrument ports",
@@ -62,6 +65,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
   .warn i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #B42318; transform: translateY(-2px); }
   .spec { position: absolute; right: 40px; top: 96px; width: 400px; height: 400px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(15,30,56,.22)); }
   .hz { position: absolute; left: 0; bottom: 0; width: ${W}px; height: 150px; }
+  .copy { position: absolute; left: 48px; bottom: 40px; font: 500 19px/1 Plex; color: #3a4a66; background: rgba(255,255,255,.88); border: 1.5px solid #c9d5ea; border-radius: 999px; padding: 11px 20px; }
   .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1D4ED8; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
   </style></head><body>
   <div class="top">
@@ -75,6 +79,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
     ${warn ? `<p class="warn"><i></i><span>${esc(warn)}</span></p>` : ""}
   </div>
   ${horizon(profile)}
+  <div class="copy">${esc(MARK)}</div>
   <div class="url">${esc(SITE)}</div>
   </body></html>`;
 }
@@ -129,7 +134,7 @@ for (const c of cards) {
   await page.setContent(card(c), { waitUntil: "load" });
   await fit(page);
   const png = await page.screenshot({ type: "png" });
-  await sharp(png).jpeg({ quality: 86, mozjpeg: true }).toFile(`public/og/${c.out}.jpg`);
+  await sharp(png).withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadAtlas" } }).jpeg({ quality: 86, mozjpeg: true }).toFile(`public/og/${c.out}.jpg`);
   console.log("card", c.out);
 }
 await browser.close();

@@ -87,7 +87,7 @@ The site is built with Astro 5 and plain CSS, and has no tracking scripts. If yo
 
 ## Licence
 
-The code is under the [MIT licence](LICENSE). The thread data and written content are under the [Creative Commons Attribution 4.0 licence (CC BY 4.0)](LICENSE-DATA.md). By opening a pull request you agree that your contribution is published under the MIT licence if it is code, and under CC BY 4.0 if it is data or written content.
+The code is under the [MIT licence](LICENSE). The thread data, written content and images are under the [Creative Commons Attribution 4.0 licence (CC BY 4.0)](LICENSE-DATA.md). By opening a pull request you agree that your contribution is published under the MIT licence if it is code, and under CC BY 4.0 if it is data, written content or an image.
 
 ## Be kind
 

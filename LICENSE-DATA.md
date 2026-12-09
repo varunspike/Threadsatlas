@@ -1,6 +1,6 @@
-# Licence for ThreadAtlas data and content
+# Licence for ThreadAtlas data, content and images
 
-The thread data and written content of ThreadAtlas are licensed under the
+The thread data, written content and images of ThreadAtlas are licensed under the
 **Creative Commons Attribution 4.0 International licence (CC BY 4.0)**.
 
 - Summary: https://creativecommons.org/licenses/by/4.0/
@@ -10,6 +10,16 @@ The thread data and written content of ThreadAtlas are licensed under the
 
 - The thread data files: `threads/*.yaml`, `industries.yaml` and `roadmap.yaml`.
 - The written text of the website pages that comes from those files or was written for the site.
+- ThreadAtlas's own images: the specimen renders (`public/showcase/`), the link-preview cards (`public/og/`) and the thread drawings the site generates from the data.
+
+## Copyright
+
+Copyright © 2026 ThreadAtlas. The licence lets others reuse these works; it does
+not transfer the copyright, which stays with ThreadAtlas and its contributors.
+The images carry a visible notice ("© 2026 ThreadAtlas · CC BY 4.0") and the
+same notice in their file metadata. Section 3(a)(1) of the licence requires
+anyone who shares them to keep that copyright notice and to credit ThreadAtlas,
+including when they change or crop the image.
 
 The website's source code, the build and render scripts, and the schema are
 under the MIT licence in [LICENSE](LICENSE), not this one.
@@ -20,9 +30,11 @@ or as endorsed by it.
 
 ## How to give credit
 
-When you reuse or adapt the data, credit it like this, with the links:
+When you reuse or adapt the data or images, credit them like this, with the links:
 
-> Thread data from ThreadAtlas (https://threadatlas.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes were made.
+> © 2026 ThreadAtlas (https://threadatlas.com), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes were made.
+
+Keep the notice that is printed on the images.
 
 Leave out "Changes were made" if you did not change it.
 

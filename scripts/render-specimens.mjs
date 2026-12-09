@@ -8,6 +8,9 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
 import sharp from "sharp";
 
+const MARK = "© 2026 ThreadAtlas · CC BY 4.0";
+const NOTICE = "Copyright 2026 ThreadAtlas, threadatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/";
+const MARK_H = 46;
 const BRASS = new Set(["pipe", "hydraulic_port", "flare", "compression", "face_seal", "gauge_connection", "gas_cylinder"]);
 const specs = readdirSync("threads").filter((f) => f.endsWith(".yaml")).map((f) => {
   const t = parse(readFileSync(`threads/${f}`, "utf8")).core;
@@ -31,7 +34,17 @@ await page.waitForFunction(() => window.ready === true);
 for (const spec of specs) {
   const url = await page.evaluate((s) => window.renderSpecimen(s), spec);
   const png = Buffer.from(url.split(",")[1], "base64");
-  await sharp(png).trim({ threshold: 1 }).extend({ top: 30, bottom: 30, left: 30, right: 30, background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 82, alphaQuality: 90 }).toFile(`public/showcase/${spec.slug}.webp`);
+  const clear = { r: 0, g: 0, b: 0, alpha: 0 };
+  const framed = await sharp(png).trim({ threshold: 1 }).extend({ top: 30, bottom: 30, left: 30, right: 30, background: clear }).toBuffer();
+  const { width } = await sharp(framed).metadata();
+  // credit line under the part: the images are CC BY 4.0 (LICENSE-DATA.md)
+  const mark = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${MARK_H}"><text x="${width / 2}" y="${MARK_H - 18}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" fill="#7b8798">${MARK}</text></svg>`;
+  const tall = await sharp(framed).extend({ bottom: MARK_H, background: clear }).toBuffer();
+  await sharp(tall)
+    .composite([{ input: Buffer.from(mark), gravity: "south" }])
+    .withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadAtlas" } })
+    .webp({ quality: 82, alphaQuality: 90 })
+    .toFile(`public/showcase/${spec.slug}.webp`);
   console.log("rendered", spec.slug);
 }
 await browser.close();

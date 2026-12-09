@@ -150,3 +150,4 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 .lp-arc { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .lp-ang { font: 600 24px/1 var(--serif); fill: var(--ink); }
 .lp-crest { font: 500 18px/1 var(--sans); fill: var(--muted); }
+.lp-credit { font: 500 14px/1 var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
