@@ -21,3 +21,36 @@ html[data-design="sheet"] .logo { color: var(--ink); }
 html[data-design="sheet"] .tabs button, html[data-design="sheet"] .tabs .ind { height: 28px; }
 html[data-design="sheet"] .card .close { min-height: 28px; padding-inline: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Theme switch (top right) */
+.theme-t { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 6px 20px -8px rgba(15,30,56,.3); }
+.theme-t svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-t .i-sun { display: none; }
+.theme-t:hover { background: var(--cobalt); color: #fff; }
+
+/* Dark mode: the same blueprint sheet as the rest of the site. Follows the site's
+   theme setting (ta-theme) or the system; the inline script sets .sc-dark. */
+html.sc-dark { color-scheme: dark; --paper: #0c1a30; --ink: #e2e9f3; --muted: #93a4bd; --cobalt: #8db1ff; --fill: #2f5fd0; --red: #ff8a80; --rule: rgba(205,222,255,.3); }
+html.sc-dark, html.sc-dark body { background: linear-gradient(180deg, #0f2547 0%, #0c1d38 45%, #0c1a30 100%) fixed; }
+html.sc-dark body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgb(150 185 255 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(150 185 255 / .05) 1px, transparent 1px);
+  background-size: 24px 24px; }
+html.sc-dark .theme-t .i-moon { display: none; } html.sc-dark .theme-t .i-sun { display: block; }
+html.sc-dark .theme-t, html.sc-dark .exit { background: #16294a; color: var(--ink); box-shadow: 0 6px 20px -8px rgba(0,0,0,.6); }
+html.sc-dark .theme-t:hover, html.sc-dark .exit:hover { background: var(--fill); color: #fff; }
+html.sc-dark .tabs button { border-color: rgba(205,222,255,.22); }
+html.sc-dark .tabs button:not(.on) { background: rgba(22,41,74,.7); }
+html.sc-dark .tabs .ind { background: var(--fill); }
+html.sc-dark .ledge { background: linear-gradient(180deg, #1d355e, #122545); box-shadow: 0 22px 40px -18px rgba(0,0,0,.7); }
+html.sc-dark .cv { background-color: #13284a; color: var(--ink); background-image: linear-gradient(180deg, var(--pb) 0 calc(var(--d) * .035), transparent 0), radial-gradient(120% 70% at 50% 62%, #1d3966 0%, #13284a 70%); box-shadow: 0 40px 70px -30px rgba(0,0,0,.75); }
+html.sc-dark .cv h2 { color: color-mix(in srgb, var(--c) 55%, #fff); }
+html.sc-dark .cv .b span:last-child { color: color-mix(in srgb, var(--c) 55%, #fff); border-color: currentColor; }
+html.sc-dark .ring { background: rgba(12,26,48,.75); }
+html.sc-dark .cur.open .o { background: var(--fill); border-color: var(--fill); }
+html.sc-dark .veil { background: rgba(6,14,28,.6); }
+html.sc-dark .card { background-color: #0f2142; border-color: rgba(141,177,255,.35); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8);
+  background-image: linear-gradient(rgba(141,177,255,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(141,177,255,.14) 1px, transparent 1px),
+    linear-gradient(rgba(141,177,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(141,177,255,.06) 1px, transparent 1px); }
+html.sc-dark .poster .p-bg { fill: #13284a; }
+html.sc-dark .poster .p-k { fill: var(--ink); }
+html.sc-dark .poster [data-p="title"] { fill: color-mix(in srgb, var(--c, #8db1ff) 55%, #fff); }
