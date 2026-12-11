@@ -1,4 +1,4 @@
-# Every published document ThreadAtlas has used, shown on /sources/.
+# Every published document ThreadsAtlas has used, shown on /sources/.
 # Thread files point here from meta.sources with { ref: <id>, pages, supports }.
 # validate.py checks that every ref exists. Add a source here before citing it.
 #
@@ -59,10 +59,10 @@ sources:
       Torque values in the catalogue are for that maker's fittings; we do not copy them.
       Always use the torque or turns given by the maker of the fitting you are installing.
 
-  - id: threadatlas-research-2026-12
+  - id: threadsatlas-research-2026-12
     kind: research_notes
     title: "Pipe and tube fitting threads: research notes"
-    publisher: ThreadAtlas
+    publisher: ThreadsAtlas
     edition: 11 December 2026
     url: https://github.com/varunspike/Threadatlas/blob/main/research/pipe-and-tube-fitting-threads.md
     used_for: >-

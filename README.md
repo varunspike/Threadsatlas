@@ -1,8 +1,8 @@
-# ThreadAtlas
+# ThreadsAtlas
 
 A free, open reference for industrial threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.
 
-Website: [threadatlas.com](https://threadatlas.com) (launching soon)
+Website: [threadsatlas.com](https://threadsatlas.com) (launching soon)
 
 ## What is in it
 
@@ -25,7 +25,7 @@ Anyone can help, with or without code:
 
 The key rules: every number needs a cited source (a standard or published guide, with its edition and page), write in your own words (never paste from standards or catalogues), and mark anything you have not checked as unverified.
 
-Read the full guide in [CONTRIBUTING.md](CONTRIBUTING.md), or the short version at [threadatlas.com/contribute](https://threadatlas.com/contribute/).
+Read the full guide in [CONTRIBUTING.md](CONTRIBUTING.md), or the short version at [threadsatlas.com/contribute](https://threadsatlas.com/contribute/).
 
 ## Run it locally
 
@@ -54,4 +54,4 @@ npm run dev
 
 ## Licence
 
-Code: [MIT](LICENSE). Thread data, written content and images: © 2026 ThreadAtlas, under [CC BY 4.0](LICENSE-DATA.md). You may reuse them, including commercially, as long as you credit ThreadAtlas and keep the notice on the images; see [LICENSE-DATA.md](LICENSE-DATA.md) for how.
+Code: [MIT](LICENSE). Thread data, written content and images: © 2026 ThreadsAtlas, under [CC BY 4.0](LICENSE-DATA.md). You may reuse them, including commercially, as long as you credit ThreadsAtlas and keep the notice on the images; see [LICENSE-DATA.md](LICENSE-DATA.md) for how.

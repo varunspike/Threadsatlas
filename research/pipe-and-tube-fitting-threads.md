@@ -1,8 +1,8 @@
 # Pipe and tube fitting threads
 
-> **Research notes, not a data source.** These notes set the scope of ThreadAtlas and list the families still to add. They were written without a live check, and items marked ⚠ are uncertain. No number on a thread page comes from here; each value on the site cites a published source listed on the site's Sources page (`sources.yaml`).
+> **Research notes, not a data source.** These notes set the scope of ThreadsAtlas and list the families still to add. They were written without a live check, and items marked ⚠ are uncertain. No number on a thread page comes from here; each value on the site cites a published source listed on the site's Sources page (`sources.yaml`).
 
-From metal to finished fitting: the threads of pipe, tube, hose and port connections, with why, what, when, who, how they are made, standards and applications. An open reference compiled 11 December 2026 for ThreadAtlas.
+From metal to finished fitting: the threads of pipe, tube, hose and port connections, with why, what, when, who, how they are made, standards and applications. An open reference compiled 11 December 2026 for ThreadsAtlas.
 
 ## How to read this report
 
@@ -338,7 +338,7 @@ Each family is described with the same headings: **what** it is, **when and who*
 9. Instrument compression make-up turns (maker-specific).
 10. Hammer union figure numbers and their thread forms.
 
-## Appendix: map to ThreadAtlas
+## Appendix: map to ThreadsAtlas
 
 | Family | On the site | On the roadmap | Suggested additions |
 |---|---|---|---|

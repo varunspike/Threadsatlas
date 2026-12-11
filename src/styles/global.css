@@ -1,4 +1,4 @@
-/* ThreadAtlas: drafting-office look. Cool paper, navy ink, one drawing blue.
+/* ThreadsAtlas: drafting-office look. Cool paper, navy ink, one drawing blue.
    Red is reserved for "do not mate". Every size is in rem so the text-size
    control scales the whole layout; breakpoints are container queries in rem,
    so larger text reflows to fewer columns instead of overflowing. */

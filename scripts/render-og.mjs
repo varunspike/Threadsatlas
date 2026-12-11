@@ -1,6 +1,6 @@
 // Renders the link-preview cards (Open Graph images, 1200 x 630) into
 // public/og/: default.jpg for most pages and <slug>.jpg for each thread page.
-// ThreadAtlas's own artwork: title, key facts, do-not-mate line, the thread's
+// ThreadsAtlas's own artwork: title, key facts, do-not-mate line, the thread's
 // own profile as a horizon and its specimen render.
 // Run after adding or renaming a thread: node scripts/render-og.mjs
 // (needs Playwright, like render-specimens.mjs).
@@ -12,10 +12,10 @@ import { profileEdge } from "../src/lib/drawing.js";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const W = 1200, H = 630;
-const SITE = "threadatlas.com";
+const SITE = "threadsatlas.com";
 // credit on every card: the images are CC BY 4.0 (LICENSE-DATA.md)
-const MARK = "© 2026 ThreadAtlas · CC BY 4.0";
-const NOTICE = "Copyright 2026 ThreadAtlas, threadatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/"; // printed on every card; the preview itself links to the page
+const MARK = "© 2026 ThreadsAtlas · CC BY 4.0";
+const NOTICE = "Copyright 2026 ThreadsAtlas, threadsatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/"; // printed on every card; the preview itself links to the page
 
 const FAMILY = {
   pipe: "Pipe and fitting threads", fastener: "Fastener threads", hydraulic_port: "Hydraulic and instrument ports",
@@ -69,7 +69,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
   .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1D4ED8; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
   </style></head><body>
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 40 40"><path d="M4 27 L10 13 L16 27 L22 13 L28 27 L34 13"/><line x1="2" y1="32" x2="38" y2="32"/></svg>ThreadAtlas</div>
+    <div class="brand"><svg viewBox="0 0 40 40"><path d="M4 27 L10 13 L16 27 L22 13 L28 27 L34 13"/><line x1="2" y1="32" x2="38" y2="32"/></svg>ThreadsAtlas</div>
     <div class="kicker">${esc(kicker)}</div>
   </div>
   ${img}
@@ -134,7 +134,7 @@ for (const c of cards) {
   await page.setContent(card(c), { waitUntil: "load" });
   await fit(page);
   const png = await page.screenshot({ type: "png" });
-  await sharp(png).withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadAtlas" } }).jpeg({ quality: 86, mozjpeg: true }).toFile(`public/og/${c.out}.jpg`);
+  await sharp(png).withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadsAtlas" } }).jpeg({ quality: 86, mozjpeg: true }).toFile(`public/og/${c.out}.jpg`);
   console.log("card", c.out);
 }
 await browser.close();

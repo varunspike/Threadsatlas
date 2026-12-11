@@ -1,4 +1,4 @@
-// Renders one studio image per thread (ThreadAtlas's own assets) into
+// Renders one studio image per thread (ThreadsAtlas's own assets) into
 // public/showcase/<slug>.webp. Run: node scripts/render-specimens.mjs
 import { createRequire } from "node:module";
 // Playwright is used only to run this script; it may be installed globally.
@@ -8,8 +8,8 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { parse } from "yaml";
 import sharp from "sharp";
 
-const MARK = "© 2026 ThreadAtlas · CC BY 4.0";
-const NOTICE = "Copyright 2026 ThreadAtlas, threadatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/";
+const MARK = "© 2026 ThreadsAtlas · CC BY 4.0";
+const NOTICE = "Copyright 2026 ThreadsAtlas, threadsatlas.com. Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/";
 const MARK_H = 46;
 const BRASS = new Set(["pipe", "hydraulic_port", "flare", "compression", "face_seal", "gauge_connection", "gas_cylinder"]);
 const specs = readdirSync("threads").filter((f) => f.endsWith(".yaml")).map((f) => {
@@ -42,7 +42,7 @@ for (const spec of specs) {
   const tall = await sharp(framed).extend({ bottom: MARK_H, background: clear }).toBuffer();
   await sharp(tall)
     .composite([{ input: Buffer.from(mark), gravity: "south" }])
-    .withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadAtlas" } })
+    .withExif({ IFD0: { Copyright: NOTICE, Artist: "ThreadsAtlas" } })
     .webp({ quality: 82, alphaQuality: 90 })
     .toFile(`public/showcase/${spec.slug}.webp`);
   console.log("rendered", spec.slug);

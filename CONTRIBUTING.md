@@ -1,17 +1,17 @@
-# Contributing to ThreadAtlas
+# Contributing to ThreadsAtlas
 
-ThreadAtlas is a free, open reference for industrial threads. Anyone can help, and you do not need to write code to do it.
+ThreadsAtlas is a free, open reference for industrial threads. Anyone can help, and you do not need to write code to do it.
 
 Thread data goes into real pipework, hydraulics and gas systems. A wrong number can mean a leak or a failed joint, so the rules below are strict. They are there to keep the data safe to use, not to keep people out.
 
-The same guide, in shorter form, is on the site at [threadatlas.com/contribute](https://threadatlas.com/contribute/).
+The same guide, in shorter form, is on the site at [threadsatlas.com/contribute](https://threadsatlas.com/contribute/).
 
 ## Ways to help
 
 | You want to | Do this |
 | --- | --- |
 | Report a wrong or missing value | Open a [data correction issue](https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md). No code needed. |
-| Ask for a thread that has no page yet | Check the [coverage page](https://threadatlas.com/coverage/) and `roadmap.yaml` first, then open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md). |
+| Ask for a thread that has no page yet | Check the [coverage page](https://threadsatlas.com/coverage/) and `roadmap.yaml` first, then open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md). |
 | Fix or add a thread yourself | Edit the YAML file and open a pull request (see below). |
 | Improve the website | Open a pull request against the site code in `src/`. |
 
@@ -21,7 +21,7 @@ The same guide, in shorter form, is on the site at [threadatlas.com/contribute](
 2. **Write in your own words.** Standards, catalogues and supplier guides are copyrighted. Do not paste their text, tables or drawings. Cite the standard, give the values, and explain them yourself.
 3. **Cite published documents, with the page.** Standards and published supplier guides (for example the Swagelok and Parker guides already listed) can be cited with their edition and page. Every document is registered once in `sources.yaml` and shown on the site's Sources page (`/sources/`). Add a new document there first, then cite it from a thread with `{ ref: <id>, pages: "...", supports: "what it confirms" }`. Memory, forums and the research notes in `research/` are not sources.
 4. **Say what you have not checked.** If you are not sure of a value, add its path (for example `core.sizes`) to `meta.unverified_fields`. The page then shows "Not yet verified" next to it. Never guess.
-5. **Fitting threads only.** ThreadAtlas covers the threads of pipe, tube, hose, port, gauge and gas-cylinder connections. General bolt and screw threads are out of scope (a fitting's own nut thread is shown on that fitting's page), and so are connections without a thread (metal face-seal fittings, PFA flare systems, sanitary clamp unions).
+5. **Fitting threads only.** ThreadsAtlas covers the threads of pipe, tube, hose, port, gauge and gas-cylinder connections. General bolt and screw threads are out of scope (a fitting's own nut thread is shown on that fitting's page), and so are connections without a thread (metal face-seal fittings, PFA flare systems, sanitary clamp unions).
 6. **Own illustrations only.** The drawings are generated from each thread's data. Do not add images taken from catalogues, standards or other websites.
 7. **Paid placements never change the data.** Ads, sponsorships and affiliate links, where the site has them, are labelled and kept apart from the thread data. Do not add product or shop links to a thread file.
 8. **Explain anything that affects mating or sealing.** If your change touches `do_not_mate`, `mates_with` or how a thread seals, say why in the pull request, with the source.
