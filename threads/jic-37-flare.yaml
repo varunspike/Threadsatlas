@@ -58,5 +58,6 @@ meta:
   reviewer: "Varun"
   sources:
     - { title: "SAE J514 Hydraulic Tube Fittings", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 15, 16, 30", supports: "UN/UNF thread (ASME B1.1) and its diameters; male 37 deg cone seals against a gland or flared tube; SAE J514; seat gauges for 45, 37 and 30 deg" }
     - { title: "ISO 8434-2 Metallic tube connections for fluid power - 37 deg flared connectors", edition: "add edition" }
   unverified_fields: []

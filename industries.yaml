@@ -1,68 +1,69 @@
-# Industries and the threads typically found in them. Shown on /industries/.
+# Industries and the fitting threads typically found in them. Shown on /industries/.
 # threads: a slug from threads/ (has a page) or a name from roadmap.yaml (planned).
 # This is "typically found", not a complete or exclusive list. Draft: to be reviewed.
+# Based on section 4 of research/pipe-and-tube-fitting-threads.md (research notes).
 industries:
   - id: oil-gas
     name: Oil, gas and refining
-    note: Process piping, instruments, wellhead and skid hydraulics.
-    threads: [npt, nptf, bspt, jic-37-flare, sae-orb, en-837-gauge, unc, metric-coarse]
+    note: Process piping, instruments, wellheads and skid hydraulics.
+    threads: [npt, nptf, bspt, jic-37-flare, sae-orb, en-837-gauge, "API 5B line pipe", "API 8-round tubing and casing", "Hammer unions", "Instrument compression fittings", "Medium and high-pressure cone-and-thread"]
   - id: chemical
     name: Chemical and process plants
-    note: Pipe fittings, instrument ports and bolted flanges.
-    threads: [npt, bspt, bspp, din-3852-2, en-837-gauge, metric-coarse, unc]
+    note: Pipe fittings, instrument ports and gauges.
+    threads: [npt, bspt, bspp, din-3852-2, en-837-gauge, "Instrument compression fittings", "PVC Schedule 80 NPT"]
   - id: pharma
     name: Pharma, food and dairy
     note: Hygienic lines, gauges and utilities.
-    threads: [bspp, bspt, en-837-gauge, metric-coarse, "Round thread Rd (DIN 405)"]
+    threads: [bspp, bspt, npt, en-837-gauge, "DIN 11851 dairy union"]
   - id: semiconductor
     name: Semiconductor and UHP gas
-    note: High-purity gas panels, instruments and tool frames.
-    threads: [npt, bspp, unf, metric-coarse, metric-fine, en-837-gauge]
+    note: Gas panel utilities, instruments and gauges.
+    threads: [npt, bspp, en-837-gauge, "Instrument compression fittings"]
   - id: construction
     name: Construction and earthmoving
     note: Mobile hydraulics on excavators, loaders and cranes.
-    threads: [jic-37-flare, orfs, sae-orb, iso-6149, din-3852-2, jis-30-flare, bspp, metric-fine, din-2353-24-cone]
+    threads: [jic-37-flare, orfs, sae-orb, iso-6149, iso-9974, din-3852-2, jis-30-flare, din-2353-24-cone]
   - id: agriculture
     name: Tractors and farm machinery
     note: Hydraulic hoses, couplers and implement fittings.
-    threads: [orfs, jic-37-flare, sae-orb, bspp, metric-fine, metric-coarse, din-2353-24-cone]
+    threads: [orfs, jic-37-flare, sae-orb, bspp, iso-9974, din-2353-24-cone]
   - id: automotive
     name: Automotive
-    note: Engine, chassis, fuel and brake lines.
-    threads: [metric-coarse, metric-fine, unc, unf, nptf, sae-45-flare, "SAE 45° inverted flare", bsf]
+    note: Fuel and brake lines, sensors and ports.
+    threads: [nptf, sae-45-flare, sae-inverted-flare, "ISO bubble flare (M10x1)", iso-6149]
   - id: power
     name: Power plants and boilers
-    note: Steam and water lines, gauges and valve spindles.
-    threads: [npt, bspt, en-837-gauge, metric-coarse, unc, acme, trapezoidal]
+    note: Steam and water lines, instruments and gauges.
+    threads: [npt, bspt, bspp, en-837-gauge, "Instrument compression fittings"]
   - id: water
     name: Water, plumbing and fire
     note: Building services, irrigation and fire-fighting lines.
-    threads: [bspt, bspp, npt, "GHT garden hose", "NH / NST fire hose"]
+    threads: [bspt, bspp, npt, "Plumbing compression (EN 1254-2)", "GHT garden hose", "NH / NST fire hose"]
   - id: hvac
     name: HVAC and refrigeration
     note: Copper refrigerant lines and service ports.
     threads: [sae-45-flare, nptf, npt, bspp]
   - id: instrumentation
-    name: Instrumentation and control
+    name: Instrumentation and analysers
     note: Transmitters, gauges, manifolds and tubing.
-    threads: [npt, bspt, bspp, en-837-gauge, npsm, metric-fine, din-3852-2]
+    threads: [npt, bspt, bspp, en-837-gauge, npsm, din-3852-2, "Instrument compression fittings", "ASME B40.100 gauge connection"]
   - id: pneumatics
     name: Compressed air and pneumatics
     note: Cylinders, valves, FRLs and push-in fittings.
-    threads: [bspp, bspt, npt, metric-fine, iso-6149]
-  - id: electrical
-    name: Electrical panels and solar
-    note: Cable glands, enclosures, mounting and tracker drives.
-    threads: [pg-conduit, metric-fine, metric-coarse, npt, trapezoidal, "Edison lamp screw (E14, E27)"]
-  - id: machine-tools
-    name: Machine tools and manufacturing
-    note: Lead screws, fixtures, coolant and hydraulic power packs.
-    threads: [metric-coarse, trapezoidal, acme, iso-6149, din-2353-24-cone, bspp, unc, bsw, bsf]
+    threads: [bspp, bspt, npt, iso-6149]
+  - id: hydraulics
+    name: Industrial hydraulics and machine tools
+    note: Power packs, manifolds, valves and cylinders.
+    threads: [iso-6149, iso-9974, din-3852-2, sae-orb, din-2353-24-cone, jic-37-flare, orfs, bspp]
   - id: gases
     name: Gas cylinders and medical gas
     note: Cylinder valves, regulators and gauges.
-    threads: [en-837-gauge, bspp, din-477-w21-8, bs341-g5-8-outlet, "IS 3224 valve fittings"]
+    threads: [en-837-gauge, din-477-w21-8, bs341-g5-8-outlet, "IS 3224 valve fittings", "25E valve inlet taper (ISO 11363)", "CGA valve outlets"]
   - id: aerospace
     name: Aerospace and defence
-    note: Airframe fasteners and fluid lines.
-    threads: [unf, unc, "UNJ", jic-37-flare, metric-fine]
+    note: Fluid lines and ports.
+    threads: [jic-37-flare, "AN 37° flare", sae-orb, "ANPT"]
+  - id: waterjet
+    name: Waterjet and high-pressure test
+    note: Very high pressure tube and test rigs.
+    threads: ["Medium and high-pressure cone-and-thread"]

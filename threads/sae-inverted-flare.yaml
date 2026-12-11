@@ -1,0 +1,52 @@
+core:
+  slug: sae-inverted-flare
+  name: SAE inverted flare (42° / 45°)
+  aliases: [Inverted flare, Double flare brake fitting, SAE J512 inverted flare, 45 deg inverted flare]
+  summary: Brake and fuel line connection where a male tube nut screws into the body and presses a double-flared tube onto a 42° or 45° seat. The UNF thread only clamps.
+  family: flare
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: SAE J512, body: SAE, note: "Automotive tube fittings, including inverted flare" }
+  regions: [North America, Japan, US- and Japanese-origin vehicles]
+  industries: [Automotive brake lines, Automotive fuel lines, Hydraulic brakes on machinery]
+  sizes:
+    - { designation: "1/8 in tube",  major_dia_in: 0.3125, tpi: 28, note: "5/16-28" }
+    - { designation: "3/16 in tube", major_dia_in: 0.375,  tpi: 24, note: "3/8-24" }
+    - { designation: "1/4 in tube",  major_dia_in: 0.4375, tpi: 24, note: "7/16-24" }
+    - { designation: "5/16 in tube", major_dia_in: 0.5,    tpi: 20, note: "1/2-20" }
+    - { designation: "3/8 in tube",  major_dia_in: 0.625,  tpi: 18, note: "5/8-18" }
+    - { designation: "1/2 in tube",  major_dia_in: 0.75,   tpi: 18, note: "3/4-18" }
+  mates_with:
+    - { thread: sae-inverted-flare, fit_note: "Male inverted-flare tube nut into a female body of the same thread, with a double-flared tube." }
+  do_not_mate:
+    - thread: sae-45-flare
+      severity: critical
+      reason: "Also 45 deg, but a standard flare uses a female nut on a male body. The parts are not interchangeable even where a thread looks close."
+    - thread: "ISO bubble flare (M10x1)"
+      severity: critical
+      reason: "European brake lines use a metric bubble flare; an M10x1 nut is close in size to 3/8-24 but a different pitch and seat."
+modules:
+  connection:
+    seal_mechanism: "The double-flared tube end is pressed by the male tube nut onto the seat inside the body."
+    seal_location: flare_seat
+    seat_angle_deg: 45
+    seat_angle_note: "Swagelok MS-13-77 lists the male taper as 42 deg or 45 deg. Measure the seat with a flare gauge."
+    retention_thread: "UNF and UNS straight threads (ASME B1.1)"
+    thread_seals: false
+    sealant_note: "No sealant on the threads or flare."
+    check_before_use:
+      - "Flare made as a double flare with the correct tool; single flares crack on brake lines."
+      - "Seat angle and thread pitch; metric brake fittings look similar."
+      - "Brake and fuel lines are safety-critical: follow the vehicle maker's parts and torque."
+extras:
+  identification:
+    - "The nut has a male thread and screws into the body (the opposite of a standard 45 deg flare)."
+    - "Measure the nut thread OD and TPI; check the seat angle with a flare gauge."
+meta:
+  status: draft
+  last_verified: "2026-12-11"
+  sources:
+    - { title: "SAE J512 Automotive Tube Fittings", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 15, 16, 35", supports: "UNF thread (ASME B1.1); taper against flared tubing or an inverted flare seat; male taper 42 or 45 deg; SAE J512. The 5/16-28, 7/16-24 and 3/4-18 threads appear in its Unified table" }
+  unverified_fields: [core.sizes]

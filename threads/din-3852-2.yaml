@@ -19,25 +19,30 @@ core:
     - { designation: G1/2, major_dia_mm: 20.955, tpi: 14 }
     - { designation: G3/4, major_dia_mm: 26.441, tpi: 14 }
     - { designation: G1,   major_dia_mm: 33.249, tpi: 11 }
+    - { designation: G1-1/4, major_dia_mm: 41.91, tpi: 11 }
+    - { designation: G1-1/2, major_dia_mm: 47.803, tpi: 11 }
   mates_with:
     - { thread: din-3852-2, fit_note: "Stud end of the same form (A: sealing ring, B: sealing edge, E: elastomer ring) into a port with a flat spot-face." }
     - { thread: bspp, fit_note: "Same G thread (ISO 228-1). The port must have the flat face the seal needs." }
   do_not_mate:
     - thread: bspt
       severity: critical
-      reason: "A tapered R male will start in the G port and may feel tight, but it wedges on the thread and can crack the port; it does not use the face seal."
+      reason: "A tapered R male will start in the G port and may feel tight, but it wedges on the thread and can crack the port; it does not use the face seal. (DIN 3852-2 form C is a tapered stud end; it needs a tapered port.)"
     - thread: npt
       severity: critical
       reason: "60 deg tapered thread; at 1/2 and 3/4 in the 14 TPI pitch matches and it starts, then leaks or damages the port."
     - thread: iso-6149
       severity: caution
       reason: "Metric O-ring port: different thread and different seal."
+    - thread: iso-9974
+      severity: caution
+      reason: "Same seal forms, but metric threads (DIN 3852-1). Check the thread before choosing the stud."
     - thread: jis-30-flare
       severity: caution
       reason: "Same G thread on some JIS fittings, but a 30 deg seat, not a flat face."
 modules:
   connection:
-    seal_mechanism: "Form A: bonded or flat sealing ring under the stud shoulder. Form B: a sealing edge on the stud bites the face. Form E: elastomer ring in the stud shoulder."
+    seal_mechanism: "Form A: a sealing washer between a straight stud shoulder and the flat port face. Form B: a cutting edge on an angled stud shoulder is pressed into the face. Form E: an elastomer ring held in the stud shoulder. Makers also sell O-rings with a retaining ring and bonded seals (a metal washer with a rubber lip) for the same ports. All seal on the spot face, not the thread."
     seal_location: shoulder_gasket
     retention_thread: "G parallel pipe thread (ISO 228-1)"
     thread_seals: false
@@ -46,6 +51,8 @@ modules:
       - "Which form the stud is (A, B or E) and that the port face suits it."
       - "Port spot-face is flat, square and undamaged."
       - "Seal material suits the fluid and temperature."
+      - "Torque from the fitting maker's table for that form and size; form B needs much more torque than form A (Parker Catalog 4300, Table R2)."
+      - "If the spot face is smaller than the washer, the wrong port tool was used or the wrong fitting chosen (Parker Catalog 4300, p. R10)."
 extras:
   identification:
     - "Count TPI with a 55 deg pitch gauge; no taper along the thread."
@@ -58,5 +65,7 @@ meta:
   reviewer: "Varun"
   sources:
     - { title: "DIN 3852-2 Stud ends with pipe threads (ISO 228-1)", edition: "add edition and status" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 26, 40, 41", supports: "G thread (ISO 228-1) and diameters; type A gasket on a straight shoulder, type B metal gasket on an angled shoulder, against a flat face; form C uses an R taper" }
+    - { ref: parker-4300-r, pages: "pp. R3, R5, R10, Table R2", supports: "Thread sizes G1/8 to G1-1/2; seal forms A, B, E, retaining-ring O-ring and bonded seal; sealing is on the spot face; troubleshooting" }
     - { title: "ISO 1179-1 to -4 Connections for general use and fluid power - Ports and stud ends with ISO 228-1 threads", edition: "add edition" }
   unverified_fields: []

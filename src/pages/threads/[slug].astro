@@ -7,6 +7,7 @@ import Base from "../../layouts/Base.astro";
 import ThreadSections from "../../components/ThreadSections.astro";
 import LiveProfile from "../../components/LiveProfile.astro";
 import Share from "../../components/Share.astro";
+import ThreadTerms from "../../components/ThreadTerms.astro";
 import { threads, FAMILY_LABELS } from "../../lib/threads.js";
 import { figuresFor, tocFor } from "../../lib/view.js";
 
@@ -65,6 +66,7 @@ const lookalike = core.do_not_mate.find((d) => !/\s/.test(d.thread) && threads.s
       </div>
     </div>
   </article>
+  <ThreadTerms slot="after" thread={thread} />
 </Base>
 
 <script is:inline define:vars={{ slug: core.slug, name: core.name.split(" (")[0] }}>

@@ -6,7 +6,8 @@ Website: [threadatlas.com](https://threadatlas.com) (launching soon)
 
 ## What is in it
 
-- **One page per thread** (25 so far): pipe and fitting threads (NPT, BSPT, BSPP and more), fasteners (ISO metric, UNC, UNF, BSW), hydraulic ports, flare and compression fittings, gauge and gas cylinder connections, power screws and conduit threads. Every page has a red "Do not mate with" box, sizes, sealing guidance, standards (with the Indian equivalent) and sources.
+- **One page per fitting thread** (18 so far): pipe threads (NPT, NPTF, BSPT, BSPP, NPSM), hydraulic ports (SAE ORB, ISO 6149, ISO 9974, ISO 1179), flare, cone and face-seal tube fittings, gauge and gas cylinder connections. Every page has a red "Do not mate with" box, sizes, sealing guidance, standards (with the Indian equivalent) and sources.
+- **Sources**: every published document behind the data, with the pages used and which thread pages rely on it (`sources.yaml`, shown at `/sources/`).
 - **On-screen gauge**: calibrate your screen with a bank card, then hold a part up to a life-size drawing of the thread.
 - **Compare**: put two threads side by side and see whether they will mate.
 - **Identify**: four checks with a caliper and a pitch gauge.
@@ -22,7 +23,7 @@ Anyone can help, with or without code:
 - **Missing a thread?** Open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md).
 - **Want to edit a page?** Each thread is one YAML file in `threads/`. Change it and open a pull request.
 
-The key rules: every number needs a cited standard (with its edition), write in your own words (never paste from standards or catalogues), and mark anything you have not checked as unverified.
+The key rules: every number needs a cited source (a standard or published guide, with its edition and page), write in your own words (never paste from standards or catalogues), and mark anything you have not checked as unverified.
 
 Read the full guide in [CONTRIBUTING.md](CONTRIBUTING.md), or the short version at [threadatlas.com/contribute](https://threadatlas.com/contribute/).
 

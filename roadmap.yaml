@@ -1,28 +1,48 @@
-# Threads planned but without a page yet. Shown on /coverage/.
+# Fitting threads planned but without a page yet. Shown on /coverage/.
+# Scope (11/12/2026): pipe, tube, hose, port, gauge and gas-cylinder fitting threads only.
+# The list comes from the research notes in research/pipe-and-tube-fitting-threads.md.
+# "basis" says what we have to build the page from: a source id from sources.yaml,
+# or "research notes only" (written from memory; every value still needs a source).
 # When a page is added in threads/, delete its line here.
 # family must be one of the families in schema/thread.schema.yaml.
 planned:
-  # Pipe and hose
-  - { name: NPSC, family: pipe, note: "Straight pipe thread for couplings" }
-  - { name: NPSH, family: pipe, note: "Straight hose coupling thread" }
-  - { name: GHT garden hose, family: pipe, note: "3/4-11.5, US garden hose" }
-  - { name: API 5B line pipe and casing, family: pipe, note: "Oilfield tubulars, tapered" }
-  - { name: Metric taper (DIN 158), family: pipe, note: "Grease nipples and small plugs" }
-  - { name: NH / NST fire hose, family: pipe, note: "US fire hose couplings" }
-  # Fasteners
-  - { name: UNEF, family: fastener, note: "Unified extra fine" }
-  - { name: UNJ, family: fastener, note: "Aerospace, rounded root" }
-  - { name: BA, family: fastener, note: "British Association small screws, legacy instruments" }
-  - { name: 8-UN constant pitch, family: fastener, note: "Large bolts and studs, flanges and pressure vessels" }
-  # Connections
-  - { name: SAE 45° inverted flare, family: flare, note: "Brake and fuel lines" }
-  # Power screws
-  - { name: Stub Acme, family: power_screw, note: "Shallow Acme" }
-  - { name: Buttress, family: power_screw, note: "One steep flank, one load flank" }
+  # American pipe threads
+  - { name: NPSC, family: pipe, note: "Straight pipe thread in couplings, takes an NPT male", basis: parker-4300-u }
+  - { name: NPSF and NPSI (Dryseal straight), family: pipe, note: "Dryseal internal straight threads that take NPTF or PTF-SAE short males", basis: parker-4300-u }
+  - { name: PTF-SAE short and PTF-SPL short, family: pipe, note: "Short Dryseal taper threads for thin walls and small parts", basis: parker-4300-u }
+  - { name: ANPT, family: pipe, note: "Aeronautical taper pipe thread, NPT form with extra gauging", basis: parker-4300-u }
+  - { name: NPSH, family: pipe, note: "Straight hose coupling thread", basis: research notes only }
+  # Metric
+  - { name: Metric taper (DIN 158), family: pipe, note: "M-Keg: grease nipples and small plugs", basis: parker-4300-u }
+  # Hose
+  - { name: GHT garden hose, family: pipe, note: "3/4-11.5, US garden hose; washer seal", basis: research notes only }
+  - { name: NH / NST fire hose, family: pipe, note: "US fire hose couplings (NFPA 1963)", basis: research notes only }
+  # Flare and cone
+  - { name: BSP 60° cone swivel, family: flare, note: "G thread with a 60° cone and captured gland (BS 5200), common on hose ends", basis: swagelok-ms-13-77 }
+  - { name: AN 37° flare, family: flare, note: "Aerospace counterpart of JIC 37°", basis: research notes only }
+  - { name: ISO bubble flare (M10x1), family: flare, note: "European and Asian brake lines (ISO 4038)", basis: research notes only }
+  - { name: DIN 7631 metric 30° cone, family: flare, note: "Metric thread, 30° cone with a globe-seal nose", basis: swagelok-ms-13-77 }
+  - { name: Medium and high-pressure cone-and-thread, family: compression, note: "Coned and threaded heavy-wall tube, roughly 1,400 to 4,100 bar", basis: research notes only }
+  # Compression
+  - { name: Instrument compression fittings, family: compression, note: "Single and double ferrule; body ends NPT, BSPT, BSPP or metric", basis: research notes only }
+  - { name: Plumbing compression (EN 1254-2), family: compression, note: "Copper tube with an olive; water and heating", basis: research notes only }
+  # Ports
+  - { name: BS 5380 O-ring port, family: hydraulic_port, note: "G thread with an O-ring in a port chamfer", basis: swagelok-ms-13-77 }
+  - { name: JIS B 2351 O-ring port, family: hydraulic_port, note: "Japanese straight-thread O-ring port", basis: parker-4300-r }
+  # Gauges
+  - { name: ASME B40.100 gauge connection, family: gauge_connection, note: "1/4 and 1/2 NPT gauge stems", basis: research notes only }
   # Gas cylinders
-  - { name: IS 3224 valve fittings, family: gas_cylinder, note: "Indian cylinder valve outlets and inlets" }
-  - { name: 25E valve inlet taper (ISO 11363), family: gas_cylinder, note: "Cylinder neck to valve, tapered" }
-  - { name: CGA valve outlets, family: gas_cylinder, note: "US cylinder outlets, e.g. CGA 540 oxygen, CGA 580 inert" }
-  # Other
-  - { name: Round thread Rd (DIN 405), family: other, note: "Fire couplings, food and dairy unions" }
-  - { name: "Edison lamp screw (E14, E27)", family: other, note: "Lamp holders" }
+  - { name: IS 3224 valve fittings, family: gas_cylinder, note: "Indian cylinder valve outlets and inlets", basis: research notes only }
+  - { name: 25E valve inlet taper (ISO 11363), family: gas_cylinder, note: "Cylinder neck to valve, tapered", basis: research notes only }
+  - { name: NGT valve inlet (3/4-14 NGT), family: gas_cylinder, note: "North American cylinder neck thread", basis: research notes only }
+  - { name: ISO 15245 parallel inlet (M25x2), family: gas_cylinder, note: "Parallel cylinder neck with O-ring", basis: research notes only }
+  - { name: CGA valve outlets, family: gas_cylinder, note: "US cylinder outlets, e.g. CGA 540 oxygen, CGA 580 inert", basis: research notes only }
+  # Oilfield
+  - { name: API 5B line pipe, family: pipe, note: "Oilfield line pipe, 60° on 1:16 taper", basis: research notes only }
+  - { name: API 8-round tubing and casing, family: pipe, note: "EUE, NUE, STC, LTC", basis: research notes only }
+  - { name: API buttress casing, family: pipe, note: "BTC", basis: research notes only }
+  - { name: Hammer unions, family: other, note: "Wing-nut unions identified by figure number; mixing figures is dangerous", basis: research notes only }
+  # Unions and plastic
+  - { name: DIN 11851 dairy union, family: other, note: "Round-thread nut (DIN 405 form), food and dairy", basis: research notes only }
+  - { name: Ground-joint pipe unions, family: other, note: "Malleable iron and forged steel unions (ASME B16.39)", basis: research notes only }
+  - { name: PVC Schedule 80 NPT, family: pipe, note: "Plastic pipe threads (ASTM D2464)", basis: research notes only }

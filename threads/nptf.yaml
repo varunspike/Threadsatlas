@@ -8,7 +8,8 @@ core:
   angle_deg: 60
   crest_root: Flat crests and roots, controlled so they meet with interference
   standards:
-    - { designation: ASME B1.20.3, body: ASME, note: "Dryseal pipe threads (inch)" }
+    - { designation: ASME B1.20.3, body: ASME, note: "Dryseal pipe threads (inch); formerly ANSI B1.20.3" }
+    - { designation: SAE J476, body: SAE, note: "Dryseal pipe threads; cited with ASME B1.20.3 in Parker Catalog 4300" }
   regions: [North America, US-origin hydraulic and fuel equipment]
   industries: [Hydraulics, Fuel systems, Automotive (US), Refrigeration, Instrumentation]
   sizes:
@@ -21,20 +22,23 @@ core:
   mates_with:
     - { thread: nptf, fit_note: "NPTF male into NPTF female gives the designed dry seal." }
     - { thread: npt, fit_note: "Will assemble, but the dry seal is no longer certain. Use a compatible sealant when mixing." }
+    - { thread: "NPSF (Dryseal fuel internal straight)", fit_note: "Straight internal Dryseal thread for soft or ductile materials, made to take an NPTF male (ASME B1.20.3)." }
+    - { thread: "NPSI (Dryseal intermediate internal straight)", fit_note: "Straight internal Dryseal thread for brittle or hard materials; made for PTF-SAE short taper males (ASME B1.20.3)." }
+    - { thread: npsm, fit_note: "An NPSM swivel nut fits freely over an NPTF male; the seal is the 60 deg cone seat, not the thread (Parker Catalog 4300, p. U4)." }
   do_not_mate:
     - thread: bspt
       severity: critical
       reason: "55° vs 60° form. At 1/2 and 3/4 in both are 14 TPI, so they start together and then leak."
-    - thread: npsm
+    - thread: "NPSM male in an NPTF port"
       severity: critical
-      reason: "Parallel mechanical thread with the same TPI; it does not seal on the thread."
+      reason: "Parallel mechanical thread with the same TPI; it starts in the port but does not seal on the thread."
 modules:
   pipe_sealing:
     taper: { ratio: "1:16 on diameter", half_angle_deg: 1.79 }
     seals_on: "Crests and roots crushing together, so the spiral leak path is closed by metal contact"
     sealant:
-      - { type: None needed by design, note: "Many fitters still add a compatible sealant or lubricant to prevent galling; check the system rules (some hydraulic and fuel systems forbid tape)." }
-    makeup: "Hand-tight, then the number of turns the fitting maker gives. Do not over-tighten; it can crack female ports."
+      - { type: Sealant or lubricant in practice, note: "Designed to seal without sealant, but Parker says real thread condition, materials and assembly make a dry seal highly improbable, so some sealant is needed, and on stainless a lubricant against galling (Catalog 4300, p. R7). Check the system rules; some hydraulic and fuel systems forbid tape." }
+    makeup: "Finger tight, then the turns the fitting maker gives. Parker's figures for steel, stainless and brass: 2 to 3 turns from finger tight for 1/8 to 3/4 in, 1-1/2 to 2-1/2 turns for 1 to 2 in, with about 3-1/2 to 6 threads engaged (Catalog 4300, Table R5). Never back off to align. Over-tightening can crack female ports."
     media_cautions:
       - "Fuel, hydraulic oil and refrigerant: if a sealant is used, it must be rated for the fluid."
 extras:
@@ -42,10 +46,14 @@ extras:
     - "You cannot tell NPTF from NPT by eye or with a pitch gauge. Check the part marking, the drawing or the supplier's data."
   notes:
     - "Dryseal threads have two classes (Class 1 and Class 2) that differ in inspection, not in shape."
+    - "Short Dryseal versions exist for parts without room for a full thread: PTF-SAE short (low-pressure pneumatic and fuel), PTF-SPL short and PTF-SPL extra short (ASME B1.20.3, listed in Parker Catalog 4300, p. U4)."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
     - { title: "ASME B1.20.3 Dryseal Pipe Threads (Inch)", edition: "add edition" }
+    - { ref: parker-4300-u, pages: "p. U4", supports: "Standards (SAE J476, ASME B1.20.3); NPSF, NPSI, PTF-SAE short and PTF-SPL variants and what each mates with; NPSM fits freely over NPTF" }
+    - { ref: parker-4300-r, pages: "p. R7, Table R5", supports: "Make-up turns from finger tight by size; sealant still needed in practice; 3-1/2 to 6 threads engaged" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 13, 14", supports: "Same TPI and diameters as NPT (Swagelok lists NPT, which shares the Dryseal sizes)" }
   unverified_fields: []

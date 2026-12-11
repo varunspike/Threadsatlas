@@ -32,7 +32,18 @@ export function lpGeometry({ pitch, angle, rounded, tapered, power, scale }) {
   const arc = angleArc(ra[0], ra[1], angle, arcR);
   const guides = flankLines(ra[0], ra[1], angle, H + 16);
   const angY = ra[1] - arcR * Math.cos(half) - 12;
-  // crest label over a crest to the left
-  const cl = e.apexes.crest[Math.max(0, k - 2)];
-  return { d: e.d, body, c1, c2, dimY, arc, guides, ang: [ra[0], angY], crest: [cl[0], cl[1] - 16] };
+  // Named parts, spread across the width so fine pitches never crowd them:
+  // crest (label above), root and flank (labels below, in the hatched body).
+  const near = (pts, x) => pts.reduce((a, b) => (Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a));
+  const cl = near(e.apexes.crest.filter((c) => c[0] > 40), LP.W * 0.1);
+  const rp = near(e.apexes.root.filter((r) => r[0] > cl[0] + 10), LP.W * 0.22);
+  // flank: midway down the rising flank just right of the root label
+  const fc = e.apexes.crest.find((c) => c[0] > rp[0] + 1) ?? c1;
+  const fm = [(rp[0] + fc[0]) / 2, (rp[1] + fc[1]) / 2];
+  const labelY = LP.floor - 8;
+  return {
+    d: e.d, body, c1, c2, dimY, arc, guides, ang: [ra[0], angY], crest: [cl[0], cl[1] - 16],
+    root: { pt: rp, at: [rp[0], labelY] },
+    flank: { pt: fm, at: [Math.max(fm[0] + 70, rp[0] + 90), labelY] },
+  };
 }

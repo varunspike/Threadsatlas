@@ -46,4 +46,30 @@ for ind in (yaml.safe_load(open("industries.yaml")) or {}).get("industries", [])
             print(f"FAIL industries.yaml: {ind['id']} lists '{t}', which is neither a page nor in roadmap.yaml")
 if failed == before:
     print("ok   industries.yaml")
+# sources.yaml: every meta.sources ref must name a source; every source needs an id and title.
+src = (yaml.safe_load(open("sources.yaml")) or {}).get("sources", [])
+ids = [x.get("id") for x in src]
+before = failed
+for x in src:
+    if not x.get("id") or not x.get("title") or x.get("kind") not in ("standard", "supplier_guide", "research_notes"):
+        failed += 1
+        print(f"FAIL sources.yaml: {x.get('id')} needs id, title and a known kind")
+if len(ids) != len(set(ids)):
+    failed += 1
+    print("FAIL sources.yaml: duplicate id")
+for path in sorted(glob.glob("threads/*.yaml")):
+    for s in yaml.safe_load(open(path))["meta"]["sources"]:
+        if "ref" in s and s["ref"] not in ids:
+            failed += 1
+            print(f"FAIL {path}: source ref '{s['ref']}' is not in sources.yaml")
+        if s.get("ref") == "threadatlas-research-2026-12":
+            failed += 1
+            print(f"FAIL {path}: research notes are not a data source; cite a published source")
+for item in (yaml.safe_load(open("roadmap.yaml")) or {}).get("planned", []):
+    b = item.get("basis")
+    if b and b != "research notes only" and b not in ids:
+        failed += 1
+        print(f"FAIL roadmap.yaml: {item['name']} basis '{b}' is not in sources.yaml")
+if failed == before:
+    print("ok   sources.yaml")
 sys.exit(1 if failed else 0)

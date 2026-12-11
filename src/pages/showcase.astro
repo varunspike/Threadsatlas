@@ -12,18 +12,18 @@ const home = "/";
 
 const TABS = [
   { id: "pipe", label: "Pipe", fams: ["pipe"] },
-  { id: "fast", label: "Fasteners", fams: ["fastener"] },
-  { id: "fit", label: "Fittings", fams: ["hydraulic_port", "flare", "compression", "face_seal", "gauge_connection"] },
-  { id: "spec", label: "Special", fams: ["power_screw", "gas_cylinder", "conduit", "other"] },
+  { id: "port", label: "Ports and gauges", fams: ["hydraulic_port", "gauge_connection"] },
+  { id: "fit", label: "Tube fittings", fams: ["flare", "compression", "face_seal"] },
+  { id: "spec", label: "Gas cylinders", fams: ["gas_cylinder", "other"] },
 ];
 // spine gradients (light to deep), text colour, and the accent used on covers
 const PAL = {
   pipe: { a: "#f6dc8b", b: "#c8902c", tx: "#3a2602", c: "#a8740f" },
-  fast: { a: "#e3ecf6", b: "#8fa5bd", tx: "#1c2a3a", c: "#4f6684" },
+  port: { a: "#e3ecf6", b: "#8fa5bd", tx: "#1c2a3a", c: "#4f6684" },
   fit: { a: "#a9c4ff", b: "#3f6fe6", tx: "#ffffff", c: "#1d4ed8" },
   spec: { a: "#ffc3b4", b: "#e0573d", tx: "#ffffff", c: "#c2412d" },
 };
-const BADGE = { pipe: "PIPE", fast: "BOLT", fit: "FITTING", spec: "SPECIAL" };
+const BADGE = { pipe: "PIPE", port: "PORT", fit: "TUBE", spec: "GAS" };
 const fmt = (n) => String(Math.round(n * 1000) / 1000);
 const items = TABS.flatMap((tab) =>
   threads

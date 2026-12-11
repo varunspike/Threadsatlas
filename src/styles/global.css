@@ -434,6 +434,7 @@ tbody tr:hover { background: var(--line-wash); }
 .tb-wide { grid-column: 1 / -1; }
 .tb-sources { margin: 0.2rem 0 0; padding-left: 1.1rem; font-weight: 500; }
 .tb-sources li { margin-bottom: 0.3rem; }
+.tb-supports { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.92em; }
 
 /* ---------- Drawings (SVG) ---------- */
 .dw-line { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
@@ -795,3 +796,17 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 /* Share button row under a page lead */
 .share-row { margin-top: 1rem; }
 .b-th-head .share-row { margin-top: 0.9rem; }
+
+/* ---------- "Tools you need" on thread pages ---------- */
+.tools { margin: 0 0 1.4rem; padding: 1.1rem 1.25rem; background: var(--line-wash); border-radius: 1rem; }
+.tools-h { margin: 0 0 0.6rem; font-weight: 600; }
+.tools-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+.tools-list li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.tools-ic svg { width: 2.5rem; height: 2.5rem; fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.tools-fine { margin: 0.9rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+/* Narrow box (phones, large text): icon sits above its text so the words get the full width. */
+.tools { container-type: inline-size; }
+@container (max-width: 26rem) {
+  .tools-list li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  .tools { padding: 1rem; }
+}

@@ -7,7 +7,8 @@ core:
   geometry: parallel
   angle_deg: 55
   standards:
-    - { designation: JIS B 8363, body: JISC, note: "Hydraulic hose fittings; verify the exact standard covering the seat" }
+    - { designation: JIS B 8363, body: JISC, note: "Hydraulic hose fittings; cited by Swagelok MS-13-77 for the 30 deg seat on G and metric threads" }
+    - { designation: JIS B 0202, body: JISC, note: "G (PF) parallel pipe thread" }
   regions: [Japan, Japanese-origin machinery worldwide, India]
   industries: [Construction machinery, Mobile hydraulics, Industrial hydraulics]
   sizes:
@@ -28,6 +29,9 @@ core:
     - thread: bspt
       severity: caution
       reason: "Tapered thread; does not use the seat."
+    - thread: "BSP 60° cone swivel"
+      severity: caution
+      reason: "Same G thread and a cone seat of similar angle but made to a different standard (BS 5200). Check the seat with a gauge and do not assume the two seal together."
 modules:
   connection:
     seal_mechanism: "Metal-to-metal contact on a 30 deg seat between the male nose and the female swivel."
@@ -46,11 +50,14 @@ extras:
     - "55 deg pitch gauge fits G (PF) threads; metric variants need a 60 deg metric gauge."
     - "Check the seat angle; JIC 37 deg and JIS 30 deg look similar by eye."
   notes:
-    - "Japanese drawings use PF for parallel G threads and PT for tapered (R) threads."
+    - "Japanese drawings use PF for parallel G threads and PT for tapered (R) threads; both are being renamed G and R / Rc (Parker Catalog 4300, p. U5)."
+    - "Swagelok lists two JIS 30 deg connections on G threads (a male 30 deg cone against a captured gland, and a 30 deg flare) and one on metric threads (p. 45)."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
-    - { title: "JIS B 8363 Hydraulic hose fittings (verify)", edition: "add edition" }
+    - { title: "JIS B 8363 Hydraulic hose fittings", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 36 to 38, 45", supports: "G thread (ISO 228-1) and diameters; male 30 deg cone against a gland or flare; JIS B 8363; metric variant" }
+    - { ref: parker-4300-u, pages: "p. U5", supports: "PF is JIS B 0202, interchangeable with BSPP" }
   unverified_fields: []

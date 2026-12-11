@@ -52,12 +52,22 @@ const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Referen
       <path d={g.guides} class="lp-guide" data-guides />
       <path d={g.arc} class="lp-arc" data-arc />
       <text x={g.ang[0]} y={g.ang[1]} text-anchor="middle" class="lp-ang" data-ang>{s0.a}°</text>
-      <text x={g.crest[0]} y={g.crest[1]} text-anchor="middle" class="lp-crest" data-crest>{opts.rounded ? "Rounded crest" : "Flat crest"}</text>
+      <text x={g.crest[0]} y={g.crest[1]} text-anchor="middle" class="lp-crest" data-crest>{opts.rounded ? "Crest (rounded)" : "Crest (flat)"}</text>
+      <g class="lp-part" data-root>
+        <line x1={g.root.pt[0]} y1={g.root.pt[1] + 4} x2={g.root.at[0]} y2={g.root.at[1] - 18} />
+        <circle cx={g.root.pt[0]} cy={g.root.pt[1]} r="4" />
+        <text x={g.root.at[0]} y={g.root.at[1]} text-anchor="middle">Root</text>
+      </g>
+      <g class="lp-part" data-flank>
+        <line x1={g.flank.pt[0]} y1={g.flank.pt[1]} x2={g.flank.at[0]} y2={g.flank.at[1] - 18} />
+        <circle cx={g.flank.pt[0]} cy={g.flank.pt[1]} r="4" />
+        <text x={g.flank.at[0]} y={g.flank.at[1]} text-anchor="middle">Flank</text>
+      </g>
       <g class="lp-dim" data-dim>
         <line x1={g.c1[0]} y1={g.c1[1] - 6} x2={g.c1[0]} y2={g.dimY - 8} />
         <line x1={g.c2[0]} y1={g.c2[1] - 6} x2={g.c2[0]} y2={g.dimY - 8} />
         <line x1={g.c1[0]} y1={g.dimY} x2={g.c2[0]} y2={g.dimY} class="lp-dimline" />
-        <text x={(g.c1[0] + g.c2[0]) / 2} y={g.dimY - 12} text-anchor="middle">P</text>
+        <text x={(g.c1[0] + g.c2[0]) / 2} y={g.dimY - 12} text-anchor="middle">Pitch (P)</text>
       </g>
       <text x={LP.W / 2} y={LP.H - 6} text-anchor="middle" class="lp-credit">© 2026 ThreadAtlas · CC BY 4.0</text>
     </svg>
@@ -98,6 +108,14 @@ const odLabel = core.geometry === "tapered" && core.family === "pipe" ? "Referen
         root.querySelector("[data-arc]")!.setAttribute("d", g.arc);
         const ang = root.querySelector("[data-ang]")!; ang.setAttribute("x", String(g.ang[0])); ang.setAttribute("y", String(g.ang[1])); ang.textContent = `${s.a}°`;
         const cr = root.querySelector("[data-crest]")!; cr.setAttribute("x", String(g.crest[0])); cr.setAttribute("y", String(g.crest[1]));
+        for (const [key, part] of [["root", g.root], ["flank", g.flank]] as const) {
+          const grp = root.querySelector(`[data-${key}]`)!;
+          const l = grp.querySelector("line")!, c = grp.querySelector("circle")!, tx = grp.querySelector("text")!;
+          l.setAttribute("x1", String(part.pt[0])); l.setAttribute("y1", String(part.pt[1] + (key === "root" ? 4 : 0)));
+          l.setAttribute("x2", String(part.at[0])); l.setAttribute("y2", String(part.at[1] - 18));
+          c.setAttribute("cx", String(part.pt[0])); c.setAttribute("cy", String(part.pt[1]));
+          tx.setAttribute("x", String(part.at[0])); tx.setAttribute("y", String(part.at[1]));
+        }
         line.classList.remove("lp-redraw"); void line.getBoundingClientRect(); line.classList.add("lp-redraw");
         set("n", s.n); set("od", s.od); set("tpi", s.tpi ?? "–"); set("p", `${fmt(s.p)} mm${s.pd ? "*" : ""}`); set("a", `${s.a}°`);
       }),

@@ -216,11 +216,14 @@ $defs:
         items:
           type: object
           additionalProperties: false
-          required: [title]
+          anyOf: [{ required: [title] }, { required: [ref] }]
           properties:
-            title:   { type: string }
-            edition: { type: string }
-            url:     { type: string }
+            ref:      { type: string, description: "Id of a source in sources.yaml" }
+            pages:    { type: string, description: "Pages or tables used, e.g. 'pp. 13-14'" }
+            supports: { type: string, description: "What this source confirms on this page, in plain words" }
+            title:    { type: string }
+            edition:  { type: string }
+            url:      { type: string }
       unverified_fields:
         type: array
         items: { type: string }

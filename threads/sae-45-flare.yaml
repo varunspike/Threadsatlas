@@ -8,6 +8,7 @@ core:
   angle_deg: 60
   standards:
     - { designation: SAE J512, body: SAE, note: "Automotive tube fittings" }
+    - { designation: SAE J513, body: SAE, note: "Refrigeration tube fittings" }
   regions: [Global, especially refrigeration and HVAC]
   industries: [Refrigeration and HVAC, LPG and gas appliances, Automotive fuel and brake lines (some), Instrumentation (low pressure)]
   sizes:
@@ -27,6 +28,9 @@ core:
     - thread: jis-30-flare
       severity: critical
       reason: "Different seat angle and thread series."
+    - thread: sae-inverted-flare
+      severity: critical
+      reason: "Also a 45 deg (or 42 deg) seat, but the male nut goes into the body and the flare is inverted. Seats and nuts are not interchangeable."
 modules:
   connection:
     seal_mechanism: "The flared tube end is clamped between the 45° male nose and the flare nut."
@@ -50,4 +54,5 @@ meta:
   reviewer: "Varun"
   sources:
     - { title: "SAE J512 Automotive Tube Fittings", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 15, 16, 33", supports: "UNF thread (ASME B1.1) and its diameters; male 45 deg cone seals against a gland or flared tube; SAE J512 and J513" }
   unverified_fields: []

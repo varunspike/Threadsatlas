@@ -137,9 +137,11 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 @media (max-width: 24rem) { .rd-gh { display: none; } }
 @media (max-width: 21rem) { .rd-head-in { gap: 0.5rem; } .rd-brand .brand-name { font-size: 1.15rem; } .rd-iconbtn { min-width: 2.3rem; min-height: 2.3rem; } }
 
-/* 150% text on a phone: the header wraps to two rows instead of scrolling sideways */
+/* 130-150% text on a phone: keep one row; the brand shows its mark only (name stays for screen readers) */
 @media (max-width: 34rem) {
-  html[data-textsize="3"] .rd-head-in, html[data-textsize="2"] .rd-head-in { flex-wrap: wrap; height: auto; padding-block: 0.4rem; row-gap: 0.3rem; }
+  html[data-textsize="3"] .rd-head-in, html[data-textsize="2"] .rd-head-in { gap: 0.5rem; }
+  html[data-textsize="3"] .rd-brand .brand-name, html[data-textsize="2"] .rd-brand .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html[data-textsize="3"] .rd-actions, html[data-textsize="2"] .rd-actions { margin-left: auto; }
 }
 
 /* filled drawing-blue surfaces: in dark the line colour is light, so fills use a deeper blue */
@@ -149,5 +151,8 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 .lp-guide { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .7; }
 .lp-arc { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .lp-ang { font: 600 24px/1 var(--serif); fill: var(--ink); }
-.lp-crest { font: 500 18px/1 var(--sans); fill: var(--muted); }
+.lp-crest { font: 600 20px/1 var(--sans); fill: var(--ink); }
+.lp-part line { stroke: var(--line); stroke-width: 1.4; }
+.lp-part circle { fill: var(--line); stroke: var(--paper); stroke-width: 2; }
+.lp-part text { font: 600 20px/1 var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .lp-credit { font: 500 14px/1 var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }

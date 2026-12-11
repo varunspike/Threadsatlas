@@ -1,7 +1,7 @@
 core:
   slug: bspt
   name: BSPT (British Standard Pipe Taper)
-  aliases: [R thread (male taper), Rc (female taper), Rp (female parallel for R male), ISO 7-1, EN 10226-1]
+  aliases: [R thread (male taper), Rc (female taper), Rp (female parallel for R male), ISO 7-1, EN 10226-1, JIS PT, JIS R / Rc]
   summary: Tapered 55 deg pipe thread; seals on the thread flanks with sealant. The common look-alike of NPT.
   family: pipe
   geometry: tapered
@@ -10,6 +10,8 @@ core:
   standards:
     - { designation: ISO 7-1, body: ISO, note: "Pipe threads where pressure-tight joints are made on the threads" }
     - { designation: EN 10226-1, body: CEN, note: "European equivalent; verify current part numbering" }
+    - { designation: JIS B 0203, body: JISC, note: "Japanese adoption: PT (now R / Rc) and PS (parallel internal, to take PT)" }
+    - { designation: BS 21, body: BSI, note: "Former British standard, replaced by BS EN 10226-1; still seen on older drawings" }
   india_equivalent: "IS 554 (adopts ISO 7-1)"
   regions: [Europe, Asia-Pacific, Middle East, Commonwealth countries, India]
   industries: [Water and plumbing, General industrial piping, Process and instrumentation, Compressed air, Oil and gas]
@@ -32,7 +34,7 @@ core:
   do_not_mate:
     - thread: npt
       severity: critical
-      reason: "55 deg vs 60 deg form. At 1/2 in and 3/4 in both are 14 TPI, so they start together and feel right, then leak. Other sizes differ in pitch."
+      reason: "55 deg vs 60 deg form. At 1/2 in and 3/4 in both are 14 TPI and the diameters differ by only 0.05 to 0.2 mm (Swagelok MS-13-77), so they start together and feel right, then leak. Other sizes differ in pitch."
     - thread: bspp
       severity: caution
       reason: "A tapered R male into a parallel G port is not the designed pair for a G port with a sealing seat. Use the matching G male with its washer or O-ring."
@@ -44,9 +46,9 @@ modules:
     taper: { ratio: "1:16 on diameter", half_angle_deg: 1.79 }
     seals_on: "Thread flanks wedging together, with sealant filling the gaps"
     sealant:
-      - { type: PTFE tape, note: "Male thread only, leave the first thread bare, wrap in the tightening direction." }
+      - { type: PTFE tape, note: "Male thread only. Leave the first one or two threads bare and wrap clockwise seen from the pipe end, 1-1/2 to 2 turns (Parker Catalog 4300, p. R7)." }
       - { type: Anaerobic pipe sealant, note: "Check the rating for the medium, pressure and temperature." }
-    makeup: "Hand-tight, then tighten with a spanner as the fitting maker specifies. Do not back off to align."
+    makeup: "Finger tight, then the turns the fitting maker gives. Parker's figures for steel, stainless and brass: 2 to 3 turns from finger tight for R1/8 to R3/4, 1-1/2 to 2-1/2 turns for R1 to R2, with about 3-1/2 to 6 threads engaged (Catalog 4300, Table R5). Do not back off to align."
     media_cautions:
       - "Oxygen, gas, high-purity and aggressive media: use only sealants rated for that service."
       - "Potable water: use sealants approved for drinking water in your region."
@@ -57,11 +59,16 @@ extras:
     - "At 1/2 in and 3/4 in, a pitch gauge alone cannot separate BSPT from NPT; check the flank angle and the marking."
   notes:
     - "Marking on fittings: R = male taper, Rc = female taper, Rp = female parallel used with R male."
+    - "Japanese drawings may still say PT (taper) or PS (parallel internal for PT); these are interchangeable with R / Rc and Rp and are being renamed (Parker Catalog 4300, p. U5)."
+    - "DIN 3852-2 has a form C stud end with an R taper thread that seals on the thread (Swagelok MS-13-77, p. 26); it needs a tapered port, not a flat-face G port."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
     - { title: "ISO 7-1 Pipe threads where pressure-tight joints are made on the threads" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 13, 14, 26", supports: "Male diameters at every size from R1/8 to R2 (match the table to 0.01 mm); TPI; 55 deg angle and 1 deg 47 min taper; seals on the thread with sealant; JIS R / Rc and DIN 3852-2 form C use this thread" }
+    - { ref: parker-4300-u, pages: "p. U5", supports: "Standards (ISO 7-1, formerly BS 21); JIS PT interchangeable with BSPT" }
+    - { ref: parker-4300-r, pages: "p. R7, Table R5", supports: "Make-up turns from finger tight by size; tape advice" }
     - { title: "IS 554 Pipe threads where pressure-tight joints are made on the threads (verify edition)" }
   unverified_fields: []

@@ -8,7 +8,7 @@ core:
   angle_deg: 60
   crest_root: Flat (truncated) crests and roots
   standards:
-    - { designation: ASME B1.20.1, body: ASME, note: "Covers NPT and the straight pipe threads including NPSM" }
+    - { designation: ASME B1.20.1, body: ASME, note: "Covers NPT and the straight pipe threads including NPSM; formerly ANSI B1.20.1" }
   regions: [North America, imported US-origin equipment]
   industries: [Hydraulic swivel fittings, Hose ends, Instrumentation, General industrial]
   sizes:
@@ -17,13 +17,17 @@ core:
     - { designation: 3/8-18 NPSM, major_dia_in: 0.662, tpi: 18 }
     - { designation: 1/2-14 NPSM, major_dia_in: 0.824, tpi: 14 }
     - { designation: 3/4-14 NPSM, major_dia_in: 1.035, tpi: 14 }
-    - { designation: 1-11.5 NPSM, major_dia_in: 1.293, tpi: 11.5, note: "Major diameters are nominal external values (approx.) per ASME B1.20.1" }
+    - { designation: 1-11.5 NPSM, major_dia_in: 1.293, tpi: 11.5, note: "Major diameters are maximum external values per ASME B1.20.1; Swagelok's nominal measured values are 0.003 to 0.008 in smaller" }
+    - { designation: 1-1/4-11.5 NPSM, major_dia_in: 1.632, tpi: 11.5, note: "Nominal value from Swagelok MS-13-77" }
+    - { designation: 1-1/2-11.5 NPSM, major_dia_in: 1.871, tpi: 11.5, note: "Nominal value from Swagelok MS-13-77" }
+    - { designation: 2-11.5 NPSM, major_dia_in: 2.345, tpi: 11.5, note: "Nominal value from Swagelok MS-13-77" }
   mates_with:
-    - { thread: npsm, fit_note: "NPSM swivel nut on an NPSM male with the matching seat (commonly a 30 deg cone) or gasket." }
+    - { thread: npsm, fit_note: "NPSM swivel nut on an NPSM male with the matching 60 deg cone seat (30 deg from the centreline) or gasket." }
+    - { thread: nptf, fit_note: "An NPSM swivel nut fits freely over an NPTF (or NPT) male pipe end, and the joint seals on a 60 deg cone, so the male end must have the cone chamfer. Not every male pipe end has one (Parker Catalog 4300, pp. U4, R9)." }
   do_not_mate:
     - thread: npt
       severity: critical
-      reason: "Same TPI as NPT at each size, so an NPT male will start in an NPSM nut. NPSM is parallel and does not seal on the thread; the joint leaks or relies on a seat that is not there."
+      reason: "Same TPI as NPT at each size. An NPSM male in an NPT port, or an NPT male without the 60 deg cone chamfer in an NPSM swivel, starts easily but nothing seals. NPSM is parallel and never seals on the thread."
     - thread: bspp
       severity: caution
       reason: "55 deg vs 60 deg form; pitch differs at most sizes."
@@ -33,16 +37,20 @@ core:
 modules:
   parallel_seal:
     seal_type: [other]
-    seat_note: "Sealed by a seat (commonly a 30 deg cone on swivel adapters) or a gasket, not by the thread."
+    seat_note: "Sealed by a seat or a gasket, not by the thread. On swivel adapters the male has a 60 deg cone (30 deg from the centreline) that seats against a captured gland in the nut (Swagelok MS-13-77, p. 50)."
     torque_note: "Use the fitting maker's value."
 extras:
   identification:
     - "Pitch gauge reads the same as NPT. Check for taper: NPSM shows no change in diameter along the thread."
     - "Look for a cone seat or gasket face on the male end."
+    - "If a 60 deg cone joint leaks with the nut tight, check the male end has a proper chamfer and that the nut and adapter are to the same design (Parker Catalog 4300, p. R9)."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
     - { title: "ASME B1.20.1 Pipe Threads, General Purpose (Inch)", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 17, 19, 20, 50", supports: "TPI at every size; diameters within 1 % of the table; sizes 1-1/4 to 2 in; seals with a 60 deg cone against a captured gland" }
+    - { ref: parker-4300-u, pages: "p. U4", supports: "Standard; NPSM fits freely over NPTF and is used in swivel nuts" }
+    - { ref: parker-4300-r, pages: "p. R9", supports: "60 deg cone troubleshooting: male pipe end needs a chamfer; nut and adapter must match" }
   unverified_fields: []

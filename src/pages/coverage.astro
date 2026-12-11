@@ -71,7 +71,7 @@ const pct = (g) => Math.round((g.done.length / (g.done.length + g.todo.length)) 
     </div>
     <ul class="cov-notes">
       {planned.map((p) => (
-        <li><strong>{p.name}</strong> <span class="muted">{FAMILY_LABELS[p.family]}</span><span class="mate-note">{p.note}</span></li>
+        <li><strong>{p.name}</strong> <span class="muted">{FAMILY_LABELS[p.family]}</span><span class="mate-note">{p.note}. {p.basis === "research notes only" || !p.basis ? "From the research notes only; needs a published source." : <>Can be built from <a href={`/sources/#${p.basis}`}>a listed source</a>.</>}</span></li>
       ))}
     </ul>
   </section>

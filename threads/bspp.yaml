@@ -1,7 +1,7 @@
 core:
   slug: bspp
   name: BSPP (British Standard Pipe Parallel)
-  aliases: [G thread, Straight BSP, ISO 228-1]
+  aliases: [G thread, Straight BSP, ISO 228-1, JIS PF]
   summary: Parallel 55 deg pipe thread; the thread only holds the joint, the seal is made on a washer, O-ring or face.
   family: pipe
   geometry: parallel
@@ -9,6 +9,8 @@ core:
   crest_root: Rounded (Whitworth form)
   standards:
     - { designation: ISO 228-1, body: ISO }
+    - { designation: JIS B 0202, body: JISC, note: "Japanese adoption: PF, now written G" }
+    - { designation: BS 2779, body: BSI, note: "Former British standard, replaced by BS EN ISO 228-1" }
   india_equivalent: "IS 2643 (Parts 1 to 3)"
   regions: [Europe, Asia-Pacific, Commonwealth countries, India]
   industries: [Hydraulics, Pneumatics, Plumbing fittings, Instrumentation ports, Water and irrigation]
@@ -27,6 +29,9 @@ core:
     - { designation: G4, major_dia_mm: 113.03, tpi: 11 }
   mates_with:
     - { thread: bspp, fit_note: "G male into G female, sealed by a bonded washer, O-ring or sealing face." }
+    - { thread: din-3852-2, fit_note: "G port with a flat spot face (ISO 1179 / DIN 3852-2); the stud seals with a washer, cutting edge or elastomer ring." }
+    - { thread: jis-30-flare, fit_note: "G (PF) thread with a 30 deg seat on Japanese hydraulic fittings; the seat seals." }
+    - { thread: en-837-gauge, fit_note: "G1/4 B and G1/2 B gauge stems, sealed by a gasket." }
   do_not_mate:
     - thread: npt
       severity: critical
@@ -34,25 +39,34 @@ core:
     - thread: bspt
       severity: caution
       reason: "Taper male into a parallel G female is not the designed sealing pair; seal depends on sealant and is unreliable under pressure."
-    - thread: metric-fine
+    - thread: "Metric parallel thread"
       severity: caution
       reason: "Different pitch and form."
+    - thread: npsm
+      severity: caution
+      reason: "At 1/2 and 3/4 in both are 14 TPI and close in diameter (1/2 in: 20.96 mm G against 20.78 mm NPSM, Swagelok MS-13-77), but 55 deg against 60 deg. A pitch gauge marked W (Whitworth) or U (Unified) tells them apart."
 modules:
   parallel_seal:
     seal_type: [bonded_washer, o_ring, copper_washer]
-    seat_note: "Seal is made on the face or port seat, not on the thread flanks."
+    seat_note: "Seal is made on the face or port seat, not on the thread flanks. Swagelok lists G-thread end connections sealed by a gasket on a flat face (DIN 3852-2 A and B), a gasket in a counterbore (EN 837 gauges), an O-ring in a port chamfer (BS 5380), and a 60 deg cone against a captured gland (BSP swivel, BS 5200; JIS 30 deg)."
     torque_note: "Depends on size, material and seal type; use the fitting maker's value."
     port_note: "Check that the port has a machined seat suited to the seal type."
 extras:
   notes:
     - "G threads are also called BSPP; the G designation is in ISO 228-1."
+    - "External G threads come in two tolerance classes, A (closer) and B; gauge stems are often marked G1/2 B."
+    - "Japanese drawings may still say PF; it is interchangeable with G and is being renamed (Parker Catalog 4300, p. U5)."
+    - "Some catalogues group Rp with G. They are not the same: Rp is the parallel female of ISO 7-1 and seals on the thread with an R male; G does not seal on the thread."
   identification:
     - "Measure TPI with a pitch gauge. Parallel threads show no change in diameter along their length."
+    - "Nominal male diameters (Swagelok MS-13-77): G1/4 13.16 mm, G1/2 20.96 mm, G3/4 26.44 mm, G1 33.25 mm."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
     - { title: "ISO 228-1 Pipe threads where pressure-tight joints are not made on the threads" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 18, 36 to 42", supports: "Male diameters G1/8 to G2 (match the table to 0.01 mm); TPI; 55 deg angle; the end connections that use G threads and how each seals" }
+    - { ref: parker-4300-u, pages: "p. U5", supports: "Standards (ISO 228-1, formerly BS 2779); JIS PF interchangeable with BSPP" }
     - { title: "IS 2643 (verify)" }
   unverified_fields: []

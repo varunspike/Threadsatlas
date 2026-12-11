@@ -1,0 +1,133 @@
+---
+// Sources: every document behind the data, what each was used for, and which
+// thread pages rely on it. Built from sources.yaml, the thread files' meta.sources
+// and core.standards, so it can never drift from the pages.
+import Base from "../layouts/Base.astro";
+import Share from "../components/Share.astro";
+import { SOURCES, KIND_LABELS, citations, standardsIndex, threadCoverage } from "../lib/sources.js";
+import { getSource } from "../lib/sources.js";
+
+const REPO = "https://github.com/varunspike/Threadatlas";
+const docs = SOURCES.map((s) => ({ ...s, cites: citations(s.id) }));
+const stds = standardsIndex();
+const cover = threadCoverage();
+const noDoc = cover.filter((c) => c.refs.length === 0);
+const dmy = (d) => (d ? d.split("-").reverse().join("/") : "");
+const short = (id) => {
+  const s = getSource(id);
+  return `${s.publisher.split(",")[0]} ${s.edition.split(",")[0]}`;
+};
+---
+<Base title="Sources" description="Every document behind ThreadAtlas: the standards each page names, the published guides used to check the values, the pages used and the thread pages that rely on each.">
+  <header class="sheet-head">
+    <h1 class="display thread-title">Sources</h1>
+    <p class="lead">Every document behind the data on ThreadAtlas, what we used it for, and which pages rely on it. Thread data goes into real pipework, so you should be able to check where each value came from.</p>
+    <div class="share-row"><Share text={"Where ThreadAtlas gets its thread data"} /></div>
+  </header>
+
+  <section class="band src" aria-labelledby="src-how">
+    <h2 id="src-how">How we use sources</h2>
+    <ul class="src-rules">
+      <li><strong>Standards are the authority.</strong> Each thread page names the standards that define it. We cite them; we do not reproduce their text or tables. Where a page says “Edition not yet recorded”, the edition is still to be added.</li>
+      <li><strong>Published guides are the check.</strong> Values on the pages have been compared with the published guides below. Each thread page lists the guide, the pages used and what it confirms. Where a guide and a page disagreed, the page was corrected and the guide is cited for the change.</li>
+      <li><strong>Values, not copies.</strong> We give values in our own words and point to the page they came from. Supplier values are nominal; a real part can differ within its tolerance.</li>
+      <li><strong>Research notes are not sources.</strong> Our research notes set the scope and the list of pages still to write. No number on a thread page comes from them.</li>
+      <li><strong>Unchecked values say so.</strong> Anything not yet confirmed shows “Not yet verified” on its page. Draft pages are marked Draft until a named reviewer checks them.</li>
+    </ul>
+  </section>
+
+  <section class="band src" aria-labelledby="src-docs">
+    <h2 id="src-docs">Documents</h2>
+    <ol class="src-docs">
+      {docs.map((d) => (
+        <li id={d.id} class="src-doc">
+          <p class="src-kind">{KIND_LABELS[d.kind]}</p>
+          <h3>{d.url ? <a href={d.url} rel="noopener">{d.title}</a> : d.title}</h3>
+          <p class="src-meta">{d.publisher}{d.edition && ` · ${d.edition}`}{d.accessed && ` · used ${dmy(d.accessed)}`}</p>
+          <dl class="src-dl">
+            <dt>Used for</dt><dd>{d.used_for}</dd>
+            {d.caveat && (<><dt>Keep in mind</dt><dd>{d.caveat}</dd></>)}
+          </dl>
+          {d.cites.length > 0 && (
+            <details class="src-cites">
+              <summary>Cited on {d.cites.length} thread {d.cites.length === 1 ? "page" : "pages"}</summary>
+              <table class="src-table">
+                <thead><tr><th scope="col">Thread</th><th scope="col">Pages</th><th scope="col">What it confirms</th></tr></thead>
+                <tbody>
+                  {d.cites.map((c) => (
+                    <tr><th scope="row"><a href={`/threads/${c.slug}/`}>{c.name}</a></th><td>{c.pages}</td><td>{c.supports}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          )}
+          {d.kind === "research_notes" && <p class="src-note">Read the notes on <a href={d.url} rel="noopener">GitHub</a>. Items marked ⚠ there are uncertain.</p>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="band src" aria-labelledby="src-pages">
+    <h2 id="src-pages">Each thread page and its checks</h2>
+    <p>Which published guides each page has been checked against, beyond the standards it names.</p>
+    <div class="src-scroll" data-lenis-prevent>
+      <table class="src-table src-wide">
+        <thead><tr><th scope="col">Thread</th><th scope="col">Status</th><th scope="col">Checked against</th></tr></thead>
+        <tbody>
+          {cover.map((c) => (
+            <tr>
+              <th scope="row"><a href={`/threads/${c.slug}/#tb-title`}>{c.name}</a></th>
+              <td>{c.status === "draft" ? "Draft" : "Reviewed"}{c.unverified.length > 0 && `, ${c.unverified.length} item${c.unverified.length > 1 ? "s" : ""} not yet verified`}</td>
+              <td>{c.refs.length ? c.refs.map((r, i) => <>{i > 0 && "; "}<a href={`#${r}`}>{short(r)}</a></>) : <span class="unverified">Standards and owner review only</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {noDoc.length > 0 && <p class="src-note">{noDoc.length} {noDoc.length === 1 ? "page has" : "pages have"} not yet been checked against a published guide. Their values rest on the standards named and the owner's review. If you can check one, <a href="/contribute/">please help</a>.</p>}
+  </section>
+
+  <section class="band src" aria-labelledby="src-std">
+    <h2 id="src-std">Standards named on the thread pages</h2>
+    <p>We name these so you can check them. Buy or borrow the current edition from the standards body (ISO, ASME, SAE, CEN, DIN, BSI, JISC, BIS) before relying on a value for design or purchase.</p>
+    <div class="src-scroll" data-lenis-prevent>
+      <table class="src-table src-wide">
+        <thead><tr><th scope="col">Standard</th><th scope="col">Body</th><th scope="col">Named on</th></tr></thead>
+        <tbody>
+          {stds.map((s) => (
+            <tr><th scope="row">{s.designation}</th><td>{s.body ?? ""}</td><td>{s.threads.map((t, i) => <>{i > 0 && ", "}<a href={`/threads/${t.slug}/`}>{t.name}</a></>)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band src" aria-labelledby="src-help">
+    <h2 id="src-help">Found a mistake or a better source?</h2>
+    <p>Tell us the page, the value and the document (with its edition and page): <a href={`${REPO}/issues/new?template=data-correction.md`} rel="noopener">report a correction</a>. The register of sources is <a href={`${REPO}/blob/main/sources.yaml`} rel="noopener">sources.yaml</a> in the repository; each thread file lists its own sources under <code>meta.sources</code>.</p>
+  </section>
+</Base>
+
+<style>
+  .src h2 { margin: 0 0 1.2rem; font-family: var(--serif); font-weight: 500; font-size: 1.9rem; letter-spacing: -0.015em; }
+  .src > p { max-width: 46rem; color: var(--ink-2); }
+  .src-rules { margin: 0; padding-left: 1.2rem; max-width: 46rem; display: grid; gap: 0.7rem; }
+  .src-docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+  .src-doc { padding: 1.3rem; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 0.9rem; scroll-margin-top: 6rem; }
+  .src-doc:target { border-color: var(--line); box-shadow: 0 0 0 2px var(--line); }
+  .src-doc h3 { margin: 0.2rem 0 0.3rem; font-size: 1.2rem; line-height: 1.3; }
+  .src-kind { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+  .src-meta { margin: 0 0 0.8rem; color: var(--ink-2); font-size: 0.95rem; }
+  .src-dl { margin: 0; display: grid; gap: 0.3rem 1rem; grid-template-columns: minmax(0, 1fr); }
+  .src-dl dt { font-weight: 600; }
+  .src-dl dd { margin: 0 0 0.5rem; max-width: 46rem; }
+  .src-cites { margin-top: 0.6rem; overflow-x: auto; max-width: 100%; }
+  .src-cites summary { cursor: pointer; font-weight: 600; color: var(--line); }
+  .src-scroll { overflow-x: auto; max-width: 100%; }
+  .src-table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.95rem; }
+  .src-table th, .src-table td { text-align: left; vertical-align: top; padding: 0.55rem 0.7rem 0.55rem 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .src-table thead th { font-weight: 600; color: var(--ink-2); }
+  .src-table tbody th { font-weight: 600; min-width: 7rem; }
+  .src-note { font-size: 0.95rem; color: var(--ink-2); }
+  .src code { font-size: 0.92em; background: var(--line-wash); padding: 0.05em 0.3em; border-radius: 0.25em; }
+</style>

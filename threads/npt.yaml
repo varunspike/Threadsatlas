@@ -8,7 +8,7 @@ core:
   angle_deg: 60
   crest_root: Flat (truncated) crests and roots
   standards:
-    - { designation: ASME B1.20.1, body: ASME, note: "Formerly ANSI B1.20.1" }
+    - { designation: ASME B1.20.1, body: ASME, note: "Formerly ANSI B1.20.1; older catalogues also cite FED-STD-H28/7" }
   india_equivalent: "None. India's pipe thread standard IS 554 adopts ISO 7-1 (BSPT)."
   regions: [North America, imported US-origin equipment in India]
   industries: [Process and instrumentation, Oil and gas, Chemical, Compressed air, General industrial piping]
@@ -32,24 +32,24 @@ core:
   do_not_mate:
     - thread: bspt
       severity: critical
-      reason: "55 deg vs 60 deg and different pitch at several sizes. At 1/2 in and 3/4 in the pitch matches (14 TPI), so it threads together and looks right but leaks."
+      reason: "55 deg vs 60 deg and different pitch at several sizes. At 1/2 in and 3/4 in the pitch matches (14 TPI) and the diameters are almost the same (3/4 in: 26.49 mm NPT against 26.44 mm BSPT, Swagelok MS-13-77), so it threads together and looks right but leaks. Swagelok notes these two sizes may need an optical comparator to tell apart."
     - thread: bspp
       severity: critical
       reason: "Parallel 55 deg thread that seals on a washer or O-ring, not on the thread."
     - thread: npsm
       severity: critical
-      reason: "Same 60 deg form and same TPI, so it threads in, but NPSM is parallel and does not seal on the thread; the joint leaks."
-    - thread: metric-fine
+      reason: "Same 60 deg form and same TPI, so it threads in, but NPSM is parallel and does not seal on the thread; the joint leaks. The one designed pairing is an NPSM swivel nut on a male pipe end with a 60 deg cone seat (see the NPSM page)."
+    - thread: "Metric parallel thread"
       severity: caution
-      reason: "Different pitch and form; will cross-thread."
+      reason: "Different pitch and no taper; will cross-thread."
 modules:
   pipe_sealing:
     taper: { ratio: "1:16 on diameter", half_angle_deg: 1.79 }
     seals_on: "Thread flanks wedging together, with sealant filling the gaps"
     sealant:
-      - { type: PTFE tape, note: "Male thread only, leave first thread bare, wrap in the tightening direction." }
+      - { type: PTFE tape, note: "Male thread only. Leave the first one or two threads bare and wrap clockwise seen from the pipe end, 1-1/2 to 2 turns; more than two turns can distort or crack the port (Parker Catalog 4300, p. R7)." }
       - { type: Anaerobic pipe sealant, note: "Liquid or paste; check rating for the medium." }
-    makeup: "Hand-tight first: ASME B1.20.1 sets a hand-tight engagement (L1) of about 4 to 5 turns for 1/8 to 1 in. Then wrench make-up (L3) of about 3 more turns. Fitting makers' torque or turns-past-finger-tight values take priority, especially for stainless, plastic and large sizes."
+    makeup: "Hand-tight first: ASME B1.20.1 sets a hand-tight engagement (L1) of about 4 to 5 turns for 1/8 to 1 in. Then wrench make-up (L3) of about 3 more turns. Parker gives tapered pipe fittings a make-up in turns from finger tight rather than a torque, and expects about 3-1/2 to 6 threads engaged in total; more or fewer points to wrong tightening or out-of-tolerance threads (Catalog 4300, p. R7). The fitting maker's turns or torque take priority, especially for stainless, plastic and large sizes."
     media_cautions:
       - "Oxygen, gas, high-purity and aggressive media: use only sealants rated for that service."
       - "Plastic fittings: avoid hard compounds and over-tightening (stress cracking)."
@@ -60,6 +60,7 @@ extras:
     - "Do not back off a tapered thread to align a fitting; it can leak."
     - "Re-using a tapered thread is less reliable after the first make-up."
   identification:
+    - "Measure the crest diameter at the 4th or 5th thread from the end (Swagelok MS-13-77). Nominal male values: 1/4 in 13.54 mm, 1/2 in 21.14 mm, 3/4 in 26.49 mm. The table above gives the pipe OD, which is slightly larger."
     - "Measure OD at start and end of the thread; it should change by about 1/16 in per inch."
     - "Check TPI with a pitch gauge against the size table."
 meta:
@@ -69,4 +70,7 @@ meta:
   sources:
     - { title: "ASME B1.20.1 Pipe Threads, General Purpose (Inch)", edition: "add edition" }
     - { title: "ISO 7-1 / IS 554 (BSPT comparison)" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 13, 14, 24", supports: "TPI at every size; 60 deg angle; 1 deg 47 min taper; seals on the thread with sealant; nominal measured diameters (pipe OD in the table is within 1 % of them); NPT and BSPT almost identical at 1/2 and 3/4 in" }
+    - { ref: parker-4300-u, pages: "p. U4", supports: "Standard (ASME B1.20.1, formerly ANSI B1.20.1)" }
+    - { ref: parker-4300-r, pages: "pp. R6, R7, R9", supports: "Tape and sealant advice, never back off to align, 3-1/2 to 6 threads engaged, mixed BSPT and NPT as a cause of leaks" }
   unverified_fields: []
