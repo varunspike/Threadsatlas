@@ -149,5 +149,8 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 .lp-guide { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; opacity: .7; }
 .lp-arc { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 .lp-ang { font: 600 24px/1 var(--serif); fill: var(--ink); }
-.lp-crest { font: 500 18px/1 var(--sans); fill: var(--muted); }
+.lp-crest { font: 600 20px/1 var(--sans); fill: var(--ink); }
+.lp-part line { stroke: var(--line); stroke-width: 1.4; }
+.lp-part circle { fill: var(--line); stroke: var(--paper); stroke-width: 2; }
+.lp-part text { font: 600 20px/1 var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .lp-credit { font: 500 14px/1 var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }

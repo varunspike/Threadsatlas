@@ -1,0 +1,155 @@
+---
+// Floating "i" on thread pages: hover, focus or tap it to see the names of the
+// parts of a thread, with a labelled drawing (ThreadAtlas's own, drawn here).
+// The ring pulses and a dash runs round its edge so it is easy to find; both stop
+// under reduced motion. Optional `thread` adds a line about this page's thread.
+import { profileEdge, angleArc, flankLines } from "../lib/drawing.js";
+
+const { thread } = Astro.props;
+const c = thread?.core;
+
+// Drawing: the top edge of a male thread above its axis, 60° form.
+const W = 360, P = 64, A = 60, x0 = 34, right = 250;
+const e = profileEdge({ x0, teeth: Math.ceil((right - x0) / P), pitch: P, angle: A, rootY: 110, rounded: false, flat: 1 / 8 });
+const crests = e.apexes.crest, roots = e.apexes.root, sharp = e.apexes.sharpRoot;
+const crestY = crests[0][1], rootY = roots[0][1], pitchY = (crestY + rootY) / 2;
+const axisY = 200, floor = 176;
+const xEnd = x0 + Math.ceil((right - x0) / P) * P;
+const body = `${e.d} L ${xEnd} ${floor} L ${x0} ${floor} Z`;
+const [c1, c2] = [crests[1], crests[2]];
+const ra = sharp[3] ?? sharp[sharp.length - 2];
+const H = P / (2 * Math.tan(Math.PI / 6));
+const arc = angleArc(ra[0], ra[1], A, 24);
+const guides = flankLines(ra[0], ra[1], A, H + 6);
+const rt = roots[2];
+const fl = [(roots[1][0] + crests[1][0]) / 2, (roots[1][1] + crests[1][1]) / 2];
+const terms = [
+  ["Crest", "The top of the thread: the outermost surface of a male thread."],
+  ["Root", "The bottom of the groove between two threads."],
+  ["Flank", "The straight side that joins a crest to a root. The two flanks of a groove meet at the thread angle."],
+  ["Pitch (P)", "Distance from one crest to the next, in mm. Inch threads are given as threads per inch (TPI); pitch = 25.4 ÷ TPI."],
+  ["Thread angle", "The included angle between two flanks: 60° for NPT, unified and metric threads, 55° for BSP (Whitworth form)."],
+  ["Major diameter", "The outside diameter, measured over the crests of a male thread."],
+  ["Minor diameter", "The smallest diameter, measured at the roots of a male thread."],
+  ["Pitch diameter", "The diameter where the ridge and the groove are the same width. Thread gauges check this one."],
+  ["Thread depth", "Crest to root, measured square to the axis."],
+  ["Tapered or parallel", "A tapered thread gets smaller toward its end (1:16 on diameter for NPT and BSPT); a parallel thread keeps one diameter."],
+  ["Male and female", "Male is the external thread (on the outside of a part); female is the internal thread (in a port or nut)."],
+];
+---
+<div class="tt" data-tt>
+  <button type="button" class="tt-btn" aria-expanded="false" aria-controls="tt-card" data-tt-btn>
+    <svg class="tt-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" /></svg>
+    <span class="tt-i" aria-hidden="true">i</span>
+    <span class="sr-only">Thread terms explained</span>
+  </button>
+  <div class="tt-card" id="tt-card" role="dialog" aria-label="Thread terms" hidden data-tt-card data-lenis-prevent>
+    <p class="tt-h">Thread terms</p>
+    {c && <p class="tt-this">This page: {c.name.split(" (")[0]}, {c.angle_deg}° thread angle, {c.geometry === "tapered" ? "tapered" : "parallel"}.</p>}
+    <svg class="tt-fig" viewBox={`0 0 ${W} 210`} role="img" aria-label="Side view of a male thread with crest, root, flank, pitch, thread angle and the three diameters labelled">
+      <defs>
+        <pattern id="tt-h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="tt-hatch" /></pattern>
+        <marker id="tt-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" class="tt-head" /></marker>
+      </defs>
+      <path d={body} fill="url(#tt-h)" class="tt-body" />
+      <path d={e.d} class="tt-edge" />
+      <line x1={x0 - 6} y1={crestY} x2={W - 2} y2={crestY} class="tt-ref" />
+      <line x1={x0 - 6} y1={pitchY} x2={W - 2} y2={pitchY} class="tt-ref tt-pd" />
+      <line x1={x0 - 6} y1={rootY} x2={W - 2} y2={rootY} class="tt-ref" />
+      <text x={W - 2} y={crestY - 5} text-anchor="end" class="tt-lab">Major diameter</text>
+      <text x={W - 2} y={pitchY - 5} text-anchor="end" class="tt-lab">Pitch diameter</text>
+      <text x={W - 2} y={rootY + 15} text-anchor="end" class="tt-lab">Minor diameter</text>
+      <line x1="4" y1={axisY} x2={W - 2} y2={axisY} class="tt-axis" />
+      <text x={W - 2} y={axisY - 6} text-anchor="end" class="tt-lab tt-muted">Axis</text>
+      <line x1={right + 10} y1={axisY} x2={right + 10} y2={crestY + 2} class="tt-dim" marker-end="url(#tt-a)" />
+      <line x1={right + 22} y1={axisY} x2={right + 22} y2={rootY + 2} class="tt-dim tt-thin" marker-end="url(#tt-a)" />
+      <line x1={x0 - 14} y1={crestY} x2={x0 - 14} y2={rootY} class="tt-dim" marker-start="url(#tt-a)" marker-end="url(#tt-a)" />
+      <text x={x0 - 20} y={pitchY} text-anchor="middle" class="tt-lab tt-small" transform={`rotate(-90 ${x0 - 20} ${pitchY})`} dy="-2">Depth</text>
+      <line x1={c1[0]} y1={crestY - 6} x2={c1[0]} y2="22" class="tt-ext" />
+      <line x1={c2[0]} y1={crestY - 6} x2={c2[0]} y2="22" class="tt-ext" />
+      <line x1={c1[0]} y1="26" x2={c2[0]} y2="26" class="tt-dim" marker-start="url(#tt-a)" marker-end="url(#tt-a)" />
+      <text x={(c1[0] + c2[0]) / 2} y="18" text-anchor="middle" class="tt-lab">Pitch (P)</text>
+      <path d={guides} class="tt-guide" />
+      <path d={arc} class="tt-arc" />
+      <text x={ra[0]} y={ra[1] + 18} text-anchor="middle" class="tt-lab tt-in">Angle</text>
+      <text x={crests[0][0]} y={crestY - 8} text-anchor="middle" class="tt-lab">Crest</text>
+      <circle cx={rt[0]} cy={rt[1]} r="3" class="tt-dot" />
+      <line x1={rt[0]} y1={rt[1] + 3} x2={rt[0]} y2="150" class="tt-lead" />
+      <text x={rt[0]} y="164" text-anchor="middle" class="tt-lab tt-in">Root</text>
+      <circle cx={fl[0]} cy={fl[1]} r="3" class="tt-dot" />
+      <line x1={fl[0]} y1={fl[1]} x2={fl[0] - 12} y2="150" class="tt-lead" />
+      <text x={fl[0] - 12} y="164" text-anchor="middle" class="tt-lab tt-in">Flank</text>
+    </svg>
+    <dl class="tt-list">
+      {terms.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+    </dl>
+    <p class="tt-foot"><a href="/identify/">How to identify a thread</a> · <a href="/gauge/">On-screen gauge</a></p>
+  </div>
+</div>
+
+<style is:global>
+  .tt { position: fixed; z-index: 40; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .tt-btn { position: relative; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: var(--fill, var(--line)); color: var(--on-fill, #fff); cursor: pointer; box-shadow: 0 8px 22px -8px var(--shadow-color); animation: tt-pulse 2.4s ease-out infinite; }
+  .tt-btn:focus-visible { outline: 3px solid var(--line); outline-offset: 4px; }
+  .tt-i { font: italic 600 1.55rem/1 var(--serif); }
+  .tt-ring { position: absolute; inset: -0.3rem; width: calc(100% + 0.6rem); height: calc(100% + 0.6rem); overflow: visible; animation: tt-spin 3s linear infinite; }
+  .tt-ring circle { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 34 98; }
+  @keyframes tt-spin { to { transform: rotate(360deg); } }
+  @keyframes tt-pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--line) 55%, transparent), 0 8px 22px -8px var(--shadow-color); }
+    70% { box-shadow: 0 0 0 0.9rem color-mix(in srgb, var(--line) 0%, transparent), 0 8px 22px -8px var(--shadow-color); }
+    100% { box-shadow: 0 0 0 0 transparent, 0 8px 22px -8px var(--shadow-color); }
+  }
+  .tt.is-open .tt-btn, .tt:hover .tt-btn { animation: none; }
+  .tt.is-open .tt-ring { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .tt-btn, .tt-ring { animation: none; } }
+
+  .tt-card { position: absolute; right: 0; bottom: calc(100% + 0.7rem); width: min(26rem, calc(100vw - 2rem)); max-height: min(36rem, calc(100dvh - 11rem)); overflow-y: auto; overscroll-behavior: contain; padding: 1rem 1.1rem 0.9rem; background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 1rem; box-shadow: 0 22px 48px -18px var(--shadow-color); text-align: left; }
+  .tt-card[hidden] { display: none; }
+  .tt-h { margin: 0; font: 500 1.35rem/1.2 var(--serif); }
+  .tt-this { margin: 0.25rem 0 0; font-size: 0.9rem; color: var(--ink-2); }
+  .tt-fig { display: block; width: 100%; height: auto; margin: 0.6rem 0 0.4rem; }
+  .tt-hatch { stroke: var(--rule-strong); stroke-width: 1; }
+  .tt-body { stroke: none; }
+  .tt-edge { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; }
+  .tt-ref { stroke: var(--ink-2); stroke-width: 0.8; stroke-dasharray: 3 3; opacity: 0.7; }
+  .tt-pd { stroke-dasharray: 8 3 2 3; }
+  .tt-axis { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 12 3 2 3; }
+  .tt-dim { stroke: var(--ink); stroke-width: 1.1; }
+  .tt-head { fill: var(--ink); }
+  .tt-thin { opacity: 0.6; }
+  .tt-ext, .tt-guide { stroke: var(--ink-2); stroke-width: 0.8; fill: none; opacity: 0.7; }
+  .tt-arc { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+  .tt-dot { fill: var(--line); }
+  .tt-lead { stroke: var(--line); stroke-width: 1.1; }
+  .tt-lab { font: 600 11.5px/1 var(--sans); fill: var(--ink); }
+  .tt-in { paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+  .tt-muted { fill: var(--ink-2); font-weight: 500; }
+  .tt-small { font-size: 10.5px; }
+  .tt-list { margin: 0.2rem 0 0; display: grid; gap: 0.45rem; }
+  .tt-list div { display: grid; gap: 0.05rem; }
+  .tt-list dt { font-weight: 600; font-size: 0.95rem; }
+  .tt-list dd { margin: 0; font-size: 0.9rem; color: var(--ink-2); line-height: 1.4; }
+  .tt-foot { margin: 0.8rem 0 0; font-size: 0.9rem; }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-tt]");
+  if (box) {
+    const btn = box.querySelector<HTMLButtonElement>("[data-tt-btn]")!;
+    const card = box.querySelector<HTMLElement>("[data-tt-card]")!;
+    let pinned = false, timer = 0;
+    const show = () => { clearTimeout(timer); card.hidden = false; box.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); };
+    const hide = () => { pinned = false; card.hidden = true; box.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); };
+    const hover = matchMedia("(hover: hover)").matches;
+    if (hover) {
+      box.addEventListener("mouseenter", show);
+      box.addEventListener("mouseleave", () => { if (!pinned) timer = window.setTimeout(hide, 250); });
+    }
+    btn.addEventListener("click", () => { if (card.hidden || !pinned) { pinned = true; show(); } else hide(); });
+    btn.addEventListener("focus", () => { if (!hover) return; show(); });
+    box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget as Node) && !pinned) hide(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !card.hidden) { hide(); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!box.contains(e.target as Node) && !card.hidden) hide(); });
+  }
+</script>

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Share from "../../components/Share.astro";
 import PairItem from "../../components/PairItem.astro";
+import ThreadTerms from "../../components/ThreadTerms.astro";
 import { threads, FAMILY_LABELS, FAMILY_NOTES, pitchRange, criticalPairs, shortName } from "../../lib/threads.js";
 import { profileEdge, isRounded } from "../../lib/drawing.js";
 
@@ -93,4 +94,5 @@ const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes
     )}
   </section>
 
+  <ThreadTerms slot="after" />
 </Base>
