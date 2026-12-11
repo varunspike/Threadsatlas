@@ -23,6 +23,17 @@ import {
 
 const { thread } = Astro.props;
 const { core, modules = {}, extras = {}, meta } = thread;
+// Which pitch gauge and whether a seat gauge is needed, from the data.
+const inch = (core.sizes ?? []).some((x) => x.tpi);
+const metric = (core.sizes ?? []).some((x) => x.pitch_mm);
+const angles = new Set([core.angle_deg, ...(core.sizes ?? []).map((x) => x.angle_deg).filter(Boolean)]);
+const gaugeKinds = [
+  angles.has(55) && "a 55° Whitworth set (blades marked W, in threads per inch)",
+  angles.has(60) && inch && "a 60° Unified / American set (blades marked U or TPI)",
+  angles.has(60) && metric && "a 60° metric set (blades marked in mm)",
+].filter(Boolean);
+const pitchGauge = gaugeKinds.length ? gaugeKinds.join(", or ") : `a set matching its ${core.angle_deg}° thread angle`;
+const seatGauge = modules.connection?.seat_angle_deg !== undefined;
 const pressure = PRESSURE_FAMILIES.has(core.family);
 
 const sizes = core.sizes ?? [];
@@ -106,8 +117,8 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
 <!-- 3. Safety note -->
 <aside class:list={["safety", { "safety-strong": pressure }]} aria-label="Safety note">
   <p>
-    <strong>Confirm before you buy or install.</strong> Check the part with a pitch gauge and
-    caliper against the table on this page.
+    <strong>Confirm before you buy or install.</strong> Check the part with a thread pitch gauge
+    and a vernier caliper against the table on this page (<a href="#identify">how to measure</a>).
     {pressure && " A wrong thread on a pressure system can leak or blow out. For gas, oxygen, steam, high pressure or hazardous media, confirm the thread type and rating with the component maker."}
   </p>
 </aside>
@@ -298,14 +309,32 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
 )}
 
 <!-- 8. How to identify -->
-{extras.identification?.length > 0 && (
-  <section class="sheet" aria-labelledby="identify">
-    <h2 id="identify" class="sheet-title">How to identify it</h2>
-    <div class="sheet-body">
-      <ol class="numbered">{extras.identification.map((i) => <li>{i}</li>)}</ol>
+<section class="sheet" aria-labelledby="identify">
+  <h2 id="identify" class="sheet-title">How to identify it</h2>
+  <div class="sheet-body">
+    <div class="tools">
+      <p class="tools-h">Tools you need</p>
+      <ul class="tools-list">
+        <li>
+          <span class="tools-ic" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 26h26l6-6H10z" /><path d="M10 20l1.5-4 1.5 4 1.5-4 1.5 4 1.5-4 1.5 4 1.5-4 1.5 4 1.5-4 1.5 4" /><circle cx="31" cy="23" r="1.6" /></svg></span>
+          <div><strong>Thread pitch gauge</strong> with {pitchGauge}. Press each blade into the thread along its length; the right one sits in every groove with no light showing between blade and thread. This gives the pitch{core.sizes?.some((x) => x.tpi) ? " (threads per inch)" : ""}.</div>
+        </li>
+        <li>
+          <span class="tools-ic" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 12h34v5H3z" /><path d="M8 17v14h4V17M26 17v8h4v-8" /><path d="M14 12v-3M18 12v-2M22 12v-3M26 12v-2M30 12v-3" /></svg></span>
+          <div><strong>Vernier or digital caliper.</strong> Measure the outside diameter over the crests of a male thread (outside jaws), or across the crests of a female thread (inside jaws). {core.geometry === "tapered" ? "On a tapered thread, measure at the 4th or 5th thread from the end, then compare the two ends: the diameter changes along the thread." : "On a parallel thread the reading is the same along the whole length."} Compare the reading with the size table above.</div>
+        </li>
+        {seatGauge && (
+          <li>
+            <span class="tools-ic" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 32 L20 8 L34 32" /><path d="M12 32a10 10 0 0 1 16 0" /></svg></span>
+            <div><strong>Seat or flare angle gauge.</strong> The thread only holds this joint. Check the {core.family === "compression" ? "cone" : "seat"} angle ({modules.connection.seat_angle_deg}°) as well, because look-alikes share the same thread.</div>
+          </li>
+        )}
+      </ul>
+      <p class="tools-fine">Method as in Swagelok MS-13-77, pp. 7 to 12 (see <a href="/sources/#swagelok-ms-13-77">Sources</a>). Measure a clean, undamaged thread. For acceptance, use the plug and ring gauges named in the standard. You can also hold the part to the <a href={`/gauge/?t=${core.slug}`}>on-screen gauge</a>.</p>
     </div>
-  </section>
-)}
+    {extras.identification?.length > 0 && <ol class="numbered">{extras.identification.map((i) => <li>{i}</li>)}</ol>}
+  </div>
+</section>
 
 <!-- 9. Standards and India equivalent -->
 <section class="sheet" aria-labelledby="standards">

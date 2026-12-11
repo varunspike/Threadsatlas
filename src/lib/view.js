@@ -35,7 +35,7 @@ export function tocFor(thread) {
     modules.parallel_seal && ["sealing-par", "Sealing"],
     modules.connection && ["sealing-conn", "How it seals"],
     modules.fastener && ["fastener", "Fastener data"],
-    extras.identification?.length && ["identify", "How to identify it"],
+    ["identify", "How to identify it"],
     ["standards", "Standards"],
     ["used", "Where it is used"],
     notes && ["notes", "Cautions and notes"],
@@ -56,7 +56,7 @@ export function doors(threads, industries) {
   const familyCount = new Set(threads.map((t) => t.core.family)).size;
   return [
     { href: "/identify/", title: "Identify a thread", line: "Holding a fitting and not sure what it is? Four quick checks, then an on-screen gauge at life size.", glyph: "caliper" },
-    { href: "/industries/", title: "Threads by industry", line: `${industries.length} industries on one map, from refineries to solar plants.`, glyph: "map" },
+    { href: "/industries/", title: "Threads by industry", line: `${industries.length} industries on one map, from refineries to waterjet rigs.`, glyph: "map" },
     { href: "/threads/", title: "All threads", line: `${threads.length} threads in ${familyCount} families, each with a drawing and a do-not-mate list.`, glyph: "profile" },
   ];
 }
