@@ -7,7 +7,7 @@ core:
   geometry: parallel
   angle_deg: 60
   standards:
-    - { designation: SAE J1926, body: SAE, note: "Straight thread O-ring port" }
+    - { designation: SAE J1926-1 to -3, body: SAE, note: "Port (-1), heavy-duty stud end (-2), light-duty stud end (-3)" }
     - { designation: ISO 11926, body: ISO, note: "Ports and stud ends with UN threads and O-ring sealing" }
   regions: [North America, Global hydraulics]
   industries: [Mobile hydraulics, Industrial hydraulics, Hydraulic manifolds and valves, Power units]
@@ -20,7 +20,11 @@ core:
     - { designation: "-8", major_dia_in: 0.75,   tpi: 16, note: "3/4-16 UNF" }
     - { designation: "-10", major_dia_in: 0.875, tpi: 14, note: "7/8-14 UNF" }
     - { designation: "-12", major_dia_in: 1.0625, tpi: 12, note: "1-1/16-12 UN" }
+    - { designation: "-14", major_dia_in: 1.1875, tpi: 12, note: "1-3/16-12 UN" }
     - { designation: "-16", major_dia_in: 1.3125, tpi: 12, note: "1-5/16-12 UN" }
+    - { designation: "-20", major_dia_in: 1.625, tpi: 12, note: "1-5/8-12 UN" }
+    - { designation: "-24", major_dia_in: 1.875, tpi: 12, note: "1-7/8-12 UN" }
+    - { designation: "-32", major_dia_in: 2.5, tpi: 12, note: "2-1/2-12 UN" }
   mates_with:
     - { thread: sae-orb, fit_note: "ORB male stud with the correct O-ring (and backup washer on adjustable ends) into an SAE J1926 port." }
   do_not_mate:
@@ -47,15 +51,21 @@ modules:
       - "Port has the machined spot-face and chamfer for the O-ring."
       - "O-ring size and compound suit the fluid and temperature."
       - "Adjustable (elbow/tee) ends: lock-nut and backup washer set correctly."
+      - "Torque from the fitting maker's table. Parker's values are for plated steel in steel ports; they advise the top of the range for stainless and about 35 % less for brass and aluminium (Catalog 4300, Table R1)."
 extras:
   identification:
     - "Male end: look for the O-ring under the thread; straight thread, no taper."
     - "Port: flat spot-face with a small chamfer at the thread start."
+  notes:
+    - "Adjustable ends: back the lock-nut off fully, screw in until the backup washer touches the port face, unscrew to line up (never more than one full turn), then hold the body and tighten the lock-nut. Check the O-ring is not pinched and the washer sits flat (Parker Catalog 4300, p. R4)."
+    - "Sizes and threads follow the dash number in sixteenths of an inch of tube OD; the same dash number on a JIC fitting uses the same thread, which is why a JIC male screws into an ORB port."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
     - { title: "SAE J1926 Connections for General Use and Fluid Power - Ports and Stud Ends with ASME B1.1 Threads and O-Ring Sealing", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 15, 16, 31", supports: "UN/UNF thread (ASME B1.1); O-ring compressed into the female taper; SAE J1926 and ISO 11926; thread diameters" }
+    - { ref: parker-4300-r, pages: "pp. R3 to R5, Table R1", supports: "Dash size to thread for -2 to -32; how the O-ring seals and the thread only holds; adjustable and non-adjustable assembly steps" }
     - { title: "ISO 11926", edition: "add edition" }
   unverified_fields: []

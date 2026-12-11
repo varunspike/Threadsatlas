@@ -8,7 +8,8 @@ core:
   angle_deg: 60
   standards:
     - { designation: ISO 6149-1, body: ISO, note: "Ports with O-ring seal in truncated housing" }
-    - { designation: ISO 6149-2 / ISO 6149-3, body: ISO, note: "Heavy-duty and light-duty stud ends" }
+    - { designation: ISO 6149-2 / ISO 6149-3, body: ISO, note: "Heavy-duty (S series) and light-duty (L series) stud ends" }
+    - { designation: DIN 3852-3, body: DIN, note: "German counterpart named alongside ISO 6149 in Parker Catalog 4300" }
   regions: [Europe, Global hydraulics]
   industries: [Industrial hydraulics, Mobile hydraulics, Hydraulic manifolds and valves]
   sizes:
@@ -18,21 +19,29 @@ core:
     - { designation: M14x1.5, major_dia_mm: 14, pitch_mm: 1.5 }
     - { designation: M16x1.5, major_dia_mm: 16, pitch_mm: 1.5 }
     - { designation: M18x1.5, major_dia_mm: 18, pitch_mm: 1.5 }
+    - { designation: M20x1.5, major_dia_mm: 20, pitch_mm: 1.5, note: "For cartridge valves only (Parker Catalog 4300, Table R4)" }
     - { designation: M22x1.5, major_dia_mm: 22, pitch_mm: 1.5 }
     - { designation: M27x2,  major_dia_mm: 27, pitch_mm: 2 }
+    - { designation: M30x2,  major_dia_mm: 30, pitch_mm: 2 }
     - { designation: M33x2,  major_dia_mm: 33, pitch_mm: 2 }
+    - { designation: M42x2,  major_dia_mm: 42, pitch_mm: 2 }
+    - { designation: M48x2,  major_dia_mm: 48, pitch_mm: 2 }
+    - { designation: M60x2,  major_dia_mm: 60, pitch_mm: 2 }
   mates_with:
     - { thread: iso-6149, fit_note: "ISO 6149-2 or -3 stud end with its O-ring into an ISO 6149-1 port." }
   do_not_mate:
     - thread: din-3852-2
+      severity: caution
+      reason: "G-thread port with a flat face: different thread and seal."
+    - thread: iso-9974
       severity: critical
-      reason: "Metric DIN/ISO 9974 ports use the same metric thread but seal on a flat face with a washer or edge; the O-ring stud does not seal there and vice versa."
+      reason: "Same metric threads, but an ISO 9974 / DIN 3852-1 port seals on a flat face with a washer, edge or ring. An ISO 6149 O-ring stud does not seal there, and a flat-face stud does not seal in an ISO 6149 port. Look for the identification ring on the ISO 6149 port face."
     - thread: sae-orb
       severity: caution
       reason: "Same sealing idea but inch threads."
-    - thread: metric-fine
+    - thread: "Plain metric plug or bolt"
       severity: caution
-      reason: "A plain metric bolt or plug fits the thread but has no O-ring; it will not seal."
+      reason: "Fits the thread but has no O-ring; it will not seal."
 modules:
   connection:
     seal_mechanism: "O-ring on the stud end is squeezed into a truncated cone housing at the port mouth."
@@ -53,5 +62,7 @@ meta:
   last_verified: "2026-12-07"
   reviewer: "Varun"
   sources:
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 17, 49", supports: "ISO 261 metric thread and diameters; O-ring compressed into the female taper" }
+    - { ref: parker-4300-r, pages: "pp. R3, R6, Table R4", supports: "Sizes M8x1 to M60x2 (M20x1.5 cartridge valves only; M38x2 is not in ISO 6149); S and L series stud ends; O-ring seal, thread holds" }
     - { title: "ISO 6149-1/-2/-3 Connections for hydraulic fluid power and general use - Ports and stud ends with ISO 261 metric threads and O-ring sealing", edition: "add edition" }
   unverified_fields: []

@@ -1,0 +1,66 @@
+core:
+  slug: iso-9974
+  name: ISO 9974 / DIN 3852-1 metric port
+  aliases: [Metric flat-face port, DIN 3852 Form A/B/E metric, ISO 9974-1 port, Metric port with sealing ring]
+  summary: Metric straight-thread port with a flat spot face; a washer, cutting edge or elastomer ring on the stud seals on the face. The thread only holds.
+  family: hydraulic_port
+  geometry: parallel
+  angle_deg: 60
+  standards:
+    - { designation: ISO 9974-1 to -3, body: ISO, note: "Ports and stud ends with ISO 261 threads and elastomeric or metal-to-metal sealing" }
+    - { designation: DIN 3852-1, body: DIN, note: "Stud ends with metric threads; replaced by DIN EN ISO 9974 for new designs, still the common name" }
+  regions: [Europe, India, Asia-Pacific]
+  industries: [Industrial hydraulics, Mobile hydraulics, Hydraulic manifolds and valves, Tractors and farm machinery]
+  sizes:
+    - { designation: M10x1,   major_dia_mm: 10, pitch_mm: 1 }
+    - { designation: M12x1.5, major_dia_mm: 12, pitch_mm: 1.5 }
+    - { designation: M14x1.5, major_dia_mm: 14, pitch_mm: 1.5 }
+    - { designation: M16x1.5, major_dia_mm: 16, pitch_mm: 1.5 }
+    - { designation: M18x1.5, major_dia_mm: 18, pitch_mm: 1.5 }
+    - { designation: M20x1.5, major_dia_mm: 20, pitch_mm: 1.5 }
+    - { designation: M22x1.5, major_dia_mm: 22, pitch_mm: 1.5 }
+    - { designation: M27x2,   major_dia_mm: 27, pitch_mm: 2 }
+    - { designation: M33x2,   major_dia_mm: 33, pitch_mm: 2 }
+    - { designation: M42x2,   major_dia_mm: 42, pitch_mm: 2 }
+    - { designation: M48x2,   major_dia_mm: 48, pitch_mm: 2 }
+  mates_with:
+    - { thread: iso-9974, fit_note: "Stud end of the same form (A sealing washer, B cutting edge, E elastomer ring) into a port with a flat, square spot face." }
+    - { thread: din-2353-24-cone, fit_note: "Common stud end on 24 deg cone fittings: the cone is the tube side, the ISO 9974 thread goes into the port." }
+  do_not_mate:
+    - thread: iso-6149
+      severity: critical
+      reason: "Same metric threads, different seal. An ISO 6149 port has an O-ring cone and an identification ring on its face; a flat-face stud does not seal there, and an O-ring stud does not seal on a flat face."
+    - thread: din-3852-2
+      severity: caution
+      reason: "Same seal forms on G (BSPP) threads. Check the thread: metric 60 deg against Whitworth 55 deg."
+    - thread: npt
+      severity: critical
+      reason: "Tapered pipe thread; it wedges in a parallel port and can crack it."
+modules:
+  connection:
+    seal_mechanism: "Form A: a sealing washer between a straight stud shoulder and the flat port face. Form B: a cutting edge on an angled stud shoulder is pressed into the face. Form E: an elastomer ring held in the stud shoulder. O-rings with a retaining ring and bonded seals are also sold for these ports."
+    seal_location: shoulder_gasket
+    retention_thread: "ISO metric fine thread (ISO 261)"
+    thread_seals: false
+    sealant_note: "No tape or paste on the threads; the face seal does the work. Lubricate the threads before assembly."
+    check_before_use:
+      - "Which form the stud is (A, B or E) and that the port face suits it."
+      - "Port spot face flat, square, clean and large enough for the washer."
+      - "Torque from the fitting maker's table for that form and size; form B needs much more torque than form A (Parker Catalog 4300, Table R3)."
+      - "Seal material suits the fluid and temperature."
+extras:
+  identification:
+    - "Measure OD and pitch with a metric (60 deg) pitch gauge; no taper along the thread."
+    - "Look at the port face: flat spot face only. An O-ring cone at the mouth and a raised ring on the face mean ISO 6149."
+    - "Check the stud shoulder: washer, sharp edge or rubber ring tells you the form."
+  notes:
+    - "The same stud sizes are made in light (L) and heavy (S) series for different tube sizes; the port thread alone does not tell you the tube size."
+meta:
+  status: draft
+  last_verified: "2026-12-11"
+  sources:
+    - { title: "ISO 9974-1 to -3 Connections for general use and fluid power - Ports and stud ends with ISO 261 threads", edition: "add edition" }
+    - { title: "DIN 3852-1 Stud ends and tapped holes with metric fine pitch thread", edition: "add edition and status" }
+    - { ref: parker-4300-r, pages: "pp. R3, R6, R10, Table R3", supports: "Port sizes M10x1 to M48x2; seal forms A, B, E, retaining-ring O-ring and bonded seal; sealing on the spot face; troubleshooting" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 17, 47, 48", supports: "ISO 261 thread and diameters; type A gasket on a straight shoulder, type B metal gasket on an angled shoulder, against a flat face" }
+  unverified_fields: []

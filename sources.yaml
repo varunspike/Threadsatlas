@@ -1,0 +1,74 @@
+# Every published document ThreadAtlas has used, shown on /sources/.
+# Thread files point here from meta.sources with { ref: <id>, pages, supports }.
+# validate.py checks that every ref exists. Add a source here before citing it.
+#
+# kind: standard | supplier_guide | research_notes
+# A supplier guide is used to check values against a second published document.
+# Supplier values are nominal; manufacturing tolerance means a measured part can differ.
+# We give values and cite pages; we do not copy text, tables or drawings.
+sources:
+  - id: swagelok-ms-13-77
+    kind: supplier_guide
+    title: Thread and End Connection Identification Guide
+    publisher: Swagelok Company
+    edition: MS-13-77, Rev H, February 2025
+    url: https://www.swagelok.com/downloads/webcatalogs/en/ms-13-77.pdf
+    accessed: "2026-12-11"
+    used_for: >-
+      Nominal male and female thread diameters and pitches for NPT, ISO 7-1, ISO 228-1, NPSM,
+      Unified and ISO metric threads (pp. 13 to 20); thread angle and taper; the seal method,
+      seal location and seat angle of each end connection (pp. 24 to 50); the five-step
+      identification method (pp. 7 to 12).
+    caveat: >-
+      The guide says its diameters are nominal and a measured part may differ because of
+      manufacturing tolerance; it is not an inspection standard. It covers end connections
+      sold in the market, so a few are one maker's designs; we do not list those.
+
+  - id: parker-4300-u
+    kind: supplier_guide
+    title: "Catalog 4300 Tube Fittings, Appendix: Thread designations and standards for threads used in fluid connectors (Table U2)"
+    publisher: Parker Hannifin Corporation, Tube Fittings Division
+    edition: PDF version 13, 8/2026, pages U4 and U5
+    url: https://www.parker.com/tfd
+    accessed: "2026-12-11"
+    used_for: >-
+      The designation and governing standard of each American straight and taper pipe thread
+      (NPSC, NPSF, NPSI, NPSM, ANPT, NPT, NPTF, PTF-SAE short, PTF-SPL short), metric (M, M-Keg),
+      British (R, Rc, G) and Japanese (PF, PT, PS) pipe threads; that PF and PT are
+      interchangeable with BSPP and BSPT and are being renamed G and R / Rc.
+    caveat: >-
+      Older standard names (ANSI B1.20.1, FED-STD-H28, BS 21, BS 2779) appear in the table;
+      we give the current names (ASME B1.20.1, ISO 7-1, ISO 228-1) and note the old ones.
+      The table groups Rp with G; ISO 7-1 defines Rp, so we follow ISO 7-1.
+
+  - id: parker-4300-r
+    kind: supplier_guide
+    title: "Catalog 4300 Tube Fittings, Assembly and installation: Port end assembly"
+    publisher: Parker Hannifin Corporation, Tube Fittings Division
+    edition: PDF version 13, 8/2026, pages R3 to R11
+    url: https://www.parker.com/tfd
+    accessed: "2026-12-11"
+    used_for: >-
+      Port types and how each seals (SAE J1926, ISO 6149, ISO 1179, ISO 9974); stud end seal
+      forms (A sealing washer, B cutting face, E elastomer seal, O-ring with retaining ring,
+      bonded seal); thread sizes listed in the port torque tables (R5, R6); tapered thread
+      make-up in turns from finger tight (Table R5, page R7), thread engagement of about 3.5
+      to 6 threads, sealant and tape advice; troubleshooting of 60° cone, tapered and parallel
+      port connections (R9, R10).
+    caveat: >-
+      Torque values in the catalogue are for that maker's fittings; we do not copy them.
+      Always use the torque or turns given by the maker of the fitting you are installing.
+
+  - id: threadatlas-research-2026-12
+    kind: research_notes
+    title: "Pipe and tube fitting threads: research notes"
+    publisher: ThreadAtlas
+    edition: 11 December 2026
+    url: https://github.com/varunspike/Threadatlas/blob/main/research/pipe-and-tube-fitting-threads.md
+    used_for: >-
+      The scope of the site (which families count as fitting threads), the planned pages on
+      /coverage/, the industry map on /industries/ and background on history and manufacture.
+    caveat: >-
+      Written from general knowledge without a live check; uncertain items are marked ⚠.
+      It is not used as the source of any number on a thread page. A value from it appears on
+      the site only once a published source confirms it.

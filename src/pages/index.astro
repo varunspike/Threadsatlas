@@ -22,7 +22,7 @@ const layer = (slug, pitch, rootY, flat = 1 / 8) => {
   const e = profileEdge({ x0: 0, teeth: Math.ceil(W / pitch) + 1, pitch, angle: c.angle_deg, rootY: rootY + (flat * pitch) / (2 * Math.tan(half)), rounded: isRounded(c), flat });
   return { d: `${e.d} L ${W + pitch} 400 L 0 400 Z`, pitch, label: `${shortName(getThread(slug))} ${c.angle_deg}°` };
 };
-const hills = [layer("acme", 400, 210, 0.37), layer("bspt", 260, 290), layer("npt", 180, 340)];
+const hills = [layer("bspp", 400, 210), layer("bspt", 260, 290), layer("npt", 180, 340)];
 // marquee: every thread with a tiny profile of its own form
 const tiny = (t) => {
   const c = t.core;
@@ -39,7 +39,7 @@ const statement = PAIRS[0].caption;
   <section class="b-hero" aria-labelledby="hero-title">
     <div class="rd-wrap b-hero-in">
       <h1 id="hero-title" class="b-title" data-split>Know the thread before it meets the fitting.</h1>
-      <p class="b-lead" data-reveal>A free reference for pipe, fitting and fastener threads, and the look-alikes that cause leaks.</p>
+      <p class="b-lead" data-reveal>A free, sourced reference for pipe, tube, hose and port fitting threads, and the look-alikes that cause leaks.</p>
       <div class="b-search" data-reveal><Search /></div>
     </div>
     <div class="b-horizon" aria-hidden="true">

@@ -31,7 +31,7 @@ core:
       reason: "Same G thread on some sizes, but stud and seal geometry differ; check that the port face suits the gauge gasket."
 modules:
   connection:
-    seal_mechanism: "A flat gasket is compressed between the end of the gauge stem and the bottom or face of the port."
+    seal_mechanism: "A gasket is compressed between a spigot on the end of the gauge stem and a counterbore in the port (EN 837-1 and -3 type B, as described in Swagelok MS-13-77)."
     seal_location: shoulder_gasket
     retention_thread: "G parallel (ISO 228-1) or metric fine"
     thread_seals: false
@@ -50,5 +50,6 @@ meta:
   reviewer: "Varun"
   sources:
     - { title: "EN 837-1 Pressure gauges - Bourdon tube pressure gauges", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 16, 39, 46", supports: "G (ISO 228-1) and metric (ISO 261) stem threads; gasket between male spigot and female counterbore; EN 837-1 and -3" }
     - { title: "EN 837-3 Pressure gauges - Diaphragm and capsule pressure gauges", edition: "add edition" }
   unverified_fields: []

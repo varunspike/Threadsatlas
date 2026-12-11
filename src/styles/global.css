@@ -434,6 +434,7 @@ tbody tr:hover { background: var(--line-wash); }
 .tb-wide { grid-column: 1 / -1; }
 .tb-sources { margin: 0.2rem 0 0; padding-left: 1.1rem; font-weight: 500; }
 .tb-sources li { margin-bottom: 0.3rem; }
+.tb-supports { display: block; font-weight: 400; color: var(--ink-2); font-size: 0.92em; }
 
 /* ---------- Drawings (SVG) ---------- */
 .dw-line { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }

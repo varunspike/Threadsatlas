@@ -24,10 +24,10 @@ const metaLine = (t) => {
   return parts.join(", ");
 };
 
-const RANK = ["pipe", "fastener", "gauge_connection", "hydraulic_port", "flare", "face_seal", "power_screw", "conduit"];
+const RANK = ["pipe", "gauge_connection", "hydraulic_port", "flare", "face_seal", "compression", "gas_cylinder"];
 const familyRank = (t) => { const i = RANK.indexOf(t.core.family); return i < 0 ? 99 : i; };
 const sorted = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a));
-// Feature one pair per family first, so fastener and flare traps show up front too.
+// Feature one pair per family first, so port and flare traps show up front too.
 const firstOfFamily = sorted.filter((p, i) => sorted.findIndex((q) => q.a.core.family === p.a.core.family) === i);
 const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes(p))];
 ---

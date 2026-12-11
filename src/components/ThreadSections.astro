@@ -15,6 +15,7 @@
 // 11. Cautions and notes
 // 12. Title block: status, sources, verification
 import Unverified from "./Unverified.astro";
+import { getSource } from "../lib/sources.js";
 import {
   threads, threadRef, pitchRange, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS, SEAL_LOCATION_LABELS, sealsOn,
 } from "../lib/threads.js";
@@ -370,13 +371,22 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
       <dt>Sources</dt>
       <dd>
         <ul class="tb-sources">
-          {meta.sources.map((s) => (
+          {meta.sources.filter((s) => !s.ref).map((s) => (
             <li>
               {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}
               {!isPlaceholder(s.edition) && `, edition ${s.edition}`}
               {isPlaceholder(s.edition) && <span class="unverified">Edition not yet recorded</span>}
             </li>
           ))}
+          {meta.sources.filter((s) => s.ref).map((s) => {
+            const src = getSource(s.ref);
+            return (
+              <li>
+                <a href={`/sources/#${s.ref}`}>{src.publisher.split(",")[0]}, {src.title.split(":")[0]}</a>{src.edition && `, ${src.edition.split(",").slice(0, 2).join(",")}`}{s.pages && `, ${s.pages}`}.
+                {s.supports && <span class="tb-supports"> Confirms: {s.supports}.</span>}
+              </li>
+            );
+          })}
         </ul>
       </dd>
     </div>
@@ -388,6 +398,6 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
     )}
   </dl>
   <p class="fine">
-    Found an error? <a href={`https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md&title=${encodeURIComponent(`Correction: ${core.name}`)}`} rel="noopener">Report a correction</a> or <a href={`https://github.com/varunspike/Threadatlas/blob/main/threads/${core.slug}.yaml`} rel="noopener">edit this page's data on GitHub</a>, and cite your source. <a href="/contribute/">How to contribute</a>. The data and drawings on this page are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, with credit to ThreadAtlas.
+    Found an error? <a href={`https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md&title=${encodeURIComponent(`Correction: ${core.name}`)}`} rel="noopener">Report a correction</a> or <a href={`https://github.com/varunspike/Threadatlas/blob/main/threads/${core.slug}.yaml`} rel="noopener">edit this page's data on GitHub</a>, and cite your source. <a href="/contribute/">How to contribute</a>. <a href="/sources/">Every source we use</a>. The data and drawings on this page are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>, with credit to ThreadAtlas.
   </p>
 </section>

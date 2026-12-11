@@ -41,9 +41,12 @@ core:
     - thread: iso-6149
       severity: caution
       reason: "The stud end into a port may be ISO 6149, ISO 1179 or ISO 9974; the 24° cone is only the tube side. Check both ends."
-    - thread: metric-fine
+    - thread: iso-9974
       severity: caution
-      reason: "A plain metric fine nut or plug has the thread but not the cone; it will not seal."
+      reason: "Metric port thread on the other end of many 24° fittings; same thread sizes as some nuts but a flat-face seal, not a cone."
+    - thread: "Plain metric nut or plug"
+      severity: caution
+      reason: "Has the thread but not the cone; it will not seal."
 modules:
   connection:
     seal_mechanism: "A cutting ring is pushed into the 24° cone of the body and bites into the tube wall. The O-ring cone version (DKO) seals on an O-ring in the cone instead."
@@ -64,6 +67,7 @@ extras:
     - "Look inside the body: a 24° cone with a ring seated in it."
   notes:
     - "LL (extra light) sizes also exist for small tubes."
+    - "The nut threads in the size table come from the owner's review; the published sources used so far list the L and S series and tube sizes but not the nut threads. Check the nut thread against ISO 8434-1 or the maker's catalogue."
 meta:
   status: reviewed
   last_verified: "2026-12-07"
@@ -71,4 +75,5 @@ meta:
   sources:
     - { title: "ISO 8434-1 Metallic tube connections for fluid power and general use - 24° cone connectors", edition: "add edition" }
     - { title: "DIN 2353 Compression fittings with cutting ring (verify status)" }
+    - { ref: parker-4300-r, pages: "pp. R5, R6, Tables R2, R3", supports: "L and S series and their tube sizes (L 6 to 42 mm, S 6 to 38 mm); the stud ends of 24 deg fittings use ISO 1179 or ISO 9974 port threads" }
   unverified_fields: []

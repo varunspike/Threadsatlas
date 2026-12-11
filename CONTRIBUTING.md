@@ -19,9 +19,9 @@ The same guide, in shorter form, is on the site at [threadatlas.com/contribute](
 
 1. **Every number needs a source.** Name the standard, its edition (year) and, where you can, the table or clause. Add it to `meta.sources` in the thread's file.
 2. **Write in your own words.** Standards, catalogues and supplier guides are copyrighted. Do not paste their text, tables or drawings. Cite the standard, give the values, and explain them yourself.
-3. **Standards are sources; supplier material is not.** Supplier catalogues and thread guides are useful to cross-check a value, but do not cite them as the source.
+3. **Cite published documents, with the page.** Standards and published supplier guides (for example the Swagelok and Parker guides already listed) can be cited with their edition and page. Every document is registered once in `sources.yaml` and shown on the site's Sources page (`/sources/`). Add a new document there first, then cite it from a thread with `{ ref: <id>, pages: "...", supports: "what it confirms" }`. Memory, forums and the research notes in `research/` are not sources.
 4. **Say what you have not checked.** If you are not sure of a value, add its path (for example `core.sizes`) to `meta.unverified_fields`. The page then shows "Not yet verified" next to it. Never guess.
-5. **Threads only.** ThreadAtlas covers thread types. Connection systems without a thread (metal face-seal fittings, PFA flare systems, sanitary clamp unions) are out of scope.
+5. **Fitting threads only.** ThreadAtlas covers the threads of pipe, tube, hose, port, gauge and gas-cylinder connections. General bolt and screw threads are out of scope (a fitting's own nut thread is shown on that fitting's page), and so are connections without a thread (metal face-seal fittings, PFA flare systems, sanitary clamp unions).
 6. **Own illustrations only.** The drawings are generated from each thread's data. Do not add images taken from catalogues, standards or other websites.
 7. **Paid placements never change the data.** Ads, sponsorships and affiliate links, where the site has them, are labelled and kept apart from the thread data. Do not add product or shop links to a thread file.
 8. **Explain anything that affects mating or sealing.** If your change touches `do_not_mate`, `mates_with` or how a thread seals, say why in the pull request, with the source.
@@ -35,7 +35,7 @@ A file has four parts:
 - `core`: required for every thread. Name, slug, aliases, one-line summary, family, `tapered` or `parallel`, flank angle, standards, Indian equivalent, regions, industries, sizes, what it mates with and what it must **not** be mated with.
 - `modules`: extra data for some families. Pipe threads need `pipe_sealing` (tapered) or `parallel_seal` (parallel). Fastener threads need `fastener`. Hydraulic ports, flare, compression, face-seal, gauge and gas cylinder connections need `connection` (what seals, where, seat angle, what the thread does). Only add a new module when a real thread needs one.
 - `extras`: material cautions, notes and identification tips.
-- `meta`: status (`draft` or `reviewed`), reviewer, date last verified (`YYYY-MM-DD`), sources and unverified fields.
+- `meta`: status (`draft` or `reviewed`), reviewer, date last verified (`YYYY-MM-DD`), sources and unverified fields. A source is either a standard (`title`, `edition`) or a reference to `sources.yaml` (`ref`, `pages`, `supports`).
 
 Tips:
 

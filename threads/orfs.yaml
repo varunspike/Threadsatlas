@@ -48,5 +48,6 @@ meta:
   reviewer: "Varun"
   sources:
     - { title: "SAE J1453 Fitting - O-Ring Face Seal", edition: "add edition" }
+    - { ref: swagelok-ms-13-77, pages: "pp. 15, 16, 34", supports: "UN thread (ASME B1.1) and its diameters; O-ring compressed between the fitting faces; SAE J1453 and ISO 8434-3" }
     - { title: "ISO 8434-3", edition: "add edition" }
   unverified_fields: []
