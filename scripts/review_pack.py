@@ -239,7 +239,12 @@ def main():
         a("")
         a("### Sources")
         a("")
+        reg = {x["id"]: x for x in yaml.safe_load(open(os.path.join(ROOT, "sources.yaml")))["sources"]}
         for s in meta["sources"]:
+            if "ref" in s:
+                d = reg.get(s["ref"], {})
+                a(f"- {deg(d.get('publisher', s['ref']).split(',')[0])}, {deg(d.get('title', ''))}, {d.get('edition', '')}, {s.get('pages', '')}" + (f" — confirms: {deg(s['supports'])}" if s.get("supports") else ""))
+                continue
             ed = s.get("edition")
             a(f"- {deg(s['title'])}" + (" — edition not yet recorded" if not ed or str(ed).lower().startswith("add") else f", edition {ed}"))
         a("")
