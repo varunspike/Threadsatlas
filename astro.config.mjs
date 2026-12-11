@@ -5,5 +5,5 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   // The planned domain (not bought yet). Used for og:url, og:image and canonical links.
-  site: "https://threadatlas.com",
+  site: "https://threadsatlas.com",
 });

@@ -6,7 +6,7 @@ labels: data
 ---
 
 **Page**
-<!-- For example https://threadatlas.com/threads/npt/ -->
+<!-- For example https://threadsatlas.com/threads/npt/ -->
 
 **What is wrong**
 <!-- The value as shown on the page -->

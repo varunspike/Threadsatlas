@@ -62,7 +62,7 @@ for path in sorted(glob.glob("threads/*.yaml")):
         if "ref" in s and s["ref"] not in ids:
             failed += 1
             print(f"FAIL {path}: source ref '{s['ref']}' is not in sources.yaml")
-        if s.get("ref") == "threadatlas-research-2026-12":
+        if s.get("ref") == "threadsatlas-research-2026-12":
             failed += 1
             print(f"FAIL {path}: research notes are not a data source; cite a published source")
 for item in (yaml.safe_load(open("roadmap.yaml")) or {}).get("planned", []):

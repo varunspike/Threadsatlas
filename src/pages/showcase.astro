@@ -1,6 +1,6 @@
 ---
 // Showcase: a museum shelf of thread "specimens". Spines stand side by side;
-// the active one turns out to show its cover (ThreadAtlas's own render of the
+// the active one turns out to show its cover (ThreadsAtlas's own render of the
 // thread). Click the cover and a sheet of paper grows into a detail page.
 // Plain HTML, CSS and JS; only this page uses it. Renders: public/showcase/.
 import "@fontsource-variable/source-serif-4/opsz.css";
@@ -56,7 +56,7 @@ const start = Math.max(0, items.findIndex((i) => i.id === "npt"));
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Showcase | ThreadAtlas</title>
+<title>Showcase | ThreadsAtlas</title>
 <meta name="description" content="A museum shelf of industrial threads. Turn each specimen out, then open it." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style is:global>
@@ -179,12 +179,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <div class="grain" aria-hidden="true"></div>
 <header class="top">
   <span class="back" aria-hidden="true"></span>
-  <a class="logo" href={home} aria-label="ThreadAtlas home" data-btn><b>ThreadAtlas</b><i>Showcase</i></a>
+  <a class="logo" href={home} aria-label="ThreadsAtlas home" data-btn><b>ThreadsAtlas</b><i>Showcase</i></a>
   <span class="top-r"><span class="lbl count" data-counter>01 of {items.length}</span><a class="exit" href={home} data-exit data-btn aria-label="Exit the showcase"><span>Exit</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2 L10 10 M10 2 L2 10" /></svg></a></span>
 </header>
 
 <main id="main">
-<h1 class="sr-only">ThreadAtlas showcase: every thread as a specimen on a shelf</h1>
+<h1 class="sr-only">ThreadsAtlas showcase: every thread as a specimen on a shelf</h1>
 <nav class="tabs" aria-label="Families">
   <span class="ind" data-ind></span>
   <button class="lbl" data-tab="all">All</button>
@@ -205,7 +205,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 </main>
 <footer class="foot">
-  <span class="lbl">© ThreadAtlas. Draft data: confirm with a gauge.</span>
+  <span class="lbl">© ThreadsAtlas. Draft data: confirm with a gauge.</span>
   <span class="lbl"><a href="/threads/" data-btn>Threads</a> / <a href="/gauge/" data-btn>Gauge</a></span>
 </footer>
 
@@ -235,7 +235,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       <g mask="url(#blots)">
         <rect width="474" height="900" fill="#f3efe6" />
         <rect width="474" height="24" data-p="band" />
-        <text x="34" y="74" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" letter-spacing="2">A THREADATLAS SPECIMEN</text>
+        <text x="34" y="74" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" letter-spacing="2">A THREADSATLAS SPECIMEN</text>
         <text x="34" y="150" font-family="Source Serif 4 Variable, Georgia, serif" font-weight="600" font-size="66" data-p="title"></text>
         <image x="24" y="190" width="426" height="640" preserveAspectRatio="xMidYMid meet" data-p="img" />
       </g>
@@ -270,8 +270,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     const el = document.createElement("div");
     el.className = "tape";
     el.style.setProperty("--c", it.color); el.style.setProperty("--pa", it.pa); el.style.setProperty("--pb", it.pb); el.style.setProperty("--tx", it.tx);
-    el.innerHTML = `<div class="face sp"><span class="ang">${it.angle}°</span><span class="t">${it.spine}</span><span class="f"><span>THREAD<br>ATLAS</span><span>${it.badge}</span></span></div>
-      <div class="face cv"><span class="k">A ThreadAtlas specimen</span><h2>${it.short}</h2><span class="img" style="background-image:url(${img(it.id)})"></span><span class="b"><span>${it.meta.split(" / ").slice(0, 2).join(" / ")}</span><span>${it.badge}</span></span></div>`;
+    el.innerHTML = `<div class="face sp"><span class="ang">${it.angle}°</span><span class="t">${it.spine}</span><span class="f"><span>THREADS<br>ATLAS</span><span>${it.badge}</span></span></div>
+      <div class="face cv"><span class="k">A ThreadsAtlas specimen</span><h2>${it.short}</h2><span class="img" style="background-image:url(${img(it.id)})"></span><span class="b"><span>${it.meta.split(" / ").slice(0, 2).join(" / ")}</span><span>${it.badge}</span></span></div>`;
     stage.appendChild(el);
     const t = { el, sp: el.children[0] as HTMLElement, cv: el.children[1] as HTMLElement, v, i: v % N, lift: 0, liftT: 0 };
     el.addEventListener("pointerenter", () => (t.liftT = 1));

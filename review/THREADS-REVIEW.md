@@ -1,4 +1,4 @@
-# ThreadAtlas technical review pack
+# ThreadsAtlas technical review pack
 
 Generated 2026-12-11 from `threads/*.yaml`, the same data the site shows. 18 threads.
 Review status: **16 approved**, **0 not approved**, **2 pending**.

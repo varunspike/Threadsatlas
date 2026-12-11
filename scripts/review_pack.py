@@ -73,7 +73,7 @@ def main():
     L = []
     a = L.append
     counts = {k: sum(1 for r in rows if r["decision"] == k) for k in ("Approved", "Not approved", "Pending")}
-    a("# ThreadAtlas technical review pack")
+    a("# ThreadsAtlas technical review pack")
     a("")
     a(f"Generated {today} from `threads/*.yaml`, the same data the site shows. {len(threads)} threads.")
     a(f"Review status: **{counts['Approved']} approved**, **{counts['Not approved']} not approved**, **{counts['Pending']} pending**.")
