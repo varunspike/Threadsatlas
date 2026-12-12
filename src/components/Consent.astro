@@ -1,7 +1,8 @@
 ---
-// Google Analytics 4, loaded only after the visitor accepts. The measurement ID
-// comes from the PUBLIC_GA_ID environment variable (set it in Cloudflare Pages:
-// Settings > Variables, e.g. G-XXXXXXXXXX). With no ID, nothing renders and no
+// Google Analytics, loaded only after the visitor accepts. The ID comes from the
+// PUBLIC_GA_ID environment variable (Cloudflare Pages: Settings > Variables). It
+// may be a Google Tag Manager container (GTM-XXXXXXX, the GA4 tag is set up
+// inside GTM) or a GA4 measurement ID (G-XXXXXXXXXX). With no ID, nothing renders and no
 // banner shows. The choice is saved in localStorage `ta-consent` ("granted" or
 // "denied"); any element with [data-consent-open] reopens the banner.
 // Cloudflare Web Analytics is cookieless and needs no consent; it is switched
@@ -28,12 +29,18 @@ const GA_ID = (import.meta.env.PUBLIC_GA_ID || "").trim();
       var id = box.dataset.ga, KEY = "ta-consent";
       function load() {
         if (window.__taGa) return; window.__taGa = 1;
-        var s = document.createElement("script");
-        s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-        document.head.appendChild(s);
         window.dataLayer = window.dataLayer || [];
-        window.gtag = function () { dataLayer.push(arguments); };
-        gtag("js", new Date()); gtag("config", id);
+        var gtm = /^GTM-/i.test(id), s = document.createElement("script");
+        s.async = true;
+        if (gtm) {
+          dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          s.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(id);
+        } else {
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag("js", new Date()); gtag("config", id);
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+        }
+        document.head.appendChild(s);
       }
       function clearGa() {
         document.cookie.split(";").forEach(function (c) {
