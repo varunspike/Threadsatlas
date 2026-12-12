@@ -1,0 +1,16 @@
+/* Site palette: navy, periwinkle, yellow, blush, pink (coolors 1d2f6f-8390fa-fac748-f9e9ec-f88dad), chosen by Varun 12/12/2026.
+   Set as data-palette="navy" on <html> in Base.astro; overrides the colour tokens in global.css, shell.css and open-sheet.css.
+   Pale colours (periwinkle, yellow, blush, pink) go on shapes or behind dark text only; text and links stay at 4.5:1 or more. */
+html[data-palette="navy"] { --paper: #fcf7f8; --sheet: #ffffff; --ink: #172357; --ink-2: #2e3b70; --muted: #5a6290; --rule: #efe0e5; --rule-strong: #d6c3cc; --line: #3d49c2; --line-deep: #2c3699; --line-wash: #eceefe; --grid: rgba(29,47,111,.06); --solid: #1d2f6f; --on-solid: #ffffff; --solid-muted: #c9cdf8; --footer: #1d2f6f; --on-footer: #d3d8f5; --on-footer-strong: #ffffff; --shadow-color: rgba(29,47,111,.35); --fill: #1d2f6f; --on-fill: #ffffff; --b-sky: #f9e3e9; --b-sky-2: #fcf0f3; --h0: #fac748; --h1: #f88dad; --h2: #8390fa; --h2-on: #121b45; --h-stroke: transparent; --accent: #fac748; --on-accent: #1d2f6f; --accent-ink: #b4285a; }
+@media (prefers-color-scheme: dark) { html[data-palette="navy"]:not([data-theme="light"]) { --paper: #111a42; --sheet: #18235a; --ink: #f6eef1; --ink-2: #d9d3e6; --muted: #a3a8cf; --rule: #27336b; --rule-strong: #3d4a8c; --line: #aab2ff; --line-deep: #cdd2ff; --line-wash: #222f6e; --grid: rgba(131,144,250,.07); --solid: #8390fa; --on-solid: #111a42; --solid-muted: #e2e5ff; --footer: #0b1130; --on-footer: #b9bedf; --on-footer-strong: #f6eef1; --shadow-color: rgba(0,0,0,.55); --fill: #1d2f6f; --on-fill: #ffffff; --b-sky: #1d2a66; --b-sky-2: #151f50; --h0: #1d2f6f; --h1: #f88dad; --h2: #8390fa; --h2-on: #111a42; --h-stroke: rgb(249 233 236 / .3); --accent: #fac748; --on-accent: #1d2f6f; --accent-ink: #f88dad; --bp-minor: rgb(170 178 255 / .05); --bp-major: rgb(170 178 255 / .1); } }
+html[data-palette="navy"][data-theme="dark"] { --paper: #111a42; --sheet: #18235a; --ink: #f6eef1; --ink-2: #d9d3e6; --muted: #a3a8cf; --rule: #27336b; --rule-strong: #3d4a8c; --line: #aab2ff; --line-deep: #cdd2ff; --line-wash: #222f6e; --grid: rgba(131,144,250,.07); --solid: #8390fa; --on-solid: #111a42; --solid-muted: #e2e5ff; --footer: #0b1130; --on-footer: #b9bedf; --on-footer-strong: #f6eef1; --shadow-color: rgba(0,0,0,.55); --fill: #1d2f6f; --on-fill: #ffffff; --b-sky: #1d2a66; --b-sky-2: #151f50; --h0: #1d2f6f; --h1: #f88dad; --h2: #8390fa; --h2-on: #111a42; --h-stroke: rgb(249 233 236 / .3); --accent: #fac748; --on-accent: #1d2f6f; --accent-ink: #f88dad; --bp-minor: rgb(170 178 255 / .05); --bp-major: rgb(170 178 255 / .1); }
+
+html[data-palette] .b-hill path { stroke: var(--h-stroke) !important; }
+html[data-palette] .b-hill-0 path { fill: var(--h0); }
+html[data-palette] .b-hill-1 path { fill: var(--h1); }
+html[data-palette] .b-hill-2 path { fill: var(--h2); }
+html[data-palette] .b-hill-2 .b-hill-l { color: var(--h2-on); }
+html[data-palette] .rd-showcase { background: var(--accent) !important; color: var(--on-accent) !important; border-color: var(--accent) !important; }
+html[data-palette] .b-door-glyph { stroke: var(--accent-ink); }
+html[data-palette] .b-fig-v { color: var(--accent-ink); }
+html[data-palette] .b-bar span, html[data-palette] .b-bar::before { background: var(--accent); }
