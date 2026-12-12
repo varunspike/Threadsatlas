@@ -55,8 +55,15 @@ function card({ title, kicker, facts, warn, profile, render }) {
   * { box-sizing: border-box; margin: 0; }
   body { width: ${W}px; height: ${H}px; overflow: hidden; background: linear-gradient(180deg, #dfe8fb 0%, #eef3fd 55%, #F5F7F9 100%); color: #0F1E38; font-family: Plex, sans-serif; position: relative; }
   .top { position: absolute; left: 64px; right: 64px; top: 48px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 14px; font: 650 34px/1 Serif; letter-spacing: -0.015em; }
-  .brand svg { width: 46px; height: 46px; fill: none; stroke: #1D4ED8; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+  .brand { --line: #1D4ED8; font: 650 40px/1 Serif; letter-spacing: -0.015em; }
+  /* Wordmark (chosen 12/12/2026): "Threads" in ink, "Atlas" in drawing blue, and a sharp
+     60-degree thread profile running under the whole name. The thread is a repeating mask, so
+     every tooth keeps its true 60-degree angle at any width or text size. */
+  .wordmark { position: relative; display: inline-block; padding-bottom: 0.42em; line-height: 1; }
+  .wordmark .wm-acc { color: var(--line); }
+  .wordmark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.3em; background: var(--line);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M-10 18.66 L0 1.34 L10 18.66 L20 1.34 L30 18.66' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='miter' stroke-miterlimit='10'/%3E%3C/svg%3E") repeat-x left center / 0.3em 0.3em; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M-10 18.66 L0 1.34 L10 18.66 L20 1.34 L30 18.66' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='miter' stroke-miterlimit='10'/%3E%3C/svg%3E") repeat-x left center / 0.3em 0.3em; }
+  
   .kicker { font: 500 22px/1 Plex; color: #3a4a66; background: rgba(255,255,255,.7); border: 1.5px solid #c9d5ea; border-radius: 999px; padding: 10px 20px; }
   .main { position: absolute; left: 64px; top: 140px; width: ${render ? 700 : 1072}px; }
   h1 { font: 400 92px/1.02 Serif; letter-spacing: -0.035em; text-wrap: balance; }
@@ -69,7 +76,7 @@ function card({ title, kicker, facts, warn, profile, render }) {
   .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1D4ED8; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
   </style></head><body>
   <div class="top">
-    <div class="brand"><svg viewBox="0 0 40 40"><path d="M4 27 L10 13 L16 27 L22 13 L28 27 L34 13"/><line x1="2" y1="32" x2="38" y2="32"/></svg>ThreadsAtlas</div>
+    <div class="brand wordmark">Threads<span class="wm-acc">Atlas</span></div>
     <div class="kicker">${esc(kicker)}</div>
   </div>
   ${img}

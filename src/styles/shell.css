@@ -142,6 +142,7 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
   html[data-textsize="3"] .rd-head-in, html[data-textsize="2"] .rd-head-in { gap: 0.5rem; }
   html[data-textsize="3"] .rd-brand .brand-name, html[data-textsize="2"] .rd-brand .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   html[data-textsize="3"] .rd-actions, html[data-textsize="2"] .rd-actions { margin-left: auto; }
+  html[data-textsize="3"] .rd-brand .brand-mark, html[data-textsize="2"] .rd-brand .brand-mark { display: block; }
 }
 
 /* filled drawing-blue surfaces: in dark the line colour is light, so fills use a deeper blue */
@@ -156,3 +157,10 @@ html[data-textsize="2"] .rd-actions, html[data-textsize="3"] .rd-actions { margi
 .lp-part circle { fill: var(--line); stroke: var(--paper); stroke-width: 2; }
 .lp-part text { font: 600 20px/1 var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
 .lp-credit { font: 500 14px/1 var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Brand: the wordmark alone; the square thread mark (same as the favicon) only stands in
+   when the name is hidden at 130-150% text on a phone. */
+.rd-brand .brand-mark { display: none; width: 2.2rem; height: 2.2rem; }
+.brand-mark rect { fill: var(--fill, #1d4ed8); }
+.brand-mark path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linejoin: miter; stroke-linecap: butt; }
+.rd-foot .wordmark { --line: #8db1ff; }
