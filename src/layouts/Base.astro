@@ -35,7 +35,7 @@ const tools = [
 const bleed = page === "home" || page === "thread";
 ---
 <!doctype html>
-<html lang="en" data-design="sheet" data-page={page}>
+<html lang="en" data-design="sheet" data-palette="navy" data-page={page}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,11 +65,6 @@ const bleed = page === "home" || page === "thread";
         if (v && v !== "0") d.dataset.textsize = v;
         const t = localStorage.getItem("ta-theme");
         if (t === "dark" || t === "light") d.dataset.theme = t;
-        // Palette trial: ?palette=teal|navy|mint (saved), ?palette=off to clear
-        const q = new URLSearchParams(location.search).get("palette");
-        if (q) localStorage.setItem("ta-palette", q);
-        const pal = localStorage.getItem("ta-palette");
-        if (pal === "teal" || pal === "navy" || pal === "mint") d.dataset.palette = pal;
       } catch (e) {}
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       d.classList.add(still ? "rd-still" : "rd-motion");
