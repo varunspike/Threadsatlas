@@ -8,6 +8,7 @@ import "@fontsource/ibm-plex-sans/500.css";
 import "@fontsource/ibm-plex-sans/600.css";
 import { threads, threadRef, pitchRange } from "../lib/threads.js";
 import "../styles/showcase-sheet.css";
+import Consent from "../components/Consent.astro";
 const home = "/";
 
 const TABS = [
@@ -537,5 +538,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     new MutationObserver(label).observe(d, { attributes: true, attributeFilter: ["class"] });
   })();
 </script>
+<Consent />
 </body>
 </html>
