@@ -11,6 +11,7 @@ import "@fontsource/ibm-plex-sans/700.css";
 import "../styles/global.css";
 import "../styles/shell.css";
 import "../styles/open-sheet.css";
+import "../styles/palettes.css";
 import ThreadMenu from "../components/ThreadMenu.astro";
 import { searchIndex } from "../lib/threads.js";
 
@@ -64,6 +65,11 @@ const bleed = page === "home" || page === "thread";
         if (v && v !== "0") d.dataset.textsize = v;
         const t = localStorage.getItem("ta-theme");
         if (t === "dark" || t === "light") d.dataset.theme = t;
+        // Palette trial: ?palette=teal|navy|mint (saved), ?palette=off to clear
+        const q = new URLSearchParams(location.search).get("palette");
+        if (q) localStorage.setItem("ta-palette", q);
+        const pal = localStorage.getItem("ta-palette");
+        if (pal === "teal" || pal === "navy" || pal === "mint") d.dataset.palette = pal;
       } catch (e) {}
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       d.classList.add(still ? "rd-still" : "rd-motion");
