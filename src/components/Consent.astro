@@ -1,0 +1,79 @@
+---
+// Google Analytics 4, loaded only after the visitor accepts. The measurement ID
+// comes from the PUBLIC_GA_ID environment variable (set it in Cloudflare Pages:
+// Settings > Variables, e.g. G-XXXXXXXXXX). With no ID, nothing renders and no
+// banner shows. The choice is saved in localStorage `ta-consent` ("granted" or
+// "denied"); any element with [data-consent-open] reopens the banner.
+// Cloudflare Web Analytics is cookieless and needs no consent; it is switched
+// on in the Cloudflare dashboard, not here.
+const GA_ID = (import.meta.env.PUBLIC_GA_ID || "").trim();
+---
+{GA_ID && (
+  <div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden data-ga={GA_ID}>
+    <p class="ck-t">
+      May we use Google Analytics cookies to see which pages help people most? We never use them for ads.
+      <a href="/privacy/#analytics">Privacy</a>
+    </p>
+    <div class="ck-b">
+      <button type="button" class="ck-btn ck-yes" data-ck="granted">Accept</button>
+      <button type="button" class="ck-btn ck-no" data-ck="denied">Reject</button>
+    </div>
+  </div>
+)}
+{GA_ID && (
+  <script is:inline>
+    (function () {
+      var box = document.getElementById("ck");
+      if (!box) return;
+      var id = box.dataset.ga, KEY = "ta-consent";
+      function load() {
+        if (window.__taGa) return; window.__taGa = 1;
+        var s = document.createElement("script");
+        s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date()); gtag("config", id);
+      }
+      function clearGa() {
+        document.cookie.split(";").forEach(function (c) {
+          var n = c.split("=")[0].trim();
+          if (/^_ga/.test(n)) {
+            var h = location.hostname.split("."), d = h.length > 1 ? "." + h.slice(-2).join(".") : location.hostname;
+            document.cookie = n + "=; Max-Age=0; path=/; domain=" + d;
+            document.cookie = n + "=; Max-Age=0; path=/";
+          }
+        });
+      }
+      var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}
+      if (v === "granted") load(); else if (v !== "denied") box.hidden = false;
+      box.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ck]"); if (!b) return;
+        var c = b.dataset.ck; try { localStorage.setItem(KEY, c); } catch (e) {}
+        box.hidden = true;
+        if (c === "granted") load();
+        else if (window.__taGa) { clearGa(); location.reload(); }
+        else clearGa();
+      });
+      document.addEventListener("click", function (e) {
+        var o = e.target.closest("[data-consent-open]"); if (!o) return;
+        e.preventDefault(); box.hidden = false; box.querySelector(".ck-yes").focus();
+      });
+    })();
+  </script>
+)}
+
+<style is:global>
+  .ck { position: fixed; z-index: 120; left: max(1rem, env(safe-area-inset-left)); bottom: max(1rem, env(safe-area-inset-bottom));
+    max-width: min(30rem, calc(100vw - 2rem)); display: grid; gap: 0.8rem; padding: 1rem 1.1rem;
+    background: var(--sheet, #fff); color: var(--ink, #1d2f6f); border: 1px solid var(--rule-strong, #b9c6d6);
+    border-radius: 0.9rem; box-shadow: 0 1.5rem 3rem -1.5rem rgba(10, 20, 50, 0.45); font: 400 0.95rem/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+  .ck[hidden] { display: none; }
+  .ck-t { margin: 0; }
+  .ck-t a { color: var(--line, #3d49c2); }
+  .ck-b { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .ck-btn { font: inherit; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer; border: 1.5px solid var(--solid, #1d2f6f); }
+  .ck-yes { background: var(--solid, #1d2f6f); color: var(--on-solid, #fff); }
+  .ck-no { background: transparent; color: var(--ink, #1d2f6f); }
+  .ck-btn:focus-visible { outline: 3px solid var(--line, #3d49c2); outline-offset: 2px; }
+</style>

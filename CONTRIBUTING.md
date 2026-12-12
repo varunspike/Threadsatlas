@@ -11,7 +11,7 @@ The same guide, in shorter form, is on the site at [threadsatlas.com/contribute]
 | You want to | Do this |
 | --- | --- |
 | Report a wrong or missing value | Open a [data correction issue](https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md). No code needed. |
-| Ask for a thread that has no page yet | Check the [coverage page](https://threadsatlas.com/coverage/) and `roadmap.yaml` first, then open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md). |
+| Ask for a thread that has no page yet | Check `roadmap.yaml` and the [thread list](https://threadsatlas.com/threads/) first, then open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md). |
 | Fix or add a thread yourself | Edit the YAML file and open a pull request (see below). |
 | Improve the website | Open a pull request against the site code in `src/`. |
 

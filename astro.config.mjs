@@ -4,6 +4,6 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
-  // The planned domain (not bought yet). Used for og:url, og:image and canonical links.
+  // The live domain (bought 12/12/2026). Used for og:url, og:image and canonical links.
   site: "https://threadsatlas.com",
 });

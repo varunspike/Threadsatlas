@@ -1,8 +1,9 @@
 ---
 // Site layout (Open Sheet). One-row header: Threads, Industries, Tools
-// (Identify, Gauge, Compare, Coverage), Showcase, then Search on every page
+// (Identify, Gauge, Compare, Sources), Showcase, then Search on every page
 // ("/" or Ctrl+K) and one Display popover for text size and theme. On phones:
 // brand, search, display and a menu button. Motion lives in lib/motion.js.
+import Consent from "../components/Consent.astro";
 import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
@@ -30,7 +31,6 @@ const tools = [
   { href: "/gauge/", t: "On-screen gauge", d: "Hold the part to a life-size profile" },
   { href: "/compare/", t: "Compare two threads", d: "Will they mate? Overlay and table" },
   { href: "/sources/", t: "Sources", d: "Every document behind the data" },
-  { href: "/coverage/", t: "Coverage", d: "What is covered so far (draft)" },
 ];
 const bleed = page === "home" || page === "thread";
 ---
@@ -166,10 +166,12 @@ const bleed = page === "home" || page === "thread";
           maker's instructions for pressure, gas and oxygen service.
         </p>
         <p class="colophon-small">Code under the MIT licence. Thread data and images © 2026 ThreadsAtlas under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>: reuse them with credit to ThreadsAtlas. <a href="/contribute/">How to contribute</a> (every change needs a cited source) or <a href="https://github.com/varunspike/Threadatlas" rel="noopener">see the code on GitHub</a>.</p>
+        <p class="colophon-small"><a href="/terms/">Terms and disclaimer</a> · <a href="/privacy/">Privacy</a> · <a href="/copyright/">Copyright and takedown</a>{import.meta.env.PUBLIC_GA_ID && <> · <a href="/privacy/#analytics" data-consent-open>Cookie settings</a></>}</p>
       </div>
     </footer>
     <div class="rd-veil" aria-hidden="true"><span></span></div>
     <slot name="after" />
+    <Consent />
   </body>
 </html>
 
