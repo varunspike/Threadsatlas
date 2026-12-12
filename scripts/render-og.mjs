@@ -44,8 +44,8 @@ function horizon({ angle, rounded, power }) {
   const rootY = 150 - 22;
   const e = profileEdge({ x0: -pitch / 2, teeth: Math.ceil(W / pitch) + 2, pitch, angle, rootY: rootY + H0 * flat, rounded, flat });
   return `<svg class="hz" viewBox="0 0 ${W} 150" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${e.d} L ${W + pitch * 2} 150 L ${-pitch} 150 Z" fill="#e3ebfb"/>
-    <path d="${e.d}" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${e.d} L ${W + pitch * 2} 150 L ${-pitch} 150 Z" fill="#eceefe"/>
+    <path d="${e.d}" fill="none" stroke="#3d49c2" stroke-width="3" stroke-linejoin="round"/>
   </svg>`;
 }
 
@@ -53,9 +53,9 @@ function card({ title, kicker, facts, warn, profile, render }) {
   const img = render && existsSync(render) ? `<img class="spec" src="data:image/webp;base64,${readFileSync(render).toString("base64")}" alt="">` : "";
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
   * { box-sizing: border-box; margin: 0; }
-  body { width: ${W}px; height: ${H}px; overflow: hidden; background: linear-gradient(180deg, #dfe8fb 0%, #eef3fd 55%, #F5F7F9 100%); color: #0F1E38; font-family: Plex, sans-serif; position: relative; }
+  body { width: ${W}px; height: ${H}px; overflow: hidden; background: linear-gradient(180deg, #f9e3e9 0%, #fcf0f3 55%, #fcf7f8 100%); color: #172357; font-family: Plex, sans-serif; position: relative; }
   .top { position: absolute; left: 64px; right: 64px; top: 48px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { --line: #1D4ED8; font: 650 40px/1 Serif; letter-spacing: -0.015em; }
+  .brand { --line: #3d49c2; font: 650 40px/1 Serif; letter-spacing: -0.015em; }
   /* Wordmark (chosen 12/12/2026): "Threads" in ink, "Atlas" in drawing blue, and a sharp
      60-degree thread profile running under the whole name. The thread is a repeating mask, so
      every tooth keeps its true 60-degree angle at any width or text size. */
@@ -64,16 +64,16 @@ function card({ title, kicker, facts, warn, profile, render }) {
   .wordmark::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 0.3em; background: var(--line);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M-10 18.66 L0 1.34 L10 18.66 L20 1.34 L30 18.66' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='miter' stroke-miterlimit='10'/%3E%3C/svg%3E") repeat-x left center / 0.3em 0.3em; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M-10 18.66 L0 1.34 L10 18.66 L20 1.34 L30 18.66' fill='none' stroke='%23000' stroke-width='2.6' stroke-linejoin='miter' stroke-miterlimit='10'/%3E%3C/svg%3E") repeat-x left center / 0.3em 0.3em; }
   
-  .kicker { font: 500 22px/1 Plex; color: #3a4a66; background: rgba(255,255,255,.7); border: 1.5px solid #c9d5ea; border-radius: 999px; padding: 10px 20px; }
+  .kicker { font: 500 22px/1 Plex; color: #2e3b70; background: rgba(255,255,255,.7); border: 1.5px solid #d6c3cc; border-radius: 999px; padding: 10px 20px; }
   .main { position: absolute; left: 64px; top: 140px; width: ${render ? 700 : 1072}px; }
   h1 { font: 400 92px/1.02 Serif; letter-spacing: -0.035em; text-wrap: balance; }
-  .facts { margin-top: 22px; font: 500 27px/1.35 Plex; color: #33425e; }
+  .facts { margin-top: 22px; font: 500 27px/1.35 Plex; color: #2e3b70; }
   .warn { margin-top: 16px; font: 600 26px/1.3 Plex; color: #B42318; display: flex; gap: 12px; align-items: baseline; }
   .warn i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #B42318; transform: translateY(-2px); }
   .spec { position: absolute; right: 40px; top: 96px; width: 400px; height: 400px; object-fit: contain; filter: drop-shadow(0 24px 28px rgba(15,30,56,.22)); }
   .hz { position: absolute; left: 0; bottom: 0; width: ${W}px; height: 150px; }
-  .copy { position: absolute; left: 48px; bottom: 40px; font: 500 19px/1 Plex; color: #3a4a66; background: rgba(255,255,255,.88); border: 1.5px solid #c9d5ea; border-radius: 999px; padding: 11px 20px; }
-  .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1D4ED8; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
+  .copy { position: absolute; left: 48px; bottom: 40px; font: 500 19px/1 Plex; color: #2e3b70; background: rgba(255,255,255,.88); border: 1.5px solid #d6c3cc; border-radius: 999px; padding: 11px 20px; }
+  .url { position: absolute; right: 48px; bottom: 34px; font: 600 26px/1 Plex; color: #fff; background: #1d2f6f; border-radius: 999px; padding: 14px 26px; box-shadow: 0 10px 24px -10px rgba(15,30,56,.5); }
   </style></head><body>
   <div class="top">
     <div class="brand wordmark">Threads<span class="wm-acc">Atlas</span></div>
