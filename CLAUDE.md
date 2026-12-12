@@ -89,6 +89,8 @@ Think of the site as a house tour. Home = the entrance: one headline, the search
 - Reviewer sign-off: done for all 25 (07/12/2026). New threads stay "Draft" until reviewed. Thread pages show "Last reviewed DD/MM/YYYY" at the top (dates stored as YYYY-MM-DD).
 - Domain: threadsatlas.com (chosen by Varun 11/12/2026; threadatlas.com was not available; brand renamed ThreadAtlas to ThreadsAtlas to match; GitHub repo name unchanged). `site` in `astro.config.mjs` is already set to https://threadsatlas.com (og:url, og:image, canonical links); change it there if the domain differs.
 - Cloudflare Pages: build `npm run build`, output `dist`.
+- Launch files (12/12/2026): `public/robots.txt`, `src/pages/sitemap.xml.js` (static pages + every thread; add new top-level pages to its list), `src/pages/404.astro`, `public/_headers` (cache + security headers, Cloudflare Pages only).
+- The GitHub repo is private: every GitHub link on the site (header icon, Report a correction, Contribute) 404s for visitors until it is made public.
 
 ## Data caveats (verify before publishing)
 All content is draft. Entries list `unverified_fields`. Specifically check: NPT size range and mating notes (NPTF/NPSC), BSPP size table, the Indian standard numbers/editions (IS 2643 in particular), metric/inch stress areas and tap drills, and the pitch-matching claims in each "do not mate" reason. Cross-check against the actual standards.
