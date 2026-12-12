@@ -1,8 +1,8 @@
 // sitemap.xml built at compile time: every public page plus one URL per thread.
-// /coverage/ is noindex (draft), so it is left out.
+// 404 is left out.
 import { threads } from "../lib/threads.js";
 
-const STATIC = ["/", "/threads/", "/identify/", "/gauge/", "/compare/", "/industries/", "/sources/", "/contribute/", "/showcase/"];
+const STATIC = ["/", "/threads/", "/identify/", "/gauge/", "/compare/", "/industries/", "/sources/", "/contribute/", "/showcase/", "/privacy/", "/terms/", "/copyright/"];
 
 export function GET({ site }) {
   const base = String(site).replace(/\/$/, "");

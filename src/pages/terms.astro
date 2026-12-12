@@ -1,0 +1,47 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+const EMAIL = "contact@threadsatlas.com";
+---
+<LegalPage title="Terms of use and disclaimer" updated="12/12/2026"
+  description="The terms for using ThreadsAtlas, and the safety disclaimer for its thread data and on-screen gauge."
+  lead="By using ThreadsAtlas you agree to these terms. Please read the disclaimer: thread data goes into pressure systems, and a wrong thread can leak or fail.">
+
+  <h2 id="disclaimer">Disclaimer</h2>
+  <div class="legal-box">
+    <p><strong>ThreadsAtlas is for general information only. It is not a standard, a specification or professional engineering advice.</strong></p>
+    <ul>
+      <li>Values are taken from the standards and published documents we cite, but they may be incomplete, out of date or wrong. Pages marked Draft or “Not yet verified” have not been fully checked.</li>
+      <li>Always confirm a thread with a thread pitch gauge and a caliper before you buy or install a part, and check it against the current edition of the standard and the component maker's data.</li>
+      <li>For pressure, gas, oxygen, hydraulic, fuel or any other hazardous service, follow the component maker's instructions, your site's procedures and the applicable codes, and have a competent person check the joint.</li>
+      <li>The on-screen gauge and the identification tools give a suggestion, not proof. Screen size, calibration, wear and viewing angle all affect what you see. Do not press sharp threads against your screen.</li>
+    </ul>
+    <p>The site is provided “as is”, without any warranty that it is accurate, complete or fit for a particular purpose. You use the information at your own risk.</p>
+  </div>
+
+  <h2>Limitation of liability</h2>
+  <p>As far as the law allows, ThreadsAtlas and its contributors are not liable for any loss, damage, injury or cost arising from use of, or reliance on, the site or its data, including leaks, failures, downtime, wrong purchases or damage to equipment or screens. Nothing in these terms limits liability that cannot be limited by law.</p>
+
+  <h2>Using the content</h2>
+  <p>Thread data, page text and images are licensed under CC BY 4.0, and the site's code under the MIT licence. See <a href="/copyright/">Copyright, licence and takedown</a> for how to credit us.</p>
+
+  <h2>Names and trademarks</h2>
+  <p>Standard names, product names and company names (for example Swagelok, Parker, SAE, ISO, DIN, JIS, BSI and ASME) belong to their owners. We use them only to identify threads and cite sources. ThreadsAtlas is independent and is not endorsed by, or affiliated with, any of them. The ThreadsAtlas name and logo are not covered by the open licences.</p>
+
+  <h2>Ads, sponsors and affiliate links</h2>
+  <p>To cover running costs, the site may show ads, sponsored placements and affiliate links (we may earn a small commission if you buy through them). These are always labelled. Payments never change the thread data, the do-not-mate warnings or which products we mention.</p>
+
+  <h2>Contributions</h2>
+  <p>If you contribute through GitHub, you confirm the contribution is your own work or properly cited, contains no copied text, tables or drawings from standards or catalogues, and may be published under the site's licences. We may edit or decline any contribution.</p>
+
+  <h2>Acceptable use</h2>
+  <p>Do not attack, overload or scrape the site in a way that harms its service, and do not use it for anything unlawful. Bulk reuse of the data is welcome under the licence; the full data set is in the public repository.</p>
+
+  <h2>Changes and availability</h2>
+  <p>We may change or withdraw any page, tool or these terms at any time. The date at the top shows the latest version.</p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of India, and the courts at Bengaluru, Karnataka have jurisdiction. If you live elsewhere, you keep any rights your local consumer law gives you.</p>
+
+  <h2>Contact</h2>
+  <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a>. To report a wrong value, please use <a href="/contribute/">Contribute</a>.</p>
+</LegalPage>

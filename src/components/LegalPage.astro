@@ -1,0 +1,32 @@
+---
+// Shared shell for the legal pages (privacy, terms, copyright). Plain prose in
+// a readable column, with the "last updated" date under the title.
+import Base from "../layouts/Base.astro";
+const { title, description, updated, lead } = Astro.props;
+---
+<Base title={title} description={description}>
+  <header class="sheet-head">
+    <h1 class="display thread-title">{title}</h1>
+    <p class="lead">{lead}</p>
+    <p class="legal-date">Last updated {updated}</p>
+  </header>
+  <article class="legal">
+    <slot />
+    <nav class="legal-nav" aria-label="Legal pages">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms of use and disclaimer</a>
+      <a href="/copyright/">Copyright, licence and takedown</a>
+    </nav>
+  </article>
+</Base>
+
+<style is:global>
+  .legal-date { color: var(--muted); margin: 0.5rem 0 0; }
+  .legal { max-width: 42em; margin-inline: auto; padding-block: 2rem 4rem; }
+  .legal h2 { margin: 2.4rem 0 0.6rem; }
+  .legal p, .legal li { line-height: 1.6; }
+  .legal ul, .legal ol { padding-left: 1.3rem; }
+  .legal li + li { margin-top: 0.35rem; }
+  .legal .legal-box { border: 1.5px solid var(--rule-strong, var(--rule)); border-radius: 0.75rem; padding: 1rem 1.2rem; margin: 1.2rem 0; }
+  .legal-nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+</style>

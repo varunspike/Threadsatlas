@@ -7,7 +7,7 @@ import Share from "../components/Share.astro";
 const REPO = "https://github.com/varunspike/Threadatlas";
 const ways = [
   { t: "Report a wrong or missing value", d: "Tell us the page, the right value and its source. No code needed.", href: `${REPO}/issues/new?template=data-correction.md`, cta: "Report a correction" },
-  { t: "Ask for a new thread", d: "Check the coverage page first, then tell us the thread, its standard and its look-alikes.", href: `${REPO}/issues/new?template=new-thread.md`, cta: "Suggest a thread" },
+  { t: "Ask for a new thread", d: "Tell us the thread, its standard and its look-alikes.", href: `${REPO}/issues/new?template=new-thread.md`, cta: "Suggest a thread" },
   { t: "Edit a page yourself", d: "Each thread is one YAML file in the repository. Change it and open a pull request.", href: `${REPO}/blob/main/CONTRIBUTING.md`, cta: "Read the full guide" },
 ];
 const rules = [
@@ -43,7 +43,7 @@ const steps = [
         </li>
       ))}
     </ul>
-    <p class="ct-note">Issues and pull requests use GitHub, which needs a free account. See also <a href="/coverage/">what is covered so far</a>.</p>
+    <p class="ct-note">Issues and pull requests use GitHub, which needs a free account. Planned threads are listed in <a href={`${REPO}/blob/main/roadmap.yaml`} rel="noopener">roadmap.yaml</a>.</p>
   </section>
 
   <section class="band ct" aria-labelledby="ct-rules">

@@ -1,0 +1,45 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+const EMAIL = "contact@threadsatlas.com";
+const REPO = "https://github.com/varunspike/Threadatlas";
+---
+<LegalPage title="Copyright, licence and takedown" updated="12/12/2026"
+  description="How ThreadsAtlas content is licensed, how to credit it, and how to report material that infringes your rights."
+  lead="ThreadsAtlas is open: you may reuse its data, text and images with credit. If you believe something on the site infringes your copyright or other rights, tell us and we will act quickly.">
+
+  <h2>Licences</h2>
+  <ul>
+    <li><strong>Thread data, page text and images</strong> (specimen renders, link-preview cards and the drawings generated from the data): © 2026 ThreadsAtlas, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>. You may copy, adapt and use them, commercially too, if you give credit.</li>
+    <li><strong>Code</strong> (the site, scripts and schema): <a href={`${REPO}/blob/main/LICENSE`} rel="noopener">MIT licence</a>.</li>
+    <li><strong>Not licensed:</strong> the ThreadsAtlas name and logo, and anything we cite from others (standards, supplier guides, catalogues), which stay with their owners.</li>
+  </ul>
+  <p>Full details: <a href={`${REPO}/blob/main/LICENSE-DATA.md`} rel="noopener">LICENSE-DATA.md</a>.</p>
+
+  <h2>How to credit us</h2>
+  <p class="legal-box">“Source: ThreadsAtlas (threadsatlas.com), CC BY 4.0”, with a link to the page you used, and say if you changed anything.</p>
+
+  <h2>How we treat others' work</h2>
+  <p>We cite standards and published documents and give values in our own words. We do not copy their text, tables, drawings or images. If we have got this wrong, we want to know.</p>
+
+  <h2>Reporting infringement (takedown notice)</h2>
+  <p>Email <a href={`mailto:${EMAIL}?subject=Takedown%20notice`}>{EMAIL}</a> with the subject “Takedown notice” and include:</p>
+  <ol>
+    <li>Your name, organisation and contact details.</li>
+    <li>The work you own (or are authorised to act for), and proof of that where you can.</li>
+    <li>The exact page address(es) on threadsatlas.com and what on each page you object to.</li>
+    <li>Why you believe it infringes your rights.</li>
+    <li>A statement that the information in your notice is accurate and that you are the owner or authorised to act for the owner.</li>
+  </ol>
+
+  <h2>What happens next</h2>
+  <ul>
+    <li>We acknowledge your notice within 2 working days.</li>
+    <li>If the notice is complete and the claim is plausible, we remove or disable the material within 36 hours of acknowledging it, while we look into it.</li>
+    <li>We tell the person who contributed the material, where we know who that is, and they may reply.</li>
+    <li>We restore the material only if the claim is withdrawn, shown to be unfounded, or a court so orders; otherwise it stays removed.</li>
+  </ul>
+  <p>Repeat or deliberate infringement by a contributor leads to their contributions being refused.</p>
+
+  <h2>Other concerns</h2>
+  <p>For trademark, privacy, safety or other legal concerns, write to the same address. For a wrong value or a missing source, please <a href="/contribute/">report a correction</a> instead.</p>
+</LegalPage>
