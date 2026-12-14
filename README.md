@@ -1,8 +1,10 @@
 # ThreadsAtlas
 
-A free, open reference for industrial threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.
+A free, open-source reference for industrial fitting threads: what each one is, how it seals, where it is used, and the look-alikes it must never be mated with.
 
-Website: [threadsatlas.com](https://threadsatlas.com) (launching soon)
+Website: **[threadsatlas.com](https://threadsatlas.com)**
+
+ThreadsAtlas is free to use, with no accounts or paywall, and always will be. The code is MIT and the data is CC BY 4.0, so anyone can reuse it. Any ads or sponsorships will only cover running costs, will be clearly labelled and will never change the data.
 
 ## What is in it
 
@@ -13,14 +15,14 @@ Website: [threadsatlas.com](https://threadsatlas.com) (launching soon)
 - **Identify**: four checks with a caliper and a pitch gauge.
 - **Industries**: which threads you are likely to meet in each industry.
 
-Always confirm a thread with a pitch gauge and caliper before you buy or fit a part, and follow the component maker's instructions for pressure, gas and oxygen service.
+Always confirm a thread with a pitch gauge and caliper before you buy or fit a part, and follow the component maker's instructions for pressure, gas and oxygen service. See the [disclaimer](https://threadsatlas.com/terms/#disclaimer).
 
 ## Contributing
 
 Anyone can help, with or without code:
 
-- **Found a wrong value?** Open a [data correction issue](https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md) with the right value and its source.
-- **Missing a thread?** Open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md).
+- **Found a wrong value?** Open a [data correction issue](https://github.com/varunspike/Threadsatlas/issues/new?template=data-correction.md) with the right value and its source.
+- **Missing a thread?** Open a [new thread issue](https://github.com/varunspike/Threadsatlas/issues/new?template=new-thread.md).
 - **Want to edit a page?** Each thread is one YAML file in `threads/`. Change it and open a pull request.
 
 The key rules: every number needs a cited source (a standard or published guide, with its edition and page), write in your own words (never paste from standards or catalogues), and mark anything you have not checked as unverified.
@@ -38,7 +40,9 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the static site to `dist/`.
+`npm run build` writes the static site to `dist/`. Every merge to `main` is built and published to threadsatlas.com by Cloudflare Pages, and every pull request gets its own preview link.
+
+No secrets are needed to build the site. Google Analytics runs only on the live site (its ID is a build setting on Cloudflare, not in the code) and only after a visitor accepts cookies.
 
 ## Project layout
 
@@ -51,6 +55,11 @@ npm run dev
 | `validate.py` | Checks every data file against the schema |
 | `src/` | The Astro site: pages, components, styles and drawing code |
 | `scripts/` | Render scripts for specimen images and link-preview cards |
+
+## Contact
+
+- Data errors and new threads: open an issue (links above).
+- Copyright, privacy, security or anything else: **admin@threadsatlas.com**. Please report security problems by email rather than in a public issue.
 
 ## Licence
 
