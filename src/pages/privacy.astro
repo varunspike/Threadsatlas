@@ -1,10 +1,13 @@
 ---
 import LegalPage from "../components/LegalPage.astro";
-const EMAIL = "contact@threadsatlas.com";
+import { CONTACT_EMAIL as EMAIL, OPERATOR } from "../lib/site.js";
 ---
-<LegalPage title="Privacy" updated="12/12/2026"
+<LegalPage title="Privacy" updated="14/12/2026"
   description="What ThreadsAtlas collects (very little), why, and your rights."
   lead="ThreadsAtlas is a free reference. You do not need an account, and we do not sell, rent or share personal data. This page explains the little we do collect.">
+
+  <h2>Who we are</h2>
+  <p>This site is run by {OPERATOR}. Contact: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We do not sell anything, take payments or send newsletters.</p>
 
   <h2>What we collect</h2>
   <ul>
@@ -17,7 +20,7 @@ const EMAIL = "contact@threadsatlas.com";
     <li><strong>Cloudflare Web Analytics (always on, no cookies).</strong> Counts page views, the pages visited, the referring site, and the country, browser and device type. It sets no cookies and does not identify you or follow you across sites. We see only totals.</li>
     <li><strong>Google Analytics 4 (only if you accept).</strong> When you first visit, we ask before loading it. If you accept, it is loaded through Google Tag Manager, and Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_…</code>, kept for up to 2 years) to tell new visits from returning ones and to show how people move through the site. Google processes this data for us under <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>, and it may be processed outside your country. Google Analytics 4 does not store IP addresses. We have not linked it to advertising, and we do not use it to build profiles of you.</li>
   </ul>
-  <p>If you reject, or ignore the banner, neither Google Tag Manager nor Google Analytics loads. You can change your mind at any time with <a href="#analytics" data-consent-open>Cookie settings</a> (also in the footer). Rejecting after accepting deletes the Google Analytics cookies on this site. Your choice is saved in your browser.</p>
+  <p>If you reject, or ignore the banner, neither Google Tag Manager nor Google Analytics loads. The full list of cookies and browser storage is on the <a href="/cookies/">Cookie policy</a> page. You can change your mind at any time with <a href="#analytics" data-consent-open>Cookie settings</a> (also in the footer). Rejecting after accepting deletes the Google Analytics cookies on this site. Your choice is saved in your browser.</p>
   <p>We do not use advertising cookies. If we add ads or other services that use cookies, we will update this page first and ask for your consent where the law requires it.</p>
 
   <h2>Settings saved on your device</h2>
@@ -29,8 +32,8 @@ const EMAIL = "contact@threadsatlas.com";
   <h2>Contributions on GitHub</h2>
   <p>If you report a correction or edit a page through GitHub, your GitHub username and what you write are public on GitHub, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub's privacy statement</a>.</p>
 
-  <h2>Your rights</h2>
-  <p>You can ask us what personal data we hold about you, and ask us to correct or delete it, by emailing <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. We reply within 30 days. This applies under India's Digital Personal Data Protection Act, 2023, the EU and UK GDPR, and similar laws where you live.</p>
+  <h2 id="delete">Your rights and deleting your data</h2>
+  <p>You can ask us what personal data we hold about you, and ask us to correct or delete it, by emailing <a href={`mailto:${EMAIL}?subject=Data%20request`}>{EMAIL}</a> with the subject “Data request”. We reply within 30 days. Because Google Analytics data is not linked to your name, the quickest way to remove it is to choose Reject in <a href="#analytics" data-consent-open>Cookie settings</a>, which deletes its cookies from your browser; Google deletes the stored analytics data at the end of the retention period set in our Google Analytics account (2 to 14 months). Cloudflare Web Analytics keeps no personal data to delete. This applies under India's Digital Personal Data Protection Act, 2023, the EU and UK GDPR, and similar laws where you live.</p>
 
   <h2>Children</h2>
   <p>ThreadsAtlas is a technical reference for working adults and is not aimed at children.</p>

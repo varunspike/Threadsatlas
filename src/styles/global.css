@@ -554,7 +554,7 @@ a.cov-family-name:hover { color: var(--line); text-decoration: underline; }
 }
 .ind:hover, .ind.lit { border-color: var(--ink); }
 .ind[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: var(--on-solid); }
-.ind[aria-pressed="true"] .ind-count { color: var(--solid-muted); }
+.ind[aria-pressed="true"] .ind-count { color: var(--on-solid); }
 .ind-count { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .imap-board { display: grid; gap: 1.1rem; }
 .imap-fam-name { display: inline-block; font-size: 0.9rem; font-weight: 500; color: var(--muted); margin: 0 0 0.4rem; padding-right: 0.5rem; background: var(--paper); }
