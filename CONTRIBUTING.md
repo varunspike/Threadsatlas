@@ -10,8 +10,8 @@ The same guide, in shorter form, is on the site at [threadsatlas.com/contribute]
 
 | You want to | Do this |
 | --- | --- |
-| Report a wrong or missing value | Open a [data correction issue](https://github.com/varunspike/Threadatlas/issues/new?template=data-correction.md). No code needed. |
-| Ask for a thread that has no page yet | Check `roadmap.yaml` and the [thread list](https://threadsatlas.com/threads/) first, then open a [new thread issue](https://github.com/varunspike/Threadatlas/issues/new?template=new-thread.md). |
+| Report a wrong or missing value | Open a [data correction issue](https://github.com/varunspike/Threadsatlas/issues/new?template=data-correction.md). No code needed. |
+| Ask for a thread that has no page yet | Check `roadmap.yaml` and the [thread list](https://threadsatlas.com/threads/) first, then open a [new thread issue](https://github.com/varunspike/Threadsatlas/issues/new?template=new-thread.md). |
 | Fix or add a thread yourself | Edit the YAML file and open a pull request (see below). |
 | Improve the website | Open a pull request against the site code in `src/`. |
 
@@ -77,7 +77,7 @@ node scripts/render-og.mjs
 
 ## Website code
 
-The site is built with Astro 5 and plain CSS, and has no tracking scripts. If you change the design, keep to these rules:
+The site is built with Astro 5 and plain CSS. The only third-party script is Google Analytics, loaded after a visitor accepts cookies; do not add other third-party scripts, fonts or embeds (and if one is ever needed, update `/privacy/` and `/cookies/` first). If you change the design, keep to these rules:
 
 - Legibility first. All sizes in rem, so the site's text-size setting works.
 - Red is only for "do not mate". Use amber for other warnings.

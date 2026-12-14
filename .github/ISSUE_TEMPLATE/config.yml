@@ -3,3 +3,6 @@ contact_links:
   - name: How to contribute
     url: https://threadsatlas.com/contribute/
     about: The rules for sources, copyright and reviews.
+  - name: Copyright, privacy or security
+    url: https://threadsatlas.com/copyright/
+    about: Takedown requests and private reports go to admin@threadsatlas.com, not a public issue.
