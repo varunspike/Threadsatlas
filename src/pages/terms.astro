@@ -1,10 +1,13 @@
 ---
 import LegalPage from "../components/LegalPage.astro";
-const EMAIL = "contact@threadsatlas.com";
+import { CONTACT_EMAIL as EMAIL, OPERATOR } from "../lib/site.js";
 ---
-<LegalPage title="Terms of use and disclaimer" updated="12/12/2026"
+<LegalPage title="Terms of use and disclaimer" updated="14/12/2026"
   description="The terms for using ThreadsAtlas, and the safety disclaimer for its thread data and on-screen gauge."
   lead="By using ThreadsAtlas you agree to these terms. Please read the disclaimer: thread data goes into pressure systems, and a wrong thread can leak or fail.">
+
+  <h2>Who runs the site</h2>
+  <p>{OPERATOR}. The site is free to use: there are no accounts, purchases, subscriptions or fees, so there is nothing to refund.</p>
 
   <h2 id="disclaimer">Disclaimer</h2>
   <div class="legal-box">

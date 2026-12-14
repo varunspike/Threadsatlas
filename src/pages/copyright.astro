@@ -1,9 +1,9 @@
 ---
 import LegalPage from "../components/LegalPage.astro";
-const EMAIL = "contact@threadsatlas.com";
+import { CONTACT_EMAIL as EMAIL } from "../lib/site.js";
 const REPO = "https://github.com/varunspike/Threadatlas";
 ---
-<LegalPage title="Copyright, licence and takedown" updated="12/12/2026"
+<LegalPage title="Copyright, licence and takedown" updated="14/12/2026"
   description="How ThreadsAtlas content is licensed, how to credit it, and how to report material that infringes your rights."
   lead="ThreadsAtlas is open: you may reuse its data, text and images with credit. If you believe something on the site infringes your copyright or other rights, tell us and we will act quickly.">
 
@@ -14,6 +14,14 @@ const REPO = "https://github.com/varunspike/Threadatlas";
     <li><strong>Not licensed:</strong> the ThreadsAtlas name and logo, and anything we cite from others (standards, supplier guides, catalogues), which stay with their owners.</li>
   </ul>
   <p>Full details: <a href={`${REPO}/blob/main/LICENSE-DATA.md`} rel="noopener">LICENSE-DATA.md</a>.</p>
+
+  <h2>Fonts, icons and libraries we use</h2>
+  <ul>
+    <li>Source Serif 4 (Adobe) and IBM Plex Sans (IBM): SIL Open Font License 1.1, served from this site through the Fontsource packages.</li>
+    <li>WhatsApp and X logos on the share buttons: Simple Icons, CC0. The other icons and all drawings, renders and preview cards are our own.</li>
+    <li>Site software: Astro (MIT) and Lenis (MIT). Three.js (MIT) is used only to make the specimen renders, not on the site.</li>
+  </ul>
+  <p>We do not use stock photos or images from catalogues or standards.</p>
 
   <h2>How to credit us</h2>
   <p class="legal-box">“Source: ThreadsAtlas (threadsatlas.com), CC BY 4.0”, with a link to the page you used, and say if you changed anything.</p>

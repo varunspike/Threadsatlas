@@ -1,0 +1,33 @@
+---
+import LegalPage from "../components/LegalPage.astro";
+import { CONTACT_EMAIL as EMAIL } from "../lib/site.js";
+---
+<LegalPage title="Cookie policy" updated="14/12/2026"
+  description="Every cookie and browser setting ThreadsAtlas uses, why, and how to change your choice."
+  lead="We use as little as we can. Analytics cookies are set only if you accept them; everything else stays in your own browser and is never sent to us.">
+
+  <h2>Cookies (only if you accept)</h2>
+  <ul>
+    <li><strong><code>_ga</code></strong> (Google Analytics, up to 2 years): tells one visit from another.</li>
+    <li><strong><code>_ga_…</code></strong> (Google Analytics, up to 2 years): keeps the state of your current visit.</li>
+  </ul>
+  <p>These load only after you choose Accept on the banner. If you choose Reject, or ignore the banner, no cookies are set.</p>
+
+  <h2>Always on, no cookies</h2>
+  <p>Cloudflare Web Analytics counts visits without cookies or any identifier, so it needs no consent. Cloudflare, which serves the site, may set a strictly necessary security cookie (such as <code>__cf_bm</code>) to block bots; it holds no personal profile.</p>
+
+  <h2>Settings kept in your browser</h2>
+  <p>These are stored in your browser's local storage, not as cookies, and never leave your device:</p>
+  <ul>
+    <li><code>ta-consent</code>: your Accept or Reject choice.</li>
+    <li><code>ta-theme</code> and <code>ta-textsize</code>: light or dark mode and text size.</li>
+    <li><code>ta-pxmm</code>: your on-screen gauge calibration.</li>
+    <li><code>ta-recent</code>: the last few threads you viewed, for “Pick up where you left off”.</li>
+  </ul>
+
+  <h2>Change your choice</h2>
+  <p><a href="#" data-consent-open>Open cookie settings</a> (also in the footer of every page). Choosing Reject after Accept deletes the Google Analytics cookies. You can also clear this site's data in your browser at any time.</p>
+
+  <h2>Questions</h2>
+  <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a>. See also our <a href="/privacy/">Privacy policy</a>.</p>
+</LegalPage>

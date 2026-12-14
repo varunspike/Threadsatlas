@@ -13,7 +13,7 @@ const GA_ID = (import.meta.env.PUBLIC_GA_ID || "").trim();
   <div class="ck" id="ck" role="dialog" aria-label="Cookie choice" hidden data-ga={GA_ID}>
     <p class="ck-t">
       May we use Google Analytics cookies to see which pages help people most? We never use them for ads.
-      <a href="/privacy/#analytics">Privacy</a>
+      <a href="/cookies/">Cookie policy</a>
     </p>
     <div class="ck-b">
       <button type="button" class="ck-btn ck-yes" data-ck="granted">Accept</button>
@@ -81,6 +81,7 @@ const GA_ID = (import.meta.env.PUBLIC_GA_ID || "").trim();
   .ck-b { display: flex; gap: 0.6rem; flex-wrap: wrap; }
   .ck-btn { font: inherit; font-weight: 600; padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer; border: 1.5px solid var(--solid, #1d2f6f); }
   .ck-yes { background: var(--solid, #1d2f6f); color: var(--on-solid, #fff); }
-  .ck-no { background: transparent; color: var(--ink, #1d2f6f); }
+  .ck-no { background: var(--solid, #1d2f6f); color: var(--on-solid, #fff); }
+  html.sc-dark .ck { --sheet: #18235a; --ink: #f6eef1; --rule-strong: #3d4a8c; --solid: #8390fa; --on-solid: #111a42; --line: #aab2ff; }
   .ck-btn:focus-visible { outline: 3px solid var(--line, #3d49c2); outline-offset: 2px; }
 </style>

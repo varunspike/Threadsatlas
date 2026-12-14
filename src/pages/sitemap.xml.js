@@ -2,7 +2,7 @@
 // 404 is left out.
 import { threads } from "../lib/threads.js";
 
-const STATIC = ["/", "/threads/", "/identify/", "/gauge/", "/compare/", "/industries/", "/sources/", "/contribute/", "/showcase/", "/privacy/", "/terms/", "/copyright/"];
+const STATIC = ["/", "/threads/", "/identify/", "/gauge/", "/compare/", "/industries/", "/sources/", "/contribute/", "/showcase/", "/privacy/", "/terms/", "/cookies/", "/copyright/"];
 
 export function GET({ site }) {
   const base = String(site).replace(/\/$/, "");
