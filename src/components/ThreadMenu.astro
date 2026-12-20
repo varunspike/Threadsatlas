@@ -23,7 +23,7 @@ const groups = Object.keys(FAMILY_LABELS)
       <div class="tmenu-groups">
         {groups.map((g) => (
           <section class="tmenu-group" data-group>
-            <h2 class="tmenu-fam">{g.label}</h2>
+            <p class="tmenu-fam">{g.label}</p>
             <ul>
               {g.items.map((t) => (
                 <li data-k={[t.core.name, ...(t.core.aliases ?? []), g.label].join(" ").toLowerCase()}>

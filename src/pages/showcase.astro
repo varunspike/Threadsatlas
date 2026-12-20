@@ -60,6 +60,14 @@ const start = Math.max(0, items.findIndex((i) => i.id === "npt"));
 <title>Showcase | ThreadsAtlas</title>
 <meta name="description" content="A museum shelf of industrial threads. Turn each specimen out, then open it." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="canonical" href={new URL("/showcase/", Astro.site).href} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ThreadsAtlas" />
+<meta property="og:title" content="Showcase" />
+<meta property="og:description" content="A museum shelf of industrial threads. Turn each specimen out, then open it." />
+<meta property="og:url" content={new URL("/showcase/", Astro.site).href} />
+<meta property="og:image" content={new URL("/og/default.jpg", Astro.site).href} />
+<meta name="twitter:card" content="summary_large_image" />
 <script is:inline>
   // Same theme as the rest of the site (header "Display" setting, saved as ta-theme),
   // else the system setting. Applied before paint.

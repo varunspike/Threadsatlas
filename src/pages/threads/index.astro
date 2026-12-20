@@ -32,7 +32,7 @@ const sorted = criticalPairs().sort((x, y) => familyRank(x.a) - familyRank(y.a))
 const firstOfFamily = sorted.filter((p, i) => sorted.findIndex((q) => q.a.core.family === p.a.core.family) === i);
 const pairs = [...firstOfFamily, ...sorted.filter((p) => !firstOfFamily.includes(p))];
 ---
-<Base wide title="All threads" description="Every thread type on ThreadsAtlas, grouped by family, with the look-alike pairs that cause failures.">
+<Base wide title="All threads" docTitle="Pipe and fitting thread types: every thread, by family | ThreadsAtlas" description="Every thread type on ThreadsAtlas, grouped by family, with the look-alike pairs that cause failures.">
   <header class="sheet-head">
     <h1 class="display thread-title">All threads</h1>
     <p class="lead">{threads.length} thread types in {groups.length} families. Each page has a drawing, sizes and a do-not-mate list.</p>
