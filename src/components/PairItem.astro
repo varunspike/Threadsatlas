@@ -1,8 +1,10 @@
 ---
 import { threadRef, getThread, shortName } from "../lib/threads.js";
+import { versusFor } from "../lib/versus.js";
 const { p } = Astro.props;
 const b = threadRef(p.b, p.a.core.slug);
 const bt = getThread(p.b);
+const vs = bt && versusFor(p.a.core.slug, p.b);
 ---
 <li class="pair">
   <p class="pair-names">
@@ -11,4 +13,5 @@ const bt = getThread(p.b);
     {bt ? <a href={`${b.href}#dnm`}>{shortName(bt)}</a> : <span>{b.label}</span>}
   </p>
   <p class="pair-reason">{p.reason}</p>
+  {vs && <p class="pair-reason"><a href={`/compare/${vs.slug}/`}>{vs.title} compared</a></p>}
 </li>

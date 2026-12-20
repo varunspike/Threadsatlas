@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import Share from "../components/Share.astro";
 import { threads, FAMILY_LABELS, sealsOn } from "../lib/threads.js";
 import { isRounded } from "../lib/drawing.js";
+import { versusPages } from "../lib/versus.js";
 
 const data = threads
   .filter((t) => (t.core.sizes ?? []).length)
@@ -86,8 +87,21 @@ const families = [...new Set(data.map((t) => t.family))];
     <p class="fine">Differences are highlighted. Sizes come from each thread's page; draft values are marked there. Always confirm with a gauge before you fit or buy.</p>
   </div>
 
+  <section class="vs-index" aria-labelledby="vs-index-title">
+    <h2 id="vs-index-title" class="sheet-title">Look-alike pairs</h2>
+    <p class="fine">Threads that are often mixed up, each on its own page with the sizes that start together and how to tell them apart.</p>
+    <ul class="vs-index-list">
+      {versusPages.map((v) => <li><a href={`/compare/${v.slug}/`}>{v.title}</a>{v.sev === "critical" && <span class="sr-only"> (do not mate)</span>}</li>)}
+    </ul>
+  </section>
+
   <script type="application/json" id="cmpt-data" set:html={JSON.stringify(data)} />
 </Base>
+
+<style>
+  .vs-index { margin-top: 3rem; }
+  .vs-index-list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0.4rem 1.2rem; }
+</style>
 
 <script>
   import { profileEdge } from "../lib/drawing.js";
