@@ -1,0 +1,219 @@
+---
+// One page per look-alike pair (for example /compare/npt-vs-bspt/), built
+// from the two threads' data: the do-not-mate reasons, the sizes that start
+// together, both profiles at one scale, and what tells them apart.
+import Base from "../../layouts/Base.astro";
+import Share from "../../components/Share.astro";
+import { FAMILY_LABELS, PRESSURE_FAMILIES, sealsOn, pitchRange, shortName } from "../../lib/threads.js";
+import { versusPages, differences } from "../../lib/versus.js";
+import { profileEdge, isRounded } from "../../lib/drawing.js";
+
+export function getStaticPaths() {
+  return versusPages.map((v) => ({ params: { pair: v.slug }, props: { v } }));
+}
+
+const { v } = Astro.props;
+const { a, b, sev, notes, sizes, title } = v;
+const A = shortName(a), B = shortName(b);
+const fmt = (n, d = 2) => (n == null ? "–" : String(Math.round(n * 10 ** d) / 10 ** d));
+const pitchText = (s, p) => (s.tpi ? `${s.tpi} TPI (${fmt(p, 3)} mm)` : `${fmt(p, 3)} mm`);
+const range = (t) => {
+  const r = pitchRange(t);
+  if (!r) return "–";
+  return r[0] === r[1] ? `${fmt(r[0], 3)} mm` : `${fmt(r[0], 3)} to ${fmt(r[1], 3)} mm`;
+};
+const sizeRows = sizes.map((s) => ({
+  ...s,
+  pitchCell: s.dp > 0.001 ? `${pitchText(s.a, s.pa)} / ${pitchText(s.b, s.pb)}` : pitchText(s.a, s.pa),
+  odCell: `${fmt(s.da)} / ${fmt(s.db)} mm`,
+  diffCell: `${s.dp <= 0.001 ? "Same pitch" : `Pitch ${fmt(s.dp * 100, 1)} % apart`}, diameter ${fmt(Math.abs(s.da - s.db))} mm apart`,
+}));
+const pressure = PRESSURE_FAMILIES.has(a.core.family) || PRESSURE_FAMILIES.has(b.core.family);
+const draft = a.meta.status === "draft" || b.meta.status === "draft";
+
+// Side-by-side facts; rows where both are empty are left out.
+const rows = [
+  ["Family", FAMILY_LABELS[a.core.family], FAMILY_LABELS[b.core.family]],
+  ["Thread angle", `${a.core.angle_deg}°`, `${b.core.angle_deg}°`],
+  ["Form", a.core.geometry === "tapered" ? "Tapered" : "Parallel", b.core.geometry === "tapered" ? "Tapered" : "Parallel"],
+  ["Taper", a.modules?.pipe_sealing?.taper?.ratio ?? (a.core.geometry === "tapered" ? "Yes" : "None"), b.modules?.pipe_sealing?.taper?.ratio ?? (b.core.geometry === "tapered" ? "Yes" : "None")],
+  ["Pitch range", range(a), range(b)],
+  ["Crest and root", a.core.crest_root, b.core.crest_root],
+  ["Seals on", sealsOn(a), sealsOn(b)],
+  ["Standard", a.core.standards[0]?.designation, b.core.standards[0]?.designation],
+  ["Found mostly in", a.core.regions?.join(", "), b.core.regions?.join(", ")],
+  ["Indian standard", a.core.india_equivalent, b.core.india_equivalent],
+].filter(([, x, y]) => x || y);
+
+// Both profiles over each other at one scale, for the first size pair that
+// starts together (else each thread's middle size).
+const pick = sizes[0] ?? (() => {
+  const mid = (t) => {
+    const ss = (t.core.sizes ?? []).filter((s) => s.pitch_mm || s.tpi);
+    return ss[Math.floor(ss.length / 2)];
+  };
+  const sa = mid(a), sb = mid(b);
+  if (!sa || !sb) return null;
+  return { a: sa, b: sb, pa: sa.pitch_mm ?? 25.4 / sa.tpi, pb: sb.pitch_mm ?? 25.4 / sb.tpi };
+})();
+const W = 960, H = 220;
+let draw = null;
+if (pick) {
+  const scale = 150 / Math.max(pick.pa, pick.pb); // px per mm: the coarser pitch spans 150 px
+  const edge = (t, s, p) => profileEdge({
+    x0: 20, teeth: Math.ceil((W - 20) / (p * scale)), pitch: p * scale,
+    angle: s.angle_deg ?? t.core.angle_deg, rootY: 170, rounded: isRounded(t.core),
+    taper: t.core.geometry === "tapered" ? -0.03 : 0,
+  });
+  draw = { ea: edge(a, pick.a, pick.pa), eb: edge(b, pick.b, pick.pb) };
+}
+
+const diffs = differences(a, b);
+const toolHref = pick ? `/compare/?a=${a.core.slug}&as=${encodeURIComponent(pick.a.designation)}&b=${b.core.slug}&bs=${encodeURIComponent(pick.b.designation)}` : "/compare/";
+const headline = sev === "critical" ? `Do not mate ${A} with ${B}` : `Avoid mating ${A} with ${B}`;
+const description = `${A} vs ${B}: ${sizes.length ? "sizes that look alike and start together, " : ""}thread angle, taper, pitch and seal side by side, how to tell them apart, and why they must not be mated.`;
+const url = new URL(`/compare/${v.slug}/`, Astro.site).href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: `${title}: how to tell them apart`,
+    description,
+    url,
+    dateModified: [a.meta.last_verified, b.meta.last_verified].filter(Boolean).sort().pop(),
+    inLanguage: "en",
+    license: "https://creativecommons.org/licenses/by/4.0/",
+    publisher: { "@type": "Organization", name: "ThreadsAtlas", url: Astro.site.href },
+    about: [a.core.name, b.core.name],
+    isAccessibleForFree: true,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Compare threads", item: new URL("/compare/", Astro.site).href },
+      { "@type": "ListItem", position: 2, name: title, item: url },
+    ],
+  },
+];
+---
+<Base title={title} docTitle={`${title}: differences and how to tell them apart`} description={description} ogType="article" jsonLd={jsonLd}>
+  <header class="sheet-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/compare/">Compare threads</a><span aria-hidden="true">/</span><span>{title}</span></nav>
+    <h1 class="display thread-title">{title}</h1>
+    <p class="lead">
+      <a href={`/threads/${a.core.slug}/`}>{a.core.name}</a> and <a href={`/threads/${b.core.slug}/`}>{b.core.name}</a>:
+      how they differ, which sizes are easy to mix up, and how to tell them apart.
+    </p>
+    {draft && <p class="fine">One of these pages is still a draft and not yet reviewed.</p>}
+    <div class="share-row"><Share text={`${title}: how to tell them apart`} /></div>
+  </header>
+
+  <section class="dnm" aria-labelledby="vs-verdict">
+    <div class="dnm-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="dnm-icon"><circle cx="12" cy="12" r="10" /><line x1="5" y1="5" x2="19" y2="19" /></svg>
+      <h2 id="vs-verdict">{headline}</h2>
+    </div>
+    <ul class="dnm-list">
+      {notes.map((n) => (
+        <li class={`dnm-item sev-${n.sev}`}>
+          <p class="dnm-name">From the <a href={`/threads/${n.from.core.slug}/#dnm`}>{shortName(n.from)}</a> page</p>
+          <p class="dnm-reason">{n.reason}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <aside class:list={["safety", { "safety-strong": pressure }]} aria-label="Safety note">
+    <p>
+      <strong>Confirm before you buy or install.</strong> Check the part with a thread pitch gauge and a vernier caliper
+      (<a href="/identify/">how to measure</a>).
+      {pressure && " A wrong thread on a pressure system can leak or blow out. For gas, oxygen, steam, high pressure or hazardous media, confirm the thread type and rating with the component maker."}
+    </p>
+  </aside>
+
+  {sizes.length > 0 && (
+    <section class="vs-block" aria-labelledby="vs-sizes">
+      <h2 id="vs-sizes" class="sheet-title">Sizes that look alike</h2>
+      <p class="fine">These sizes are within 4 % on both pitch and outside diameter, so they can start together by hand. Outside diameters are the nominal values from each thread's page, not measured crest diameters, so the real gap can be smaller.</p>
+      <div class="table-wrap" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">{A} size</th><th scope="col">{B} size</th><th scope="col" class="num">Pitch</th><th scope="col" class="num">Outside diameter</th><th scope="col">Difference</th></tr></thead>
+          <tbody>
+            {sizeRows.map((s) => (
+              <tr>
+                <th scope="row">{String(s.a.designation)}</th>
+                <td>{String(s.b.designation)}</td>
+                <td class="num">{s.pitchCell}</td>
+                <td class="num">{s.odCell}</td>
+                <td>{s.diffCell}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {draw && (
+    <figure class="gauge-sheet cmpt-sheet vs-block">
+      <div class="gauge-head">
+        <p class="gauge-name">{A} {String(pick.a.designation)} and {B} {String(pick.b.designation)} at the same scale</p>
+        <p class="gauge-scale">Enlarged; taper exaggerated</p>
+      </div>
+      <svg class="vs-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${A} and ${B} thread profiles drawn over each other`}>
+        <path d={draw.ea.d} fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round" />
+        <path d={draw.eb.d} fill="none" stroke="var(--danger)" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" />
+      </svg>
+      <figcaption class="gauge-foot">
+        <p><span class="cmpt-key key-a"></span> {A} ({a.core.angle_deg}°) &nbsp; <span class="cmpt-key key-b"></span> {B} ({b.core.angle_deg}°)</p>
+        <p class="fine">Both start together at the left. Crests that drift apart along the length mean a different pitch; different flank slopes mean a different angle. <a href={toolHref}>Try other sizes in the comparison tool</a>.</p>
+      </figcaption>
+    </figure>
+  )}
+
+  <section class="vs-block" aria-labelledby="vs-side">
+    <h2 id="vs-side" class="sheet-title">Side by side</h2>
+    <div class="table-wrap" tabindex="0">
+      <table class="cmpt-table vs-side">
+        <thead><tr><th scope="col"><span class="sr-only">Detail</span></th><th scope="col">{A}</th><th scope="col">{B}</th></tr></thead>
+        <tbody>
+          {rows.map(([k, x, y]) => (
+            <tr class:list={{ diff: x !== y }}><th scope="row">{k}</th><td>{x ?? "–"}</td><td>{y ?? "–"}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {diffs.length > 0 && (
+    <section class="vs-block" aria-labelledby="vs-tell">
+      <h2 id="vs-tell" class="sheet-title">How to tell them apart</h2>
+      <ul class="vs-list">{diffs.map((d) => <li>{d}</li>)}</ul>
+      <p class="fine">
+        Full method: <a href={`/threads/${a.core.slug}/#identify`}>identify {A}</a>, <a href={`/threads/${b.core.slug}/#identify`}>identify {B}</a>,
+        or hold the part to the <a href={`/gauge/?t=${a.core.slug}`}>on-screen gauge</a>.
+      </p>
+    </section>
+  )}
+
+  <section class="vs-block" aria-labelledby="vs-more">
+    <h2 id="vs-more" class="sheet-title">Full pages</h2>
+    <ul class="vs-list">
+      <li><a href={`/threads/${a.core.slug}/`}>{a.core.name}</a>: sizes, sealing, standards and where it is used.</li>
+      <li><a href={`/threads/${b.core.slug}/`}>{b.core.name}</a>: sizes, sealing, standards and where it is used.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .vs-block { margin-top: 2.4rem; }
+  .vs-block .sheet-title { margin-bottom: 0.6rem; }
+  .vs-block .table-wrap { margin-top: 0.8rem; }
+  .vs-svg { display: block; width: 100%; height: auto; }
+  .vs-list { margin: 0; padding-left: 1.2rem; max-width: 52em; }
+  .vs-list li { margin: 0.45rem 0; }
+  tr.diff td { font-weight: 600; }
+  .vs-side th, .vs-side td { white-space: normal; min-width: 7.5rem; vertical-align: top; }
+  .vs-side tbody th { min-width: 6rem; }
+</style>

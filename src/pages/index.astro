@@ -33,7 +33,16 @@ const tiny = (t) => {
 const strip = threads.map((t) => ({ n: shortName(t), d: tiny(t), h: `/threads/${t.core.slug}/` }));
 const statement = PAIRS[0].caption;
 ---
-<Base title="ThreadsAtlas" page="home">
+<Base
+  title="ThreadsAtlas"
+  docTitle="ThreadsAtlas: identify pipe, hydraulic and fitting threads"
+  description="Free, open guide to pipe and fitting threads: NPT, BSP, JIC, ORFS, SAE ORB and metric ports. Size charts, how to identify each, and the look-alikes never to mix."
+  page="home"
+  jsonLd={[
+    { "@context": "https://schema.org", "@type": "WebSite", name: "ThreadsAtlas", url: "https://threadsatlas.com/", inLanguage: "en" },
+    { "@context": "https://schema.org", "@type": "Organization", name: "ThreadsAtlas", url: "https://threadsatlas.com/" },
+  ]}
+>
   <div class="b-bar" aria-hidden="true"><span></span></div>
 
   <section class="b-hero" aria-labelledby="hero-title">

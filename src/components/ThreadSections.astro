@@ -19,6 +19,7 @@ import { getSource } from "../lib/sources.js";
 import {
   threads, threadRef, pitchRange, FAMILY_LABELS, PRESSURE_FAMILIES, SEAL_LABELS, SEAL_LOCATION_LABELS, sealsOn,
 } from "../lib/threads.js";
+import { versusFor } from "../lib/versus.js";
 
 
 const { thread } = Astro.props;
@@ -107,6 +108,7 @@ const drawingPitch = pr ? (pr[0] === pr[1] ? `P = ${fmt(pr[0])} mm` : "Pitch P")
               {!r.exists && !r.self && !r.plain && <span class="no-page">no page yet</span>}
             </p>
             <p class="dnm-reason">{d.reason}</p>
+            {r.exists && versusFor(core.slug, d.thread) && <p class="dnm-reason"><a href={`/compare/${versusFor(core.slug, d.thread).slug}/`}>{versusFor(core.slug, d.thread).title}: side by side</a></p>}
           </li>
         );
       })}
