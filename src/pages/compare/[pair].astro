@@ -72,6 +72,9 @@ const diffs = differences(a, b);
 const toolHref = pick ? `/compare/?a=${a.core.slug}&as=${encodeURIComponent(pick.a.designation)}&b=${b.core.slug}&bs=${encodeURIComponent(pick.b.designation)}` : "/compare/";
 const headline = sev === "critical" ? `Do not mate ${A} with ${B}` : `Avoid mating ${A} with ${B}`;
 const description = `${A} vs ${B}: ${sizes.length ? "sizes that look alike and start together, " : ""}thread angle, taper, pitch and seal side by side, how to tell them apart, and why they must not be mated.`;
+// Search results cut titles near 60 characters, so long pairs keep only the names.
+const seoTitle = `${title}: how to tell them apart`;
+const docTitle = seoTitle.length <= 60 ? seoTitle : title;
 const url = new URL(`/compare/${v.slug}/`, Astro.site).href;
 const jsonLd = [
   {
@@ -97,7 +100,7 @@ const jsonLd = [
   },
 ];
 ---
-<Base title={title} docTitle={`${title}: differences and how to tell them apart`} description={description} ogType="article" jsonLd={jsonLd}>
+<Base title={title} docTitle={docTitle} description={description} ogType="article" jsonLd={jsonLd}>
   <header class="sheet-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/compare/">Compare threads</a><span aria-hidden="true">/</span><span>{title}</span></nav>
     <h1 class="display thread-title">{title}</h1>
